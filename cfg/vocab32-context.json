@@ -1,0 +1,11 @@
+{
+ "arms":["standard","original","han","balanced","balanced-mix"],
+ "primary":"balanced",
+ "parent":"original",
+ "contrast":"balanced-mix",
+ "fresh":["cmrc","squad","python","math500"],
+ "gate":"Compare balanced to standard on fresh panels only. Each domain token ratio <= 1.02, math <= 1, no reconstruction failures. Fixed four-domain equal byte weight, compression goal >=1.25 and stretch >=1.60. Report results even when failed. Han-only and context cost are secondary. No wall time or training CM claim.",
+ "mix":"Frozen 25% unigram + 75% previous raw byte conditional, smoothed context strength 64. Minimum token count first, minimum estimated bit cost for ties. Compare both with same balanced training predictor. Also measure independent Zstandard 19 compressed bytes incl ID stream and dictionary.",
+ "framing":"records prefixed with uint32le raw byte length or ID count, then UTF-8 or uint16le ID stream. Count compressed portable codebook separately for one-use comparisons.",
+ "training_credit":1.0
+}

@@ -1,0 +1,42 @@
+{
+  "cmrc": {
+    "url": "https://raw.githubusercontent.com/ymcui/cmrc2018/master/squad-style-data/cmrc2018_dev.json",
+    "bytes": 3299139,
+    "sha256": "e9ff74231f05c230c6fa88b84441ee334d97234cbb610991cd94b82db00c7f1f"
+  },
+  "squad": {
+    "url": "https://rajpurkar.github.io/SQuAD-explorer/dataset/dev-v1.1.json",
+    "bytes": 4854279,
+    "sha256": "95aa6a52d5d6a735563366753ca50492a658031da74f301ac5238b03966972c9"
+  },
+  "mathactual": {
+    "url": "https://media.githubusercontent.com/media/openai/prm800k/main/prm800k/math_splits/test.jsonl",
+    "bytes": 446564,
+    "sha256": "35dc41080a3680858b27fa7e0533d2d547825316fc5dafe5d316f4ccc5a06132"
+  },
+  "extra-calendar": {
+    "url": "https://raw.githubusercontent.com/python/cpython/v3.12.10/Lib/calendar.py",
+    "bytes": 25864,
+    "sha256": "0010004d32c694e4afa554db2434952040819c09c438e88d465dcf6d9fb63718"
+  },
+  "extra-configparser": {
+    "url": "https://raw.githubusercontent.com/python/cpython/v3.12.10/Lib/configparser.py",
+    "bytes": 53789,
+    "sha256": "8d822edd41d1085e0c697f1926f3f98e5c7889b4072361ae88726464b37f6460"
+  },
+  "extra-inspect": {
+    "url": "https://raw.githubusercontent.com/python/cpython/v3.12.10/Lib/inspect.py",
+    "bytes": 127125,
+    "sha256": "5c54ebf0bfdc25397750e5d0f63800751650ee50e65325ff3ea4069c9bfa5f75"
+  },
+  "extra-ipaddress": {
+    "url": "https://raw.githubusercontent.com/python/cpython/v3.12.10/Lib/ipaddress.py",
+    "bytes": 79124,
+    "sha256": "4a1e3e176e2d88ec7d767bcd0af7d1c953de47387ba2e42fba2e188882d06064"
+  },
+  "extra-zipfile-__init__": {
+    "url": "https://raw.githubusercontent.com/python/cpython/v3.12.10/Lib/zipfile/__init__.py",
+    "bytes": 88339,
+    "sha256": "2d3544279370694f33640d640639c48ad9a4b47f090b299c8cc3b5c646b2a6a7"
+  }
+}
