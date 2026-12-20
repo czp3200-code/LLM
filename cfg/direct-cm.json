@@ -1,0 +1,33 @@
+{
+  "seeds": [
+    7304,
+    7305,
+    7306
+  ],
+  "order": [
+    [
+      "dense",
+      "joint"
+    ],
+    [
+      "joint",
+      "dense"
+    ],
+    [
+      "dense",
+      "joint"
+    ]
+  ],
+  "goal": 37,
+  "center_ratio_limit": 1.02,
+  "confirmations": 2,
+  "interval": 20,
+  "steps": 1000,
+  "shared_lr": 0.00225,
+  "generated_ids": 16,
+  "shared_preparation": "evidence/prepare_seconds.txt",
+  "policy": "cfg/cm-v2.json",
+  "min_incremental_wall_ratio": 2,
+  "allow_hardware_credit": false,
+  "contract": "both train from scratch with matched LR, seeds, batch, token files and stopping rule. Wall includes fresh process, checks, index, train, evaluation, center and 16 autoregressive steps. Separate estimate adds same recorded preparation. No multiplying ratios."
+}

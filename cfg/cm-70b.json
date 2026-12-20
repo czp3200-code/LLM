@@ -1,0 +1,140 @@
+{
+  "schema": 1,
+  "scope": "structural_only",
+  "hardware_acceptance": false,
+  "booked_multiplier": 1,
+  "common": {
+    "seq": 2048,
+    "vocab": 32768,
+    "eps": 1e-05,
+    "theta": 10000,
+    "micro": 1,
+    "ce_chunk": 512,
+    "recompute": true,
+    "budget": 1400000000000,
+    "global_tokens": 4194304,
+    "peak_tflops": 989
+  },
+  "dense": {
+    "d": 8192,
+    "ff": 28672,
+    "heads": 64,
+    "kv": 8,
+    "layers": 80,
+    "topology": {
+      "tp": 8,
+      "pp": 8,
+      "ep": 1,
+      "replicas": 8
+    },
+    "initial_layers": 40,
+    "transition_fraction": 0.5,
+    "reference_mfu": 0.35
+  },
+  "conditional": {
+    "d": 4096,
+    "heads": 32,
+    "kv": 8,
+    "layers": 48,
+    "ff": 15360,
+    "expert_ff": 2048,
+    "period": 6,
+    "dense_offset": 0,
+    "global_offset": 5,
+    "window": 1024,
+    "tile": 128,
+    "experts": 64,
+    "shared": 1,
+    "top_k": 2,
+    "router_bias_rate": 0.001,
+    "router_bias_bound": 0.1,
+    "topology": {
+      "tp": 1,
+      "pp": 8,
+      "ep": 8,
+      "replicas": 8
+    }
+  },
+  "stress": {
+    "ep_GBps_per_gpu": [
+      40,
+      200,
+      450
+    ],
+    "external_GBps_per_gpu": [
+      20,
+      40,
+      80
+    ],
+    "compute_mfu_before_idle": [
+      0.2,
+      0.35,
+      0.5
+    ],
+    "extra_token_ratio": [
+      0.1,
+      0.25,
+      0.5,
+      0.75,
+      1,
+      1.25,
+      1.5,
+      2
+    ],
+    "imbalance": [
+      1,
+      1.2,
+      1.5
+    ],
+    "shortlist": [
+      2,
+      4
+    ]
+  },
+  "requirements": {
+    "seeds": 5,
+    "cost_ratio_lcb": 4,
+    "stretch_ratio": 10,
+    "worst_pair": 3,
+    "domains": [
+      "zh",
+      "en",
+      "math",
+      "code",
+      "science",
+      "tail",
+      "generalization",
+      "long"
+    ],
+    "max_domain_ppl_ratio": 1.01,
+    "min_task_delta_pp": -0.5,
+    "max_p99_latency_ratio": 1.05,
+    "memory_margin": 0.15,
+    "max_expert_ratio_p99": 1.2,
+    "allowed_drops": 0,
+    "required_contexts": [
+      2048,
+      4096
+    ],
+    "safety_failures": 0,
+    "formal_credit": 1,
+    "intermediate": 6
+  },
+  "profiles": [
+    {
+      "id": "corpus32",
+      "seq": 2048,
+      "vocab": 32768
+    },
+    {
+      "id": "corpus32-long",
+      "seq": 4096,
+      "vocab": 32768
+    },
+    {
+      "id": "legacy64",
+      "seq": 4096,
+      "vocab": 65536
+    }
+  ]
+}

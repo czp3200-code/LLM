@@ -1,0 +1,1508 @@
+{
+  "status": "NOT_HARDWARE_TESTED",
+  "allow_launch": false,
+  "booking": 1.0,
+  "meta_verified": true,
+  "profiles": [
+    {
+      "profile": {
+        "id": "corpus32",
+        "seq": 2048,
+        "vocab": 32768
+      },
+      "dense_N": 68989231104,
+      "dense_F": 420373856256,
+      "reference_step_s": 9.948584805573168,
+      "dense_topology": {
+        "gpus": 512,
+        "nodes": 64,
+        "mesh": {
+          "tp": 8,
+          "pp": 8,
+          "ep": 1,
+          "replicas": 8
+        },
+        "attention_dp": 8,
+        "expert_dp": 8,
+        "microbatches": 256,
+        "pp_bubble": 0.026615969581749048,
+        "stage_ranges": [
+          [
+            0,
+            9
+          ],
+          [
+            10,
+            19
+          ],
+          [
+            20,
+            29
+          ],
+          [
+            30,
+            39
+          ],
+          [
+            40,
+            49
+          ],
+          [
+            50,
+            59
+          ],
+          [
+            60,
+            69
+          ],
+          [
+            70,
+            79
+          ]
+        ]
+      },
+      "steps": 333787,
+      "growth_after": 166893,
+      "early_N": 34763055104,
+      "growth_proxy": 1.331631345912309,
+      "alternatives": [
+        {
+          "parameters": 69233676288,
+          "active_including_embeddings": 6822432768,
+          "training_F_token": 42040197120,
+          "tile_F_token": 42227466240,
+          "topology": {
+            "gpus": 512,
+            "nodes": 64,
+            "mesh": {
+              "tp": 1,
+              "pp": 8,
+              "ep": 8,
+              "replicas": 8
+            },
+            "attention_dp": 64,
+            "expert_dp": 8,
+            "microbatches": 32,
+            "pp_bubble": 0.1794871794871795,
+            "stage_ranges": [
+              [
+                0,
+                5
+              ],
+              [
+                6,
+                11
+              ],
+              [
+                12,
+                17
+              ],
+              [
+                18,
+                23
+              ],
+              [
+                24,
+                29
+              ],
+              [
+                30,
+                35
+              ],
+              [
+                36,
+                41
+              ],
+              [
+                42,
+                47
+              ]
+            ]
+          },
+          "sparse_layers": 40,
+          "local_layers": 40,
+          "top_k": 2,
+          "work_proxy": 9.999331236627656,
+          "tiled_proxy": 9.954986497811714,
+          "stage_costs": [
+            {
+              "stage": 0,
+              "shared": 701808640,
+              "owned": 1006632960,
+              "ep_GB": 28.19489792,
+              "pp_GB": 0.536870912,
+              "dp_GB": 9.42988032,
+              "offnode_GB": 9.966751232,
+              "replicated_state_GiB": 25.457763671875,
+              "live_boundary_GiB": 0.875
+            },
+            {
+              "stage": 1,
+              "shared": 567590912,
+              "owned": 1006632960,
+              "ep_GB": 28.19489792,
+              "pp_GB": 1.073741824,
+              "dp_GB": 8.637156864,
+              "offnode_GB": 9.710898688,
+              "replicated_state_GiB": 23.457763671875,
+              "live_boundary_GiB": 0.765625
+            },
+            {
+              "stage": 2,
+              "shared": 567590912,
+              "owned": 1006632960,
+              "ep_GB": 28.19489792,
+              "pp_GB": 1.073741824,
+              "dp_GB": 8.637156864,
+              "offnode_GB": 9.710898688,
+              "replicated_state_GiB": 23.457763671875,
+              "live_boundary_GiB": 0.65625
+            },
+            {
+              "stage": 3,
+              "shared": 567590912,
+              "owned": 1006632960,
+              "ep_GB": 28.19489792,
+              "pp_GB": 1.073741824,
+              "dp_GB": 8.637156864,
+              "offnode_GB": 9.710898688,
+              "replicated_state_GiB": 23.457763671875,
+              "live_boundary_GiB": 0.546875
+            },
+            {
+              "stage": 4,
+              "shared": 567590912,
+              "owned": 1006632960,
+              "ep_GB": 28.19489792,
+              "pp_GB": 1.073741824,
+              "dp_GB": 8.637156864,
+              "offnode_GB": 9.710898688,
+              "replicated_state_GiB": 23.457763671875,
+              "live_boundary_GiB": 0.4375
+            },
+            {
+              "stage": 5,
+              "shared": 567590912,
+              "owned": 1006632960,
+              "ep_GB": 28.19489792,
+              "pp_GB": 1.073741824,
+              "dp_GB": 8.637156864,
+              "offnode_GB": 9.710898688,
+              "replicated_state_GiB": 23.457763671875,
+              "live_boundary_GiB": 0.328125
+            },
+            {
+              "stage": 6,
+              "shared": 567590912,
+              "owned": 1006632960,
+              "ep_GB": 28.19489792,
+              "pp_GB": 1.073741824,
+              "dp_GB": 8.637156864,
+              "offnode_GB": 9.710898688,
+              "replicated_state_GiB": 23.457763671875,
+              "live_boundary_GiB": 0.21875
+            },
+            {
+              "stage": 7,
+              "shared": 701812736,
+              "owned": 1006632960,
+              "ep_GB": 28.19489792,
+              "pp_GB": 0.536870912,
+              "dp_GB": 9.429904512,
+              "offnode_GB": 9.966775424,
+              "replicated_state_GiB": 25.45782470703125,
+              "live_boundary_GiB": 0.109375
+            }
+          ],
+          "grid_size": 648,
+          "equal_token_cells": 81,
+          "equal_token_10x_additive": 0,
+          "equal_token_10x_overlap": 9,
+          "equal_token_4x_additive": 47,
+          "equal_token_best_additive": 8.619927617752213,
+          "equal_token_worst_additive": 2.3036433201087427,
+          "scenarios": [
+            {
+              "ep_BW": 200,
+              "external_BW": 40,
+              "pre_idle_mfu": 0.35,
+              "peak_load": 1.2,
+              "tokens_relative": 1,
+              "compute_s": 1.4603086092425703,
+              "ep_s": 0.16916938752,
+              "offnode_s": 0.2491693856,
+              "overlap_s": 1.4603086092425703,
+              "additive_s": 1.8786473823625702,
+              "overlap_ratio": 6.812659147940844,
+              "additive_ratio": 5.295610500924296,
+              "max_relative_tokens_for_10x_additive": 0.5295610500924296
+            },
+            {
+              "ep_BW": 40,
+              "external_BW": 20,
+              "pre_idle_mfu": 0.2,
+              "peak_load": 1.5,
+              "tokens_relative": 1,
+              "compute_s": 2.7629832748156464,
+              "ep_s": 1.057308672,
+              "offnode_s": 0.4983387712,
+              "overlap_s": 2.7629832748156464,
+              "additive_s": 4.318630718015647,
+              "overlap_ratio": 3.600667762361668,
+              "additive_ratio": 2.3036433201087427,
+              "max_relative_tokens_for_10x_additive": 0.23036433201087425
+            },
+            {
+              "ep_BW": 450,
+              "external_BW": 80,
+              "pre_idle_mfu": 0.5,
+              "peak_load": 1.0,
+              "tokens_relative": 1,
+              "compute_s": 0.9668978374988262,
+              "ep_s": 0.06265532871111111,
+              "offnode_s": 0.1245846928,
+              "overlap_s": 0.9668978374988262,
+              "additive_s": 1.1541378590099374,
+              "overlap_ratio": 10.289178876755162,
+              "additive_ratio": 8.619927617752213,
+              "max_relative_tokens_for_10x_additive": 0.8619927617752212
+            },
+            {
+              "ep_BW": 200,
+              "external_BW": 40,
+              "pre_idle_mfu": 0.35,
+              "peak_load": 1.2,
+              "tokens_relative": 0.25,
+              "compute_s": 1.4603086092425703,
+              "ep_s": 0.16916938752,
+              "offnode_s": 0.2491693856,
+              "overlap_s": 1.4603086092425703,
+              "additive_s": 1.8786473823625702,
+              "overlap_ratio": 27.250636591763374,
+              "additive_ratio": 21.182442003697183,
+              "max_relative_tokens_for_10x_additive": 0.5295610500924296
+            }
+          ]
+        },
+        {
+          "parameters": 69233676288,
+          "active_including_embeddings": 8835698688,
+          "training_F_token": 54119792640,
+          "tile_F_token": 54307061760,
+          "topology": {
+            "gpus": 512,
+            "nodes": 64,
+            "mesh": {
+              "tp": 1,
+              "pp": 8,
+              "ep": 8,
+              "replicas": 8
+            },
+            "attention_dp": 64,
+            "expert_dp": 8,
+            "microbatches": 32,
+            "pp_bubble": 0.1794871794871795,
+            "stage_ranges": [
+              [
+                0,
+                5
+              ],
+              [
+                6,
+                11
+              ],
+              [
+                12,
+                17
+              ],
+              [
+                18,
+                23
+              ],
+              [
+                24,
+                29
+              ],
+              [
+                30,
+                35
+              ],
+              [
+                36,
+                41
+              ],
+              [
+                42,
+                47
+              ]
+            ]
+          },
+          "sparse_layers": 40,
+          "local_layers": 40,
+          "top_k": 4,
+          "work_proxy": 7.767469824806779,
+          "tiled_proxy": 7.740684961262762,
+          "stage_costs": [
+            {
+              "stage": 0,
+              "shared": 701808640,
+              "owned": 1006632960,
+              "ep_GB": 56.38979584,
+              "pp_GB": 0.536870912,
+              "dp_GB": 9.42988032,
+              "offnode_GB": 9.966751232,
+              "replicated_state_GiB": 25.457763671875,
+              "live_boundary_GiB": 0.875
+            },
+            {
+              "stage": 1,
+              "shared": 567590912,
+              "owned": 1006632960,
+              "ep_GB": 56.38979584,
+              "pp_GB": 1.073741824,
+              "dp_GB": 8.637156864,
+              "offnode_GB": 9.710898688,
+              "replicated_state_GiB": 23.457763671875,
+              "live_boundary_GiB": 0.765625
+            },
+            {
+              "stage": 2,
+              "shared": 567590912,
+              "owned": 1006632960,
+              "ep_GB": 56.38979584,
+              "pp_GB": 1.073741824,
+              "dp_GB": 8.637156864,
+              "offnode_GB": 9.710898688,
+              "replicated_state_GiB": 23.457763671875,
+              "live_boundary_GiB": 0.65625
+            },
+            {
+              "stage": 3,
+              "shared": 567590912,
+              "owned": 1006632960,
+              "ep_GB": 56.38979584,
+              "pp_GB": 1.073741824,
+              "dp_GB": 8.637156864,
+              "offnode_GB": 9.710898688,
+              "replicated_state_GiB": 23.457763671875,
+              "live_boundary_GiB": 0.546875
+            },
+            {
+              "stage": 4,
+              "shared": 567590912,
+              "owned": 1006632960,
+              "ep_GB": 56.38979584,
+              "pp_GB": 1.073741824,
+              "dp_GB": 8.637156864,
+              "offnode_GB": 9.710898688,
+              "replicated_state_GiB": 23.457763671875,
+              "live_boundary_GiB": 0.4375
+            },
+            {
+              "stage": 5,
+              "shared": 567590912,
+              "owned": 1006632960,
+              "ep_GB": 56.38979584,
+              "pp_GB": 1.073741824,
+              "dp_GB": 8.637156864,
+              "offnode_GB": 9.710898688,
+              "replicated_state_GiB": 23.457763671875,
+              "live_boundary_GiB": 0.328125
+            },
+            {
+              "stage": 6,
+              "shared": 567590912,
+              "owned": 1006632960,
+              "ep_GB": 56.38979584,
+              "pp_GB": 1.073741824,
+              "dp_GB": 8.637156864,
+              "offnode_GB": 9.710898688,
+              "replicated_state_GiB": 23.457763671875,
+              "live_boundary_GiB": 0.21875
+            },
+            {
+              "stage": 7,
+              "shared": 701812736,
+              "owned": 1006632960,
+              "ep_GB": 56.38979584,
+              "pp_GB": 0.536870912,
+              "dp_GB": 9.429904512,
+              "offnode_GB": 9.966775424,
+              "replicated_state_GiB": 25.45782470703125,
+              "live_boundary_GiB": 0.109375
+            }
+          ],
+          "grid_size": 648,
+          "equal_token_cells": 81,
+          "equal_token_10x_additive": 0,
+          "equal_token_10x_overlap": 0,
+          "equal_token_4x_additive": 28,
+          "equal_token_best_additive": 6.8114485022797675,
+          "equal_token_worst_additive": 1.5759217514223665,
+          "scenarios": [
+            {
+              "ep_BW": 200,
+              "external_BW": 40,
+              "pre_idle_mfu": 0.35,
+              "peak_load": 1.2,
+              "tokens_relative": 1,
+              "compute_s": 1.8834135237701994,
+              "ep_s": 0.33833877504,
+              "offnode_s": 0.2491693856,
+              "overlap_s": 1.8834135237701994,
+              "additive_s": 2.4709216844101993,
+              "overlap_ratio": 5.282209498877434,
+              "additive_ratio": 4.0262647207079985,
+              "max_relative_tokens_for_10x_additive": 0.40262647207079977
+            },
+            {
+              "ep_BW": 40,
+              "external_BW": 20,
+              "pre_idle_mfu": 0.2,
+              "peak_load": 1.5,
+              "tokens_relative": 1,
+              "compute_s": 3.699911130013131,
+              "ep_s": 2.114617344,
+              "offnode_s": 0.4983387712,
+              "overlap_s": 3.699911130013131,
+              "additive_s": 6.312867245213131,
+              "overlap_ratio": 2.688871287980871,
+              "additive_ratio": 1.5759217514223665,
+              "max_relative_tokens_for_10x_additive": 0.15759217514223664
+            },
+            {
+              "ep_BW": 450,
+              "external_BW": 80,
+              "pre_idle_mfu": 0.5,
+              "peak_load": 1.0,
+              "tokens_relative": 1,
+              "compute_s": 1.2106728097283979,
+              "ep_s": 0.12531065742222222,
+              "offnode_s": 0.1245846928,
+              "overlap_s": 1.2106728097283979,
+              "additive_s": 1.4605681599506202,
+              "overlap_ratio": 8.217401700633742,
+              "additive_ratio": 6.8114485022797675,
+              "max_relative_tokens_for_10x_additive": 0.6811448502279768
+            },
+            {
+              "ep_BW": 200,
+              "external_BW": 40,
+              "pre_idle_mfu": 0.35,
+              "peak_load": 1.2,
+              "tokens_relative": 0.25,
+              "compute_s": 1.8834135237701994,
+              "ep_s": 0.33833877504,
+              "offnode_s": 0.2491693856,
+              "overlap_s": 1.8834135237701994,
+              "additive_s": 2.4709216844101993,
+              "overlap_ratio": 21.128837995509738,
+              "additive_ratio": 16.105058882831994,
+              "max_relative_tokens_for_10x_additive": 0.40262647207079977
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "corpus32-long",
+        "seq": 4096,
+        "vocab": 32768
+      },
+      "dense_N": 68989231104,
+      "dense_F": 428426919936,
+      "reference_step_s": 10.13916893865582,
+      "dense_topology": {
+        "gpus": 512,
+        "nodes": 64,
+        "mesh": {
+          "tp": 8,
+          "pp": 8,
+          "ep": 1,
+          "replicas": 8
+        },
+        "attention_dp": 8,
+        "expert_dp": 8,
+        "microbatches": 128,
+        "pp_bubble": 0.05185185185185185,
+        "stage_ranges": [
+          [
+            0,
+            9
+          ],
+          [
+            10,
+            19
+          ],
+          [
+            20,
+            29
+          ],
+          [
+            30,
+            39
+          ],
+          [
+            40,
+            49
+          ],
+          [
+            50,
+            59
+          ],
+          [
+            60,
+            69
+          ],
+          [
+            70,
+            79
+          ]
+        ]
+      },
+      "steps": 333787,
+      "growth_after": 166893,
+      "early_N": 34763055104,
+      "growth_proxy": 1.3316632728269602,
+      "alternatives": [
+        {
+          "parameters": 69233676288,
+          "active_including_embeddings": 6822432768,
+          "training_F_token": 42694262784,
+          "tile_F_token": 42912743424,
+          "topology": {
+            "gpus": 512,
+            "nodes": 64,
+            "mesh": {
+              "tp": 1,
+              "pp": 8,
+              "ep": 8,
+              "replicas": 8
+            },
+            "attention_dp": 64,
+            "expert_dp": 8,
+            "microbatches": 16,
+            "pp_bubble": 0.30434782608695654,
+            "stage_ranges": [
+              [
+                0,
+                5
+              ],
+              [
+                6,
+                11
+              ],
+              [
+                12,
+                17
+              ],
+              [
+                18,
+                23
+              ],
+              [
+                24,
+                29
+              ],
+              [
+                30,
+                35
+              ],
+              [
+                36,
+                41
+              ],
+              [
+                42,
+                47
+              ]
+            ]
+          },
+          "sparse_layers": 40,
+          "local_layers": 40,
+          "top_k": 2,
+          "work_proxy": 10.034765610159598,
+          "tiled_proxy": 9.983675844327207,
+          "stage_costs": [
+            {
+              "stage": 0,
+              "shared": 701808640,
+              "owned": 1006632960,
+              "ep_GB": 28.19489792,
+              "pp_GB": 0.536870912,
+              "dp_GB": 9.42988032,
+              "offnode_GB": 9.966751232,
+              "replicated_state_GiB": 25.457763671875,
+              "live_boundary_GiB": 1.75
+            },
+            {
+              "stage": 1,
+              "shared": 567590912,
+              "owned": 1006632960,
+              "ep_GB": 28.19489792,
+              "pp_GB": 1.073741824,
+              "dp_GB": 8.637156864,
+              "offnode_GB": 9.710898688,
+              "replicated_state_GiB": 23.457763671875,
+              "live_boundary_GiB": 1.53125
+            },
+            {
+              "stage": 2,
+              "shared": 567590912,
+              "owned": 1006632960,
+              "ep_GB": 28.19489792,
+              "pp_GB": 1.073741824,
+              "dp_GB": 8.637156864,
+              "offnode_GB": 9.710898688,
+              "replicated_state_GiB": 23.457763671875,
+              "live_boundary_GiB": 1.3125
+            },
+            {
+              "stage": 3,
+              "shared": 567590912,
+              "owned": 1006632960,
+              "ep_GB": 28.19489792,
+              "pp_GB": 1.073741824,
+              "dp_GB": 8.637156864,
+              "offnode_GB": 9.710898688,
+              "replicated_state_GiB": 23.457763671875,
+              "live_boundary_GiB": 1.09375
+            },
+            {
+              "stage": 4,
+              "shared": 567590912,
+              "owned": 1006632960,
+              "ep_GB": 28.19489792,
+              "pp_GB": 1.073741824,
+              "dp_GB": 8.637156864,
+              "offnode_GB": 9.710898688,
+              "replicated_state_GiB": 23.457763671875,
+              "live_boundary_GiB": 0.875
+            },
+            {
+              "stage": 5,
+              "shared": 567590912,
+              "owned": 1006632960,
+              "ep_GB": 28.19489792,
+              "pp_GB": 1.073741824,
+              "dp_GB": 8.637156864,
+              "offnode_GB": 9.710898688,
+              "replicated_state_GiB": 23.457763671875,
+              "live_boundary_GiB": 0.65625
+            },
+            {
+              "stage": 6,
+              "shared": 567590912,
+              "owned": 1006632960,
+              "ep_GB": 28.19489792,
+              "pp_GB": 1.073741824,
+              "dp_GB": 8.637156864,
+              "offnode_GB": 9.710898688,
+              "replicated_state_GiB": 23.457763671875,
+              "live_boundary_GiB": 0.4375
+            },
+            {
+              "stage": 7,
+              "shared": 701812736,
+              "owned": 1006632960,
+              "ep_GB": 28.19489792,
+              "pp_GB": 0.536870912,
+              "dp_GB": 9.429904512,
+              "offnode_GB": 9.966775424,
+              "replicated_state_GiB": 25.45782470703125,
+              "live_boundary_GiB": 0.21875
+            }
+          ],
+          "grid_size": 648,
+          "equal_token_cells": 81,
+          "equal_token_10x_additive": 0,
+          "equal_token_10x_overlap": 0,
+          "equal_token_4x_additive": 42,
+          "equal_token_best_additive": 7.543509481418047,
+          "equal_token_worst_additive": 2.088469371687064,
+          "scenarios": [
+            {
+              "ep_BW": 200,
+              "external_BW": 40,
+              "pre_idle_mfu": 0.35,
+              "peak_load": 1.2,
+              "tokens_relative": 1,
+              "compute_s": 1.7456866417112487,
+              "ep_s": 0.16916938752,
+              "offnode_s": 0.2491693856,
+              "overlap_s": 1.7456866417112487,
+              "additive_s": 2.1640254148312486,
+              "overlap_ratio": 5.808126553982604,
+              "additive_ratio": 4.685328032271042,
+              "max_relative_tokens_for_10x_additive": 0.4685328032271042
+            },
+            {
+              "ep_BW": 40,
+              "external_BW": 20,
+              "pre_idle_mfu": 0.2,
+              "peak_load": 1.5,
+              "tokens_relative": 1,
+              "compute_s": 3.299185036562634,
+              "ep_s": 1.057308672,
+              "offnode_s": 0.4983387712,
+              "overlap_s": 3.299185036562634,
+              "additive_s": 4.854832479762634,
+              "overlap_ratio": 3.0732343976740544,
+              "additive_ratio": 2.088469371687064,
+              "max_relative_tokens_for_10x_additive": 0.2088469371687064
+            },
+            {
+              "ep_BW": 450,
+              "external_BW": 80,
+              "pre_idle_mfu": 0.5,
+              "peak_load": 1.0,
+              "tokens_relative": 1,
+              "compute_s": 1.156851738913088,
+              "ep_s": 0.06265532871111111,
+              "offnode_s": 0.1245846928,
+              "overlap_s": 1.156851738913088,
+              "additive_s": 1.344091760424199,
+              "overlap_ratio": 8.764449754107648,
+              "additive_ratio": 7.543509481418047,
+              "max_relative_tokens_for_10x_additive": 0.7543509481418047
+            },
+            {
+              "ep_BW": 200,
+              "external_BW": 40,
+              "pre_idle_mfu": 0.35,
+              "peak_load": 1.2,
+              "tokens_relative": 0.25,
+              "compute_s": 1.7456866417112487,
+              "ep_s": 0.16916938752,
+              "offnode_s": 0.2491693856,
+              "overlap_s": 1.7456866417112487,
+              "additive_s": 2.1640254148312486,
+              "overlap_ratio": 23.232506215930417,
+              "additive_ratio": 18.741312129084168,
+              "max_relative_tokens_for_10x_additive": 0.4685328032271042
+            }
+          ]
+        },
+        {
+          "parameters": 69233676288,
+          "active_including_embeddings": 8835698688,
+          "training_F_token": 54773858304,
+          "tile_F_token": 54992338944,
+          "topology": {
+            "gpus": 512,
+            "nodes": 64,
+            "mesh": {
+              "tp": 1,
+              "pp": 8,
+              "ep": 8,
+              "replicas": 8
+            },
+            "attention_dp": 64,
+            "expert_dp": 8,
+            "microbatches": 16,
+            "pp_bubble": 0.30434782608695654,
+            "stage_ranges": [
+              [
+                0,
+                5
+              ],
+              [
+                6,
+                11
+              ],
+              [
+                12,
+                17
+              ],
+              [
+                18,
+                23
+              ],
+              [
+                24,
+                29
+              ],
+              [
+                30,
+                35
+              ],
+              [
+                36,
+                41
+              ],
+              [
+                42,
+                47
+              ]
+            ]
+          },
+          "sparse_layers": 40,
+          "local_layers": 40,
+          "top_k": 4,
+          "work_proxy": 7.821740757391798,
+          "tiled_proxy": 7.7906655392904325,
+          "stage_costs": [
+            {
+              "stage": 0,
+              "shared": 701808640,
+              "owned": 1006632960,
+              "ep_GB": 56.38979584,
+              "pp_GB": 0.536870912,
+              "dp_GB": 9.42988032,
+              "offnode_GB": 9.966751232,
+              "replicated_state_GiB": 25.457763671875,
+              "live_boundary_GiB": 1.75
+            },
+            {
+              "stage": 1,
+              "shared": 567590912,
+              "owned": 1006632960,
+              "ep_GB": 56.38979584,
+              "pp_GB": 1.073741824,
+              "dp_GB": 8.637156864,
+              "offnode_GB": 9.710898688,
+              "replicated_state_GiB": 23.457763671875,
+              "live_boundary_GiB": 1.53125
+            },
+            {
+              "stage": 2,
+              "shared": 567590912,
+              "owned": 1006632960,
+              "ep_GB": 56.38979584,
+              "pp_GB": 1.073741824,
+              "dp_GB": 8.637156864,
+              "offnode_GB": 9.710898688,
+              "replicated_state_GiB": 23.457763671875,
+              "live_boundary_GiB": 1.3125
+            },
+            {
+              "stage": 3,
+              "shared": 567590912,
+              "owned": 1006632960,
+              "ep_GB": 56.38979584,
+              "pp_GB": 1.073741824,
+              "dp_GB": 8.637156864,
+              "offnode_GB": 9.710898688,
+              "replicated_state_GiB": 23.457763671875,
+              "live_boundary_GiB": 1.09375
+            },
+            {
+              "stage": 4,
+              "shared": 567590912,
+              "owned": 1006632960,
+              "ep_GB": 56.38979584,
+              "pp_GB": 1.073741824,
+              "dp_GB": 8.637156864,
+              "offnode_GB": 9.710898688,
+              "replicated_state_GiB": 23.457763671875,
+              "live_boundary_GiB": 0.875
+            },
+            {
+              "stage": 5,
+              "shared": 567590912,
+              "owned": 1006632960,
+              "ep_GB": 56.38979584,
+              "pp_GB": 1.073741824,
+              "dp_GB": 8.637156864,
+              "offnode_GB": 9.710898688,
+              "replicated_state_GiB": 23.457763671875,
+              "live_boundary_GiB": 0.65625
+            },
+            {
+              "stage": 6,
+              "shared": 567590912,
+              "owned": 1006632960,
+              "ep_GB": 56.38979584,
+              "pp_GB": 1.073741824,
+              "dp_GB": 8.637156864,
+              "offnode_GB": 9.710898688,
+              "replicated_state_GiB": 23.457763671875,
+              "live_boundary_GiB": 0.4375
+            },
+            {
+              "stage": 7,
+              "shared": 701812736,
+              "owned": 1006632960,
+              "ep_GB": 56.38979584,
+              "pp_GB": 0.536870912,
+              "dp_GB": 9.429904512,
+              "offnode_GB": 9.966775424,
+              "replicated_state_GiB": 25.45782470703125,
+              "live_boundary_GiB": 0.21875
+            }
+          ],
+          "grid_size": 648,
+          "equal_token_cells": 81,
+          "equal_token_10x_additive": 0,
+          "equal_token_10x_overlap": 0,
+          "equal_token_4x_additive": 21,
+          "equal_token_best_additive": 5.9844284977623206,
+          "equal_token_worst_additive": 1.4449364244980158,
+          "scenarios": [
+            {
+              "ep_BW": 200,
+              "external_BW": 40,
+              "pre_idle_mfu": 0.35,
+              "peak_load": 1.2,
+              "tokens_relative": 1,
+              "compute_s": 2.2446720888734655,
+              "ep_s": 0.33833877504,
+              "offnode_s": 0.2491693856,
+              "overlap_s": 2.2446720888734655,
+              "additive_s": 2.8321802495134656,
+              "overlap_ratio": 4.516993367946393,
+              "additive_ratio": 3.579987163739881,
+              "max_relative_tokens_for_10x_additive": 0.3579987163739881
+            },
+            {
+              "ep_BW": 40,
+              "external_BW": 20,
+              "pre_idle_mfu": 0.2,
+              "peak_load": 1.5,
+              "tokens_relative": 1,
+              "compute_s": 4.40407852158567,
+              "ep_s": 2.114617344,
+              "offnode_s": 0.4983387712,
+              "overlap_s": 4.40407852158567,
+              "additive_s": 7.01703463678567,
+              "overlap_ratio": 2.3022225623273527,
+              "additive_ratio": 1.4449364244980158,
+              "max_relative_tokens_for_10x_additive": 0.1444936424498016
+            },
+            {
+              "ep_BW": 450,
+              "external_BW": 80,
+              "pre_idle_mfu": 0.5,
+              "peak_load": 1.0,
+              "tokens_relative": 1,
+              "compute_s": 1.444363164596198,
+              "ep_s": 0.12531065742222222,
+              "offnode_s": 0.1245846928,
+              "overlap_s": 1.444363164596198,
+              "additive_s": 1.6942585148184204,
+              "overlap_ratio": 7.0198196597532565,
+              "additive_ratio": 5.9844284977623206,
+              "max_relative_tokens_for_10x_additive": 0.5984428497762321
+            },
+            {
+              "ep_BW": 200,
+              "external_BW": 40,
+              "pre_idle_mfu": 0.35,
+              "peak_load": 1.2,
+              "tokens_relative": 0.25,
+              "compute_s": 2.2446720888734655,
+              "ep_s": 0.33833877504,
+              "offnode_s": 0.2491693856,
+              "overlap_s": 2.2446720888734655,
+              "additive_s": 2.8321802495134656,
+              "overlap_ratio": 18.06797347178557,
+              "additive_ratio": 14.319948654959523,
+              "max_relative_tokens_for_10x_additive": 0.3579987163739881
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "legacy64",
+        "seq": 4096,
+        "vocab": 65536
+      },
+      "dense_N": 69526102016,
+      "dense_F": 430037532672,
+      "reference_step_s": 10.17728576527235,
+      "dense_topology": {
+        "gpus": 512,
+        "nodes": 64,
+        "mesh": {
+          "tp": 8,
+          "pp": 8,
+          "ep": 1,
+          "replicas": 8
+        },
+        "attention_dp": 8,
+        "expert_dp": 8,
+        "microbatches": 128,
+        "pp_bubble": 0.05185185185185185,
+        "stage_ranges": [
+          [
+            0,
+            9
+          ],
+          [
+            10,
+            19
+          ],
+          [
+            20,
+            29
+          ],
+          [
+            30,
+            39
+          ],
+          [
+            40,
+            49
+          ],
+          [
+            50,
+            59
+          ],
+          [
+            60,
+            69
+          ],
+          [
+            70,
+            79
+          ]
+        ]
+      },
+      "steps": 333787,
+      "growth_after": 166893,
+      "early_N": 35299926016,
+      "growth_proxy": 1.3300111686186347,
+      "alternatives": [
+        {
+          "parameters": 69502111744,
+          "active_including_embeddings": 7090868224,
+          "training_F_token": 43499569152,
+          "tile_F_token": 43718049792,
+          "topology": {
+            "gpus": 512,
+            "nodes": 64,
+            "mesh": {
+              "tp": 1,
+              "pp": 8,
+              "ep": 8,
+              "replicas": 8
+            },
+            "attention_dp": 64,
+            "expert_dp": 8,
+            "microbatches": 16,
+            "pp_bubble": 0.30434782608695654,
+            "stage_ranges": [
+              [
+                0,
+                5
+              ],
+              [
+                6,
+                11
+              ],
+              [
+                12,
+                17
+              ],
+              [
+                18,
+                23
+              ],
+              [
+                24,
+                29
+              ],
+              [
+                30,
+                35
+              ],
+              [
+                36,
+                41
+              ],
+              [
+                42,
+                47
+              ]
+            ]
+          },
+          "sparse_layers": 40,
+          "local_layers": 40,
+          "top_k": 2,
+          "work_proxy": 9.88601820788903,
+          "tiled_proxy": 9.83661290286313,
+          "stage_costs": [
+            {
+              "stage": 0,
+              "shared": 836026368,
+              "owned": 1006632960,
+              "ep_GB": 28.19489792,
+              "pp_GB": 0.536870912,
+              "dp_GB": 10.222603776,
+              "offnode_GB": 10.759474688,
+              "replicated_state_GiB": 27.457763671875,
+              "live_boundary_GiB": 1.75
+            },
+            {
+              "stage": 1,
+              "shared": 567590912,
+              "owned": 1006632960,
+              "ep_GB": 28.19489792,
+              "pp_GB": 1.073741824,
+              "dp_GB": 8.637156864,
+              "offnode_GB": 9.710898688,
+              "replicated_state_GiB": 23.457763671875,
+              "live_boundary_GiB": 1.53125
+            },
+            {
+              "stage": 2,
+              "shared": 567590912,
+              "owned": 1006632960,
+              "ep_GB": 28.19489792,
+              "pp_GB": 1.073741824,
+              "dp_GB": 8.637156864,
+              "offnode_GB": 9.710898688,
+              "replicated_state_GiB": 23.457763671875,
+              "live_boundary_GiB": 1.3125
+            },
+            {
+              "stage": 3,
+              "shared": 567590912,
+              "owned": 1006632960,
+              "ep_GB": 28.19489792,
+              "pp_GB": 1.073741824,
+              "dp_GB": 8.637156864,
+              "offnode_GB": 9.710898688,
+              "replicated_state_GiB": 23.457763671875,
+              "live_boundary_GiB": 1.09375
+            },
+            {
+              "stage": 4,
+              "shared": 567590912,
+              "owned": 1006632960,
+              "ep_GB": 28.19489792,
+              "pp_GB": 1.073741824,
+              "dp_GB": 8.637156864,
+              "offnode_GB": 9.710898688,
+              "replicated_state_GiB": 23.457763671875,
+              "live_boundary_GiB": 0.875
+            },
+            {
+              "stage": 5,
+              "shared": 567590912,
+              "owned": 1006632960,
+              "ep_GB": 28.19489792,
+              "pp_GB": 1.073741824,
+              "dp_GB": 8.637156864,
+              "offnode_GB": 9.710898688,
+              "replicated_state_GiB": 23.457763671875,
+              "live_boundary_GiB": 0.65625
+            },
+            {
+              "stage": 6,
+              "shared": 567590912,
+              "owned": 1006632960,
+              "ep_GB": 28.19489792,
+              "pp_GB": 1.073741824,
+              "dp_GB": 8.637156864,
+              "offnode_GB": 9.710898688,
+              "replicated_state_GiB": 23.457763671875,
+              "live_boundary_GiB": 0.4375
+            },
+            {
+              "stage": 7,
+              "shared": 836030464,
+              "owned": 1006632960,
+              "ep_GB": 28.19489792,
+              "pp_GB": 0.536870912,
+              "dp_GB": 10.222627968,
+              "offnode_GB": 10.75949888,
+              "replicated_state_GiB": 27.45782470703125,
+              "live_boundary_GiB": 0.21875
+            }
+          ],
+          "grid_size": 648,
+          "equal_token_cells": 81,
+          "equal_token_10x_additive": 0,
+          "equal_token_10x_overlap": 0,
+          "equal_token_4x_additive": 34,
+          "equal_token_best_additive": 6.748493775330798,
+          "equal_token_worst_additive": 1.9110866201463528,
+          "scenarios": [
+            {
+              "ep_BW": 200,
+              "external_BW": 40,
+              "pre_idle_mfu": 0.35,
+              "peak_load": 1.2,
+              "tokens_relative": 1,
+              "compute_s": 1.9762535271783563,
+              "ep_s": 0.16916938752,
+              "offnode_s": 0.268987472,
+              "overlap_s": 1.9762535271783563,
+              "additive_s": 2.414410386698356,
+              "overlap_ratio": 5.149787527414671,
+              "additive_ratio": 4.215226136095913,
+              "max_relative_tokens_for_10x_additive": 0.4215226136095912
+            },
+            {
+              "ep_BW": 40,
+              "external_BW": 20,
+              "pre_idle_mfu": 0.2,
+              "peak_load": 1.5,
+              "tokens_relative": 1,
+              "compute_s": 3.7301085760571886,
+              "ep_s": 1.057308672,
+              "offnode_s": 0.537974944,
+              "overlap_s": 3.7301085760571886,
+              "additive_s": 5.325392192057189,
+              "overlap_ratio": 2.7284154221671417,
+              "additive_ratio": 1.9110866201463528,
+              "max_relative_tokens_for_10x_additive": 0.1911086620146353
+            },
+            {
+              "ep_BW": 450,
+              "external_BW": 80,
+              "pre_idle_mfu": 0.5,
+              "peak_load": 1.0,
+              "tokens_relative": 1,
+              "compute_s": 1.310933494759499,
+              "ep_s": 0.06265532871111111,
+              "offnode_s": 0.134493736,
+              "overlap_s": 1.310933494759499,
+              "additive_s": 1.5080825594706102,
+              "overlap_ratio": 7.763388307611632,
+              "additive_ratio": 6.748493775330798,
+              "max_relative_tokens_for_10x_additive": 0.6748493775330797
+            },
+            {
+              "ep_BW": 200,
+              "external_BW": 40,
+              "pre_idle_mfu": 0.35,
+              "peak_load": 1.2,
+              "tokens_relative": 0.25,
+              "compute_s": 1.9762535271783563,
+              "ep_s": 0.16916938752,
+              "offnode_s": 0.268987472,
+              "overlap_s": 1.9762535271783563,
+              "additive_s": 2.414410386698356,
+              "overlap_ratio": 20.599150109658684,
+              "additive_ratio": 16.86090454438365,
+              "max_relative_tokens_for_10x_additive": 0.4215226136095912
+            }
+          ]
+        },
+        {
+          "parameters": 69502111744,
+          "active_including_embeddings": 9104134144,
+          "training_F_token": 55579164672,
+          "tile_F_token": 55797645312,
+          "topology": {
+            "gpus": 512,
+            "nodes": 64,
+            "mesh": {
+              "tp": 1,
+              "pp": 8,
+              "ep": 8,
+              "replicas": 8
+            },
+            "attention_dp": 64,
+            "expert_dp": 8,
+            "microbatches": 16,
+            "pp_bubble": 0.30434782608695654,
+            "stage_ranges": [
+              [
+                0,
+                5
+              ],
+              [
+                6,
+                11
+              ],
+              [
+                12,
+                17
+              ],
+              [
+                18,
+                23
+              ],
+              [
+                24,
+                29
+              ],
+              [
+                30,
+                35
+              ],
+              [
+                36,
+                41
+              ],
+              [
+                42,
+                47
+              ]
+            ]
+          },
+          "sparse_layers": 40,
+          "local_layers": 40,
+          "top_k": 4,
+          "work_proxy": 7.737387476221766,
+          "tiled_proxy": 7.707091047792207,
+          "stage_costs": [
+            {
+              "stage": 0,
+              "shared": 836026368,
+              "owned": 1006632960,
+              "ep_GB": 56.38979584,
+              "pp_GB": 0.536870912,
+              "dp_GB": 10.222603776,
+              "offnode_GB": 10.759474688,
+              "replicated_state_GiB": 27.457763671875,
+              "live_boundary_GiB": 1.75
+            },
+            {
+              "stage": 1,
+              "shared": 567590912,
+              "owned": 1006632960,
+              "ep_GB": 56.38979584,
+              "pp_GB": 1.073741824,
+              "dp_GB": 8.637156864,
+              "offnode_GB": 9.710898688,
+              "replicated_state_GiB": 23.457763671875,
+              "live_boundary_GiB": 1.53125
+            },
+            {
+              "stage": 2,
+              "shared": 567590912,
+              "owned": 1006632960,
+              "ep_GB": 56.38979584,
+              "pp_GB": 1.073741824,
+              "dp_GB": 8.637156864,
+              "offnode_GB": 9.710898688,
+              "replicated_state_GiB": 23.457763671875,
+              "live_boundary_GiB": 1.3125
+            },
+            {
+              "stage": 3,
+              "shared": 567590912,
+              "owned": 1006632960,
+              "ep_GB": 56.38979584,
+              "pp_GB": 1.073741824,
+              "dp_GB": 8.637156864,
+              "offnode_GB": 9.710898688,
+              "replicated_state_GiB": 23.457763671875,
+              "live_boundary_GiB": 1.09375
+            },
+            {
+              "stage": 4,
+              "shared": 567590912,
+              "owned": 1006632960,
+              "ep_GB": 56.38979584,
+              "pp_GB": 1.073741824,
+              "dp_GB": 8.637156864,
+              "offnode_GB": 9.710898688,
+              "replicated_state_GiB": 23.457763671875,
+              "live_boundary_GiB": 0.875
+            },
+            {
+              "stage": 5,
+              "shared": 567590912,
+              "owned": 1006632960,
+              "ep_GB": 56.38979584,
+              "pp_GB": 1.073741824,
+              "dp_GB": 8.637156864,
+              "offnode_GB": 9.710898688,
+              "replicated_state_GiB": 23.457763671875,
+              "live_boundary_GiB": 0.65625
+            },
+            {
+              "stage": 6,
+              "shared": 567590912,
+              "owned": 1006632960,
+              "ep_GB": 56.38979584,
+              "pp_GB": 1.073741824,
+              "dp_GB": 8.637156864,
+              "offnode_GB": 9.710898688,
+              "replicated_state_GiB": 23.457763671875,
+              "live_boundary_GiB": 0.4375
+            },
+            {
+              "stage": 7,
+              "shared": 836030464,
+              "owned": 1006632960,
+              "ep_GB": 56.38979584,
+              "pp_GB": 0.536870912,
+              "dp_GB": 10.222627968,
+              "offnode_GB": 10.75949888,
+              "replicated_state_GiB": 27.45782470703125,
+              "live_boundary_GiB": 0.21875
+            }
+          ],
+          "grid_size": 648,
+          "equal_token_cells": 81,
+          "equal_token_10x_additive": 0,
+          "equal_token_10x_overlap": 0,
+          "equal_token_4x_additive": 15,
+          "equal_token_best_additive": 5.477231265634305,
+          "equal_token_worst_additive": 1.354553155214761,
+          "scenarios": [
+            {
+              "ep_BW": 200,
+              "external_BW": 40,
+              "pre_idle_mfu": 0.35,
+              "peak_load": 1.2,
+              "tokens_relative": 1,
+              "compute_s": 2.4810137056488366,
+              "ep_s": 0.33833877504,
+              "offnode_s": 0.268987472,
+              "overlap_s": 2.4810137056488366,
+              "additive_s": 3.0883399526888367,
+              "overlap_ratio": 4.10206753074376,
+              "additive_ratio": 3.295390378384861,
+              "max_relative_tokens_for_10x_additive": 0.3295390378384861
+            },
+            {
+              "ep_BW": 40,
+              "external_BW": 20,
+              "pre_idle_mfu": 0.2,
+              "peak_load": 1.5,
+              "tokens_relative": 1,
+              "compute_s": 4.8607974421053255,
+              "ep_s": 2.114617344,
+              "offnode_s": 0.537974944,
+              "overlap_s": 4.8607974421053255,
+              "additive_s": 7.513389730105326,
+              "overlap_ratio": 2.0937481733170777,
+              "additive_ratio": 1.354553155214761,
+              "max_relative_tokens_for_10x_additive": 0.1354553155214761
+            },
+            {
+              "ep_BW": 450,
+              "external_BW": 80,
+              "pre_idle_mfu": 0.5,
+              "peak_load": 1.0,
+              "tokens_relative": 1,
+              "compute_s": 1.5983033386955563,
+              "ep_s": 0.12531065742222222,
+              "offnode_s": 0.134493736,
+              "overlap_s": 1.5983033386955563,
+              "additive_s": 1.8581077321177786,
+              "overlap_ratio": 6.367555844298284,
+              "additive_ratio": 5.477231265634305,
+              "max_relative_tokens_for_10x_additive": 0.5477231265634306
+            },
+            {
+              "ep_BW": 200,
+              "external_BW": 40,
+              "pre_idle_mfu": 0.35,
+              "peak_load": 1.2,
+              "tokens_relative": 0.25,
+              "compute_s": 2.4810137056488366,
+              "ep_s": 0.33833877504,
+              "offnode_s": 0.268987472,
+              "overlap_s": 2.4810137056488366,
+              "additive_s": 3.0883399526888367,
+              "overlap_ratio": 16.40827012297504,
+              "additive_ratio": 13.181561513539444,
+              "max_relative_tokens_for_10x_additive": 0.3295390378384861
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
