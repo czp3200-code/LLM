@@ -72,6 +72,14 @@ def main():
             common.append((b0['wall_s']+prep)/(b1['wall_s']+prep))
             check(close(ratios[-1],z['wall_ratio']) and close(common[-1],z['with_common_rebuild_ratio']),'CM cost')
         print('CM',group or 'concurrent','median wall,training proxy,with prep',*[statistics.median(q) for q in (ratios,flops,common)])
+    device=doc('evidence/device-pair.json')
+    previous=doc('evidence/serial/confirm0.json')
+    for key in ['base','compact+count']:
+        d=device[key]
+        check(d['source']==h(root/'device_cm.py') and d['device_name']=='cpu','device check')
+        check(d['step']==previous[key]['step'] and d['confirmed'],'device timing')
+        check(all(close(x,y) for x,y in zip(d['service'],previous[key]['service'])),'device score')
+    print('Independent single-pair CPU replay matched both confirmation steps.')
     print('Evidence replay OK. CPU logs only. No GPU or CI claim.')
 if __name__=='__main__':main()
 

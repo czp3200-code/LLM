@@ -34,6 +34,16 @@ py -3.12 -m venv .venv
 
 最后一条会读取或下载 books.json 锁定的 9 个文本输入、校验 SHA-256、自训 BPE，运行两次 1,000 步，另起进程从第 100 步恢复，再验算。CUDA 不可用会明确退出。更换输出目录可再次运行。若下载版本变化，请将对应原版本放入 raw/，文件名为书号加 .txt。不得跳过散列后仍引用原实测。
 
+## 3090 配对复测
+
+先用上面的命令准备好 data。下列命令做三组串行对照，记录每对 GPU 的设备名、Torch 版本、显存高水位、建表、评分及墙钟时间。未达到两窗 PPL 门槛的组合不汇总倍数。该 CUDA 路径尚无本机读数。
+
+```powershell
+$env:CUDA_VISIBLE_DEVICES = "0"
+.\.venv\Scripts\python.exe device_cm.py --device cuda --out cm-3090
+Get-Content .\cm-3090\summary.json
+```
+
 ## Linux CPU 复跑
 
 ```bash

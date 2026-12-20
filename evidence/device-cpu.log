@@ -1,0 +1,3 @@
+20261223 base 860 110.674 s True
+20261223 compact+count 320 24.374 s True
+{"device": "cpu", "pairs": 1, "median_wall_ratio": 4.540575868824659, "all_ge_2": true, "scope": "fixed book PPL only"}
