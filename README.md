@@ -1,12 +1,52 @@
-# LLM · 从零预训练与算力倍增实验
+# LLM · 从随机初始化到等能力成本验收
 
-[进入工程分支 pretrain/cm-3090](https://github.com/czp3200-code/LLM/tree/pretrain/cm-3090)
+适配目标为 Ryzen 7 5700X、DDR4 64 GB、RTX 3090 24 GB。参考训练器使用 PyTorch、GQA、RoPE、SwiGLU、RMSNorm、AdamW 与可选 FSDP2。启动模型不加载预训练权重。
 
-这个项目以随机初始化、可重放的训练和等能力成本比较为验收标准。目标设备为 Ryzen 7 5700X、64 GB 内存和单张 RTX 3090。
+**当前验收范围**　Linux CPU FP32 夹具已跑通。CUDA、NCCL、真实 FSDP2、多机、正式语料、GPU 显存和正式模型能力均未通过验收。1B 做过随机参数 CPU 前向，优化器更新 0 次。7B 和 70B 只有容量计算与 meta 结构计数，70B 并行仅为设计。
+
+## 先复查已有证据
+
+在仓库根目录用 Python 3.12 执行。此命令只需标准库，不下载模型、数据或依赖。
 
 ```bash
-git clone --branch pretrain/cm-3090 --single-branch https://github.com/czp3200-code/LLM.git
-cd LLM
+python audit.py
 ```
 
-工程分支提供 PyTorch 训练器、中文技术方案、单节点验收命令、实验原始读数和复算工具。CPU 结果只覆盖文中限定的测试，正式 GPU 预算仍需实机校验。仓库不收录训练语料全文、私有数据、训练权重或检索索引。
+| 检查 | 读数 | 复核位置 |
+|---|---|---|
+| 两次 1,000 步，816,000 参数 | 首 20 步 6.705182，第 81–100 步 4.768424，末 100 步相对差 0 | [逐步记录](evidence/traces/)、[结果](evidence/checks.json) |
+| 断点与恢复 | 101–200 步 loss 一致，121 个张量一致 | [恢复脚本](verify.py)、[故障注入](evidence/fault.stdout) |
+| HF 双向转换 | 30 个权重完全相等，最大 logits 误差 1.91e-6 | [转换实测](evidence/bridge.log) |
+| CM 探索复核 | 同一英文书两个窗口，PPL ≤37 连续两次，三新种子串行时间比中位 4.51× | [逐次证据](evidence/serial/)、[复核程序](confirm.py) |
+
+该 CM 结合较窄较浅的模型与固定训练集三元计数，仅用于 teacher-forced 评分。阈值 37 在首次观察后选定。计入同一语料预处理后中位比约 3.73×。不代表裸模型、生成吞吐、1B 训练或通用智能的收益。未将此倍数用于正式预算。
+
+## Windows PowerShell 单卡验收
+
+项目根目录执行。使用独立虚拟环境，无需激活脚本。Python 3.12、可运行 CUDA 12.6 wheel 的驱动与可访问 Project Gutenberg 的网络是前提。
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cu126
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe local.py --device cuda --out acceptance
+```
+
+最后一条会读取或下载 books.json 锁定的 9 个文本输入、校验 SHA-256、自训 BPE，运行两次 1,000 步，另起进程从第 100 步恢复，再验算。CUDA 不可用会明确退出。更换输出目录可再次运行。若下载版本变化，请将对应原版本放入 raw/，文件名为书号加 .txt。不得跳过散列后仍引用原实测。
+
+## Linux CPU 复跑
+
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+python -m pip install -r requirements.txt
+python local.py --device cpu --out acceptance
+python tests.py
+python pack_test.py
+python budget.py
+```
+
+## 实验与安全
+
+[中文评审稿](PRETRAINING.zh-CN.md) 给出正式配置、预算、威胁与发布审查、复现和自检。原始证据读数在 evidence/，若要重跑同名实验请用单独工作副本，以免覆盖原始证据。书籍正文、语料、模型权重、索引、任何密钥均不纳入仓库。对外发布需独立审查。请勿在主力设备直接启动完整 100B 任务。

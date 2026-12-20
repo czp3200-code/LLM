@@ -1,0 +1,50 @@
+{
+  "fixed_before_first_run": true,
+  "ability": "teacher-forced next-token PPL on Gutenberg #12, first and last 16384 target positions measured separately. context resets each 128. No test updates.",
+  "PPL_primary": 180,
+  "PPL_grid": [
+    256,
+    220,
+    200,
+    180,
+    160,
+    140,
+    120,
+    100
+  ],
+  "measure_every": 20,
+  "consecutive": 2,
+  "first_step": 20,
+  "train_tokens_per_step": 2048,
+  "reference_steps": 1000,
+  "arms": [
+    "base",
+    "compact",
+    "base+count",
+    "compact+count",
+    "count_only"
+  ],
+  "seeds": [
+    20261220,
+    20261221,
+    20261222
+  ],
+  "count_weight": 0.5,
+  "count_order": 3,
+  "claim_gate": "both disjoint blocks meet threshold twice in a row. Charge through second hit; evaluate seedwise. If count-only passes, disclose. Distinguish cpu-seconds, training FLOPs and deployment.",
+  "nominal_cpu_tokens_s": 28000,
+  "nominal_cpu_RSS_MiB": 950,
+  "nominal_cpu_end_train_NLL": [
+    4.2,
+    5.8
+  ],
+  "cpu_rate_tolerance": 0.4,
+  "early_loss_20": [
+    5.4,
+    7.6
+  ],
+  "late_loss_20_at_100": [
+    4.4,
+    6.1
+  ]
+}
