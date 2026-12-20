@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "base": "2b3f58ce95c6c8d4792198275a5c84676965e324",
+  "seeds": [
+    7321,
+    7322,
+    7323
+  ],
+  "order": [
+    [
+      "shared",
+      "joint",
+      "grow"
+    ],
+    [
+      "joint",
+      "grow",
+      "shared"
+    ],
+    [
+      "grow",
+      "shared",
+      "joint"
+    ]
+  ],
+  "arms": {
+    "shared": "Dense3, d128, FF352",
+    "joint": "Dense2, d96, FF256",
+    "grow": "First block of same random Dense2, insert identity residual block after step 160"
+  },
+  "cut": 160,
+  "goal": 35,
+  "interval": 20,
+  "confirmations": 2,
+  "limit": 1000,
+  "learning_rate": 0.00225,
+  "batch": 2048,
+  "gate": "same pretraining-only Count3 and cfg/cm-v2.json gate on all three arms",
+  "train_data": "same book data as 0a87757",
+  "retrieval_against": "frozen matched retrieval probe after seed 7312 missed 1.20 with preprocessing",
+  "input_policy": "Four new Gutenberg titles. English evaluation only, U.S. public domain per Gutenberg catalog. Neither weights nor data redistributed.",
+  "scoring": "PG12 head/tail for stopping, PG12 center plus each separate external title after stopping only. No early exit before expansion. Four 4096-target panels per book at (1,3,5,7)/8.",
+  "costs": "All measured child costs including index, final save, expansion, external evaluation and decoding. Also add train preparation and this test preparation to each arm. Excludes network downloads.",
+  "requirements": {
+    "min_time_ratio": 1.2,
+    "each_max_ppl": 1.02,
+    "count_limit": 37,
+    "per_seed": true,
+    "allow_censoring": false
+  },
+  "decision": "Primary: grow vs shared. Incremental: grow vs joint. Control: joint vs shared. Each verdict separate. To promote growth, both primary and incremental must pass on every seed, both time definitions. No production credit.",
+  "external_window": 4096,
+  "external_numerators": [
+    1,
+    3,
+    5,
+    7
+  ],
+  "denominator": 8,
+  "inputs": [
+    {
+      "book": "45",
+      "title": "Anne of Green Gables",
+      "source": "https://www.gutenberg.org/ebooks/45",
+      "sha256": "30312750954df9a0b73b8c97f34e11b0de3cd36cc370c233a4e27d5fcfa80857"
+    },
+    {
+      "book": "972",
+      "title": "The Devil's Dictionary",
+      "source": "https://www.gutenberg.org/ebooks/972",
+      "sha256": "9e81fdb719d7353aeb6b96adbe92044ba759c49d34a7670dd4d64c6274829a0a"
+    },
+    {
+      "book": "768",
+      "title": "Wuthering Heights",
+      "source": "https://www.gutenberg.org/ebooks/768",
+      "sha256": "90aeac022568e77f012b8cd2c9f1049d1c12326d427979d62a37256e70459888"
+    },
+    {
+      "book": "3207",
+      "title": "Leviathan",
+      "source": "https://www.gutenberg.org/ebooks/3207",
+      "sha256": "15e6906ed94dd4fab6edf1d0638de60eb2835b14f2e1174c072e9753585bfa3c"
+    }
+  ]
+}

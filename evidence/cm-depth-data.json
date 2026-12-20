@@ -1,0 +1,76 @@
+{
+  "books": {
+    "3207": {
+      "duplicate": 0,
+      "filtered": 582,
+      "offsets": [
+        54836,
+        168605,
+        282375,
+        396144
+      ],
+      "overlap13": 10,
+      "raw": "15e6906ed94dd4fab6edf1d0638de60eb2835b14f2e1174c072e9753585bfa3c",
+      "rows": 1569,
+      "sha256": "39b28b8063d23e3ab24de1b99a62d47f9e57651af82eca59f6ad252d406efd10",
+      "targets": 16384,
+      "usable_ids": 455077
+    },
+    "45": {
+      "duplicate": 0,
+      "filtered": 180,
+      "offsets": [
+        24217,
+        76747,
+        129278,
+        181808
+      ],
+      "overlap13": 0,
+      "raw": "30312750954df9a0b73b8c97f34e11b0de3cd36cc370c233a4e27d5fcfa80857",
+      "rows": 1652,
+      "sha256": "f1b54fcdd21fed872fff8f46ccfedcfe3555ad090cd99007d87598020c161f39",
+      "targets": 16384,
+      "usable_ids": 210122
+    },
+    "768": {
+      "duplicate": 0,
+      "filtered": 193,
+      "offsets": [
+        28103,
+        88406,
+        148709,
+        209012
+      ],
+      "overlap13": 0,
+      "raw": "90aeac022568e77f012b8cd2c9f1049d1c12326d427979d62a37256e70459888",
+      "rows": 1786,
+      "sha256": "fd6234d409ccce42571d7bc1d096bdd543a588033021aa9b8e3359ef2eb8d7f4",
+      "targets": 16384,
+      "usable_ids": 241212
+    },
+    "972": {
+      "duplicate": 0,
+      "filtered": 343,
+      "offsets": [
+        16103,
+        52405,
+        88708,
+        125010
+      ],
+      "overlap13": 1,
+      "raw": "9e81fdb719d7353aeb6b96adbe92044ba759c49d34a7670dd4d64c6274829a0a",
+      "rows": 1425,
+      "sha256": "021662921708cca241bb54a03c4295172dd72816db61f9c9586104f62f1b680d",
+      "targets": 16384,
+      "usable_ids": 145210
+    }
+  },
+  "original": {
+    "special_tokens_map.json": "9046da57c270c8e74d0f38832b4adce269c9d914ef21d2a0925e7772152dd793",
+    "tokenizer.json": "31d3ab747c36f4e5f8e5a4806b44a09e945e505d2d63ee454396157400bc7435",
+    "tokenizer_config.json": "d12fb9b6cba5032d2930d5cc6a3b968402d50d6cc212b842af8935cd08d3ae14",
+    "train.bin": "5aa304786b69c8557937f2d7899a821c650e4764ed0f86ced73bacb38e31e494",
+    "valid.bin": "c28b43dfa607b15f425e2db09c43c12bdaa1eaa6889c436dd2f3acd17516a75e"
+  },
+  "protocol": "b42e06018dbe9cf9211d553c5f5901f462f5bc06321c124738d34c7358d7d543"
+}
