@@ -1,0 +1,126 @@
+{
+  "version": 1,
+  "scope": "Neural student alone, no retrieval or test-time updates. Pre-specified after screening seed 7330.",
+  "prev": "759481e34c11b611b22be22169405a1cb9849e60",
+  "no_lookup": true,
+  "book_lock": "4f3b37c1ac11ad0c5793c9877955658addcf6940837264ecaf1cbe7c8e76a59d",
+  "external_manifest": "3c8e3f554fa282c06cb8c754a55198dcd9960dc360c1d94c8f4b7893c398a8e3",
+  "arms": {
+    "adam": [
+      "base",
+      128,
+      3,
+      352,
+      0,
+      [],
+      0.00225,
+      1,
+      1,
+      0,
+      1.0
+    ],
+    "full": [
+      "base",
+      128,
+      3,
+      352,
+      0,
+      [],
+      0.004,
+      3,
+      1.5,
+      1,
+      1.0
+    ],
+    "lean": [
+      "base",
+      96,
+      2,
+      192,
+      0,
+      [],
+      0.005,
+      2,
+      1.0,
+      1,
+      1.5
+    ],
+    "solo": [
+      "base",
+      128,
+      1,
+      320,
+      0,
+      [],
+      0.004,
+      3,
+      1.5,
+      1,
+      1.0
+    ]
+  },
+  "fields": [
+    "network",
+    "d",
+    "layers",
+    "ff",
+    "unused for base",
+    "unused for base",
+    "peak_lr",
+    "embedding_mult",
+    "head_and_norm_mult",
+    "spectral_period",
+    "matrix_lr_mult"
+  ],
+  "screening_comparators": [
+    "probe0",
+    "s0",
+    "b2",
+    "b4"
+  ],
+  "seeds": [
+    7331,
+    7332,
+    7333
+  ],
+  "order": [
+    [
+      "adam",
+      "lean",
+      "full",
+      "solo"
+    ],
+    [
+      "lean",
+      "solo",
+      "adam",
+      "full"
+    ],
+    [
+      "full",
+      "adam",
+      "solo",
+      "lean"
+    ]
+  ],
+  "stops": {
+    "adam": 37,
+    "full": 37,
+    "lean": 37,
+    "solo": 37
+  },
+  "cap": 1000,
+  "interval": 20,
+  "consecutive": 2,
+  "threads": 2,
+  "book_and_center_limit": 1.02,
+  "minimum_time": 1.2,
+  "strong_work": 2.0,
+  "minimum_work": 1.2,
+  "stretch_wall": 2.0,
+  "sealed_rule": "PG12 head and tail, each 16384, twice in succession. Fixed LR horizon. Center offset 20480 plus six extra books, no early stopping on these. Require all seven PPL ratios <=1.02 for every seed.",
+  "comparison": "Report lean/adam as primary and lean/full as strong control, full/adam as recipe control. Both wall ratios (child and plus shared preparation) and combined training + Newton-Schulz matrix work per pair must reach 1.20. Separately test every pair at 2x work and 2x wall. Reject incomplete runs. Never treat work as wall or multiply factors. Secondary one-layer challenger solo vs adam, full and lean. Not a replacement for failed primary gates. Same thresholds.",
+  "costing": "Nested linear + ideal causal attention training GEMMs plus 5 quintic polar iterations. Excludes common elementwise operations, embedding gather, eval and decoding from matrix work. Include those, startup, imports, data checks, final save and 16 greedy steps in child wall time. Add both measured common preprocessing stages once per arm in separate column. Report full research spend separately.",
+  "deployment": false,
+  "credit": 1.0
+}
