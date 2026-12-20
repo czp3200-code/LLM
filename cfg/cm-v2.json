@@ -1,0 +1,68 @@
+{
+  "schema": 2,
+  "trial": "paired-compact-v2",
+  "base_commit": "ee1f930c2ba0e022958221c38ae00046ec12d372",
+  "reference": "v1",
+  "design": {
+    "v1": [
+      1,
+      false
+    ],
+    "lr": [
+      1.5,
+      false
+    ],
+    "gate": [
+      1,
+      true
+    ],
+    "joint": [
+      1.5,
+      true
+    ]
+  },
+  "seeds": [
+    7301,
+    7302,
+    7303
+  ],
+  "orders": [
+    [
+      "v1",
+      "joint",
+      "lr",
+      "gate"
+    ],
+    [
+      "gate",
+      "lr",
+      "joint",
+      "v1"
+    ],
+    [
+      "lr",
+      "v1",
+      "gate",
+      "joint"
+    ]
+  ],
+  "primary_ppl": 35,
+  "legacy_ppl": 37,
+  "stop_after": 2,
+  "eval_every": 20,
+  "train_cap": 1000,
+  "eval_block": 16384,
+  "blind_center_start": 20480,
+  "center_max_relative_ppl": 1.02,
+  "gate": {
+    "floor": 0.46,
+    "early": 0.19,
+    "decay": 400,
+    "confidence": 0.18
+  },
+  "budget_gate": 1.2,
+  "required_baseline": "compact with fixed 0.50 trigram; require the joint to beat all single changes before promoting it",
+  "release": "Never apply the small-fixture ratio to the 70B budget",
+  "train_sha": "5aa304786b69c8557937f2d7899a821c650e4764ed0f86ced73bacb38e31e494",
+  "valid_sha": "c28b43dfa607b15f425e2db09c43c12bdaa1eaa6889c436dd2f3acd17516a75e"
+}
