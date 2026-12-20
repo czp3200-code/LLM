@@ -1,0 +1,108 @@
+{
+  "books": {
+    "120": {
+      "duplicate": 2,
+      "filtered": 198,
+      "offsets": [
+        14474,
+        47518,
+        80562,
+        113606
+      ],
+      "overlap13": 5,
+      "raw": "f65a6168abcaaa8d31d1aa31992edb8bb21e54210b7b755c44cfb5e5ee90a5c6",
+      "rows": 1231,
+      "sha256": "ce1aab15ee9c2aa454da64ee2c28656cf606f5a9f362c080c322c59d02d804da",
+      "targets": 16384,
+      "usable_ids": 132176
+    },
+    "1232": {
+      "duplicate": 1,
+      "filtered": 32,
+      "offsets": [
+        10958,
+        36972,
+        62985,
+        88999
+      ],
+      "overlap13": 11,
+      "raw": "fa1d336fe2a4f76c256088085c3e8fab7caae7110632f0f6e084bfba24c074ec",
+      "rows": 332,
+      "sha256": "2b3368825756edee55650a39bc328e685fdd13a03d115fce7daf36f6522ed6b1",
+      "targets": 16384,
+      "usable_ids": 104054
+    },
+    "174": {
+      "duplicate": 0,
+      "filtered": 289,
+      "offsets": [
+        17503,
+        56605,
+        95707,
+        134809
+      ],
+      "overlap13": 3,
+      "raw": "7782dd93e6a457979ef451735c9fe4bd666968c314859d545f0d27a8c9b86aa2",
+      "rows": 1234,
+      "sha256": "2d084d39b0e4b3c08d3a46fdf54ed4ac6290038dd6f934186b60a231d4b46d95",
+      "targets": 16384,
+      "usable_ids": 156408
+    },
+    "205": {
+      "duplicate": 0,
+      "filtered": 41,
+      "offsets": [
+        27047,
+        85239,
+        143430,
+        201622
+      ],
+      "overlap13": 1,
+      "raw": "57720f6886eefdc9eacf8d1a492cb38287ca6d6b2fb11c440bcfd9eaa593ded9",
+      "rows": 544,
+      "sha256": "41ce341def1053c097d938a0957b26e3d2105fa6b603b57549117a301406e324",
+      "targets": 16384,
+      "usable_ids": 232766
+    },
+    "23": {
+      "duplicate": 0,
+      "filtered": 29,
+      "offsets": [
+        8217,
+        28747,
+        49277,
+        69807
+      ],
+      "overlap13": 0,
+      "raw": "5f3bc50f6079b92de0f1f25d3dfd389e523fdc9465ef643c20bd941c4f30c803",
+      "rows": 201,
+      "sha256": "d77fede49d278a9b42abcf47a9a208e35c25ca91d16389709c0d44b99f6c8c7d",
+      "targets": 16384,
+      "usable_ids": 82120
+    },
+    "35": {
+      "duplicate": 0,
+      "filtered": 39,
+      "offsets": [
+        6174,
+        22620,
+        39066,
+        55512
+      ],
+      "overlap13": 0,
+      "raw": "507f5cca3fa0b2bac1d7e6daac24852564639d62a8b9247a7f714511a0b8e032",
+      "rows": 290,
+      "sha256": "1e6468d19ed9845efcffa72ba7d47713b492ca0e6e5731c298bfba4f0d716ebc",
+      "targets": 16384,
+      "usable_ids": 65783
+    }
+  },
+  "original": {
+    "special_tokens_map.json": "9046da57c270c8e74d0f38832b4adce269c9d914ef21d2a0925e7772152dd793",
+    "tokenizer.json": "31d3ab747c36f4e5f8e5a4806b44a09e945e505d2d63ee454396157400bc7435",
+    "tokenizer_config.json": "d12fb9b6cba5032d2930d5cc6a3b968402d50d6cc212b842af8935cd08d3ae14",
+    "train.bin": "5aa304786b69c8557937f2d7899a821c650e4764ed0f86ced73bacb38e31e494",
+    "valid.bin": "c28b43dfa607b15f425e2db09c43c12bdaa1eaa6889c436dd2f3acd17516a75e"
+  },
+  "protocol": "3f58fd2878a95a6f47c26e1d9c1705b550cbc50ed85421c46a6a78cd8e07e7f9"
+}
