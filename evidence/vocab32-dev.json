@@ -1,0 +1,371 @@
+{
+  "index": {
+    "config": "110838a5845d9b531abebfc5329de295ca16ca755095f843e0fb3e47f430616d",
+    "corpus": {
+      "counts": {
+        "en": 85500,
+        "py": 4109,
+        "tex": 2558,
+        "zh": 1158
+      },
+      "dropped": {
+        "duplicate": 3488,
+        "unsafe": 30
+      },
+      "input_bytes": {
+        "en": 5485043,
+        "py": 200494,
+        "tex": 115282,
+        "zh": 193596
+      },
+      "rows_sha": "9c7fe7b43159615e3943a17466ee2ce59ecb9d37f55ec35144efa60b47ef4e41"
+    },
+    "manifest": "f765157902c0f64c2dfa10db62d7e5ad06660829d169615d4f0aefddee3c2f6d",
+    "models": {
+      "phrase24": {
+        "bytes": 1287720,
+        "extra": {
+          "cross_space": 4711,
+          "other": 3481
+        },
+        "sha256": "6005da39bbb2e67dae466da7d23f4a5c75487dc552fc0ebb3888eee7cea6c908",
+        "transition": 24576
+      },
+      "phrase28": {
+        "bytes": 1510214,
+        "extra": {
+          "cross_space": 2333,
+          "other": 1763
+        },
+        "sha256": "f020c844da6550da5db6aee5b3b5cb18707c48510399f44fee2ecda5938816a7",
+        "transition": 28672
+      },
+      "split": {
+        "bytes": 1580701,
+        "extra": {},
+        "sha256": "bc617e2fe5539a206e806457200ff7734b7cf4e2b45720b7e85cff80478be5c1",
+        "transition": 32768
+      },
+      "standard": {
+        "bytes": 1582199,
+        "extra": {},
+        "sha256": "6e03fa729fa82b6544d60e895b7acabbfe210baf1e8a7495e18a6558b7cd7663",
+        "transition": 32768
+      }
+    },
+    "polib": "1.2.0",
+    "source": "dbde57905c1028d9821bfa7d861722c6364867d0b03035f11299ab5b2e9c034b",
+    "tokenizers": "0.21.4"
+  },
+  "inputs": {
+    "zh": {
+      "count": 997,
+      "sha256": "0dbf3a78cfff6f9d6767420f45e1d72976d1c0fa3855773b2693fc3d906a6112",
+      "bytes": 117259,
+      "shared_lines": 0
+    },
+    "en": {
+      "count": 997,
+      "sha256": "5707626a9f8ba45e527d163cb49f23ddd37229839f58bf6fd85408c586087122",
+      "bytes": 125290,
+      "shared_lines": 0
+    },
+    "python": {
+      "count": 5,
+      "sha256": "ca3033c51c19eea79dc9f3134e024e13d6ef43390586eda79913952cbbfa0976",
+      "bytes": 225903,
+      "shared_lines": 0
+    },
+    "math": {
+      "count": 1000,
+      "sha256": "0933ba910ab08ad2d46d6dbeada836d58ead54ab7b2ca248af6c9d1c43b0bff3",
+      "bytes": 520155,
+      "shared_lines": 0
+    }
+  },
+  "evaluator": "c52ce6bb29c4ec0ebbbeb0f325d725c1a17018e9246dbaef0531a36a2b94fea0",
+  "split": "development",
+  "freeze": null,
+  "results": {
+    "standard": {
+      "domains": {
+        "zh": {
+          "tokens": 44594,
+          "p95": 81,
+          "unique": 2743,
+          "split_utf8": 10633,
+          "counts_sha": "f6b60729ee33a6fdc7491f69319d794bb2583fa60934da37ee0982d99a993ce6",
+          "checks": 997
+        },
+        "en": {
+          "tokens": 31894,
+          "p95": 53,
+          "unique": 5060,
+          "split_utf8": 25,
+          "counts_sha": "7dc1c50787fbcbd9f2414ba2fcda60fb26d265572a95073b20eb6d522963c578",
+          "checks": 997
+        },
+        "python": {
+          "tokens": 58805,
+          "p95": 24792,
+          "unique": 3233,
+          "split_utf8": 6,
+          "counts_sha": "5690b60d138b28c922fc7fb0ee1aff7d282d3695b35b1e98691770646b5ac031",
+          "checks": 5
+        },
+        "math": {
+          "tokens": 172057,
+          "p95": 286,
+          "unique": 4413,
+          "split_utf8": 70,
+          "counts_sha": "c35f314561c9eb522db45afd7665d41b369f01f79e11952ed227c40621a91b6d",
+          "checks": 1000
+        }
+      },
+      "probe_count": 519
+    },
+    "split": {
+      "domains": {
+        "zh": {
+          "tokens": 44862,
+          "p95": 82,
+          "unique": 2708,
+          "split_utf8": 10633,
+          "counts_sha": "75bca2c59e06a3c87d21f73e6e197c944af33d0cb0a1dfe6ce05028d5fd6a75a",
+          "checks": 997
+        },
+        "en": {
+          "tokens": 32132,
+          "p95": 54,
+          "unique": 5042,
+          "split_utf8": 25,
+          "counts_sha": "c93e9a9df0d19648d7a5a1bcbc67e79ce8d38215d9cf861ee567f01e449455ac",
+          "checks": 997
+        },
+        "python": {
+          "tokens": 63553,
+          "p95": 26699,
+          "unique": 3313,
+          "split_utf8": 6,
+          "counts_sha": "47065b9265ebb571b50941cf2975b6c0956fa71def03d168f0db6636569b6dcd",
+          "checks": 5
+        },
+        "math": {
+          "tokens": 181152,
+          "p95": 300,
+          "unique": 4378,
+          "split_utf8": 70,
+          "counts_sha": "41481a0cb2b95db93ed99245f86a0d0f6bb520742823e6e83dcf932e39bf518d",
+          "checks": 1000
+        }
+      },
+      "probe_count": 519
+    },
+    "phrase28": {
+      "domains": {
+        "zh": {
+          "tokens": 44781,
+          "p95": 82,
+          "unique": 2709,
+          "split_utf8": 10632,
+          "counts_sha": "0fba389b66e7cd145477c3ace99f4f2d2937c82a5536ab380452403353967858",
+          "checks": 997
+        },
+        "en": {
+          "tokens": 29812,
+          "p95": 51,
+          "unique": 5505,
+          "split_utf8": 25,
+          "counts_sha": "9b00e527e39d9df963277c974041429a7703ec8766f0e44eb362f03581d8872c",
+          "checks": 997
+        },
+        "python": {
+          "tokens": 57424,
+          "p95": 23958,
+          "unique": 4084,
+          "split_utf8": 6,
+          "counts_sha": "0cfd03a2472560285b3394298e2b744b2292fb719ec340fe4e4750d37d5e05d8",
+          "checks": 5
+        },
+        "math": {
+          "tokens": 168806,
+          "p95": 280,
+          "unique": 4992,
+          "split_utf8": 70,
+          "counts_sha": "192921f1e0188e1047aaa4f8b165cd3394327168bd0f4eb51ddab72db7a6b601",
+          "checks": 1000
+        }
+      },
+      "probe_count": 519
+    },
+    "phrase24": {
+      "domains": {
+        "zh": {
+          "tokens": 44634,
+          "p95": 82,
+          "unique": 2738,
+          "split_utf8": 10658,
+          "counts_sha": "6885b579a44a18b0d004495a594a96f82262e2f94e9b75cf743a5f57e11e94ec",
+          "checks": 997
+        },
+        "en": {
+          "tokens": 29278,
+          "p95": 50,
+          "unique": 5842,
+          "split_utf8": 25,
+          "counts_sha": "d3f067270fd672e36df467d5b1050a768511b068c3b6b48841ffef57bea2b53d",
+          "checks": 997
+        },
+        "python": {
+          "tokens": 56224,
+          "p95": 23434,
+          "unique": 4461,
+          "split_utf8": 6,
+          "counts_sha": "51d408ffd622350fc57e6e323c35f57b77b15af05b1fc0090c13bff7146d3e42",
+          "checks": 5
+        },
+        "math": {
+          "tokens": 166610,
+          "p95": 278,
+          "unique": 5388,
+          "split_utf8": 70,
+          "counts_sha": "808c73218757941833b49d53870c1f026caee4a2fc11f164a7861f6197ead81d",
+          "checks": 1000
+        }
+      },
+      "probe_count": 519
+    },
+    "split-dp": {
+      "domains": {
+        "zh": {
+          "tokens": 44806,
+          "p95": 82,
+          "unique": 2775,
+          "split_utf8": 10661,
+          "counts_sha": "c115c50a89a2a6190b012bb6800f0a524e8f29e55206376dd1d49692d4fe9348",
+          "checks": 997
+        },
+        "en": {
+          "tokens": 31727,
+          "p95": 53,
+          "unique": 5131,
+          "split_utf8": 25,
+          "counts_sha": "0ec6e1e45f5e27996aa99c54947b6602883a0e15a9db8837bf16f5905a9e352c",
+          "checks": 997
+        },
+        "python": {
+          "tokens": 63112,
+          "p95": 26481,
+          "unique": 3326,
+          "split_utf8": 6,
+          "counts_sha": "4512c64b7d965515eeae605d93e09f454ba1a4b7248492a4bfd3a86fc54c429c",
+          "checks": 5
+        },
+        "math": {
+          "tokens": 180271,
+          "p95": 298,
+          "unique": 4416,
+          "split_utf8": 70,
+          "counts_sha": "22e4af50b7effe99a979c7fe5913c4262031a26fb1ce534193cc5b3fbf4c2546",
+          "checks": 1000
+        }
+      },
+      "probe_count": 519
+    },
+    "phrase28-dp": {
+      "domains": {
+        "zh": {
+          "tokens": 44722,
+          "p95": 82,
+          "unique": 2764,
+          "split_utf8": 10661,
+          "counts_sha": "41368012c637340407fef9958d78933813f0526fe16a8aa443bc5a43ea2d3691",
+          "checks": 997
+        },
+        "en": {
+          "tokens": 29012,
+          "p95": 49,
+          "unique": 6026,
+          "split_utf8": 25,
+          "counts_sha": "22eb272115744e4f43cd843d5aed40887d63df502bc4d46df40329cca94a9726",
+          "checks": 997
+        },
+        "python": {
+          "tokens": 56332,
+          "p95": 23408,
+          "unique": 4372,
+          "split_utf8": 6,
+          "counts_sha": "42d53b344bb1b889d6be0fd7470f7e3d0951f5e0e47d096551a49f00a188fa39",
+          "checks": 5
+        },
+        "math": {
+          "tokens": 167009,
+          "p95": 276,
+          "unique": 5586,
+          "split_utf8": 70,
+          "counts_sha": "432869af4b2c1d9cfb0f229f9e4410d518efb08764f7ed2a13b2d2d3799be712",
+          "checks": 1000
+        }
+      },
+      "probe_count": 519
+    },
+    "phrase24-dp": {
+      "domains": {
+        "zh": {
+          "tokens": 44575,
+          "p95": 82,
+          "unique": 2799,
+          "split_utf8": 10687,
+          "counts_sha": "a7d8f1fc7c969721d08f725ee3ed92d98746ddae9b55efe085cf4ca52293d662",
+          "checks": 997
+        },
+        "en": {
+          "tokens": 28390,
+          "p95": 48,
+          "unique": 6535,
+          "split_utf8": 25,
+          "counts_sha": "45307648059b2a83f5b37cae93be75adcbb4e0060beca94e80dcb8c612c2dd7a",
+          "checks": 997
+        },
+        "python": {
+          "tokens": 54943,
+          "p95": 22756,
+          "unique": 4919,
+          "split_utf8": 6,
+          "counts_sha": "8f7be07c38bc9c4f986a9a830a386f57e646e97a035d33d5062c51630d9eb2a2",
+          "checks": 5
+        },
+        "math": {
+          "tokens": 164461,
+          "p95": 273,
+          "unique": 6198,
+          "split_utf8": 70,
+          "counts_sha": "000ff39bc0cfe631ca622ee419dfee1c86d49bf51b98753e4b6f72b48dcea98d",
+          "checks": 1000
+        }
+      },
+      "probe_count": 519
+    }
+  },
+  "decision": {
+    "winner": "phrase24-dp",
+    "admissible": [
+      "standard",
+      "phrase28",
+      "phrase24",
+      "phrase28-dp",
+      "phrase24-dp"
+    ],
+    "ratios": {
+      "standard": 1.0,
+      "split": 0.9663513395523659,
+      "phrase28": 1.0228488880751359,
+      "phrase24": 1.0358553783332247,
+      "split-dp": 0.9719872037150977,
+      "phrase28-dp": 1.0359669288070648,
+      "phrase24-dp": 1.0513051252424066
+    },
+    "best_native": "phrase24",
+    "production_credit": 1
+  }
+}

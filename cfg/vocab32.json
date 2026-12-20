@@ -1,0 +1,10 @@
+{
+ "seed": 7421, "size": 32768, "special": ["<pad>", "<s>", "</s>", "<unk>"],
+ "weights": {"zh": 16, "py": 10, "tex": 15, "en": 1},
+ "plans": {"standard":32768, "split":32768, "phrase28":28672, "phrase24":24576},
+ "domains": ["zh", "en", "python", "math"],
+ "raw_limit": 1.02, "ratio_goal": 1.25, "stretch": 1.60,
+ "selection": "On development only, minimize equal-byte tokens/B among lossless variants with no domain above 1.02 of standard and math at most 1.00. Keep standard if no win. Evaluate only winner and standard on reserved. Also report pure HF candidates separately. No retraining from reserved.",
+ "numeric": "three-digit runs maximum in split and phrase models. Shortest segmentation respects newlines and digit-run boundaries.",
+ "status": "research only; no production credit"
+}
