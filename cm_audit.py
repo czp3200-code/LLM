@@ -46,7 +46,7 @@ def check_ep(first,second):
     for run in [first,second]:
         for r in run['ranks']:del r['pid']
     require(first==second,'two CPU EP replays diverged')
-    print('EP2 file transport, two process launches and four cases each. No native Gloo/NCCL credit.')
+    print('EP2 file transport, two process launches and four cases each. Separate from native Gloo. No NCCL credit.')
 
 def main():
     root=Path('evidence')

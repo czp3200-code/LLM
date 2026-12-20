@@ -1,0 +1,10 @@
+{
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "ram_bytes": 10451402752,
+  "system": "Linux",
+  "ddr_type": "not_verified",
+  "torch": "2.8.0+cpu",
+  "cuda": null,
+  "available": false
+}
+CUDA unavailable; CPU results cannot be substituted

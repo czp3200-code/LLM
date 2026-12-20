@@ -1,0 +1,218 @@
+{
+  "origin": "https://github.com/czp3200-code/LLM/actions/runs/50590143257/job/156102083807",
+  "commit": "f062cefef44b70de8072d8b7bf296acd04924a73",
+  "run_id": 50590143257,
+  "run_status": "success",
+  "job_id": 156102083807,
+  "native_step": {
+    "name": "Native Gloo two-process Top-2 and Top-4",
+    "status": "completed",
+    "conclusion": "success",
+    "number": 6
+  },
+  "tests_step": {
+    "name": "Negative controls and algebra",
+    "status": "completed",
+    "conclusion": "success",
+    "number": 7
+  },
+  "process": "Parsed native measurement from GitHub job stdout. UTC log prefixes removed. No re-running or editing measured fields.",
+  "native": {
+    "scope": "reduced_CPU_algebra",
+    "device": "cpu",
+    "dtype": "float32",
+    "backend": "gloo",
+    "seed": 7310,
+    "torch": "2.8.0+cpu",
+    "hardware70B": false,
+    "booked_multiplier": 1,
+    "tolerance": {
+      "nll": 0.000002,
+      "gradient": 0.000002,
+      "parameter": 0.00002,
+      "logits": 0.0001,
+      "moment": 0.000002
+    },
+    "source": {
+      "cm_ep_check.py": "1467b8eaf85880d29ee8825ef6f283cd0703768e8aa2a035511b6e259d0f6b96",
+      "cm_experts.py": "ba81de07569012ce57e5a9d956ff0d1199435be413897499e9962577f084b301",
+      "model.py": "33186842afe50174aef2f8ee810e661618d2cef3ed63ee59ba522a87ef762465",
+      "cfg/cm-70b.json": "6256b9979d004b32a525c56b9d6751736c8c280da07fe5bbffce9b01e84ea9d8",
+      "cm_plan.py": "571a45a9130dafdfb22d336d23d58d36386dbd2648257788c9dd5db7fb6c079b"
+    },
+    "ranks": [
+      {
+        "rank": 0,
+        "pid": 2558,
+        "cases": [
+          {
+            "k": 2,
+            "forced_empty": false,
+            "inputs": 16,
+            "owners": [
+              255,
+              225
+            ],
+            "gradient_tensors": 122,
+            "inactive_tensors": 0,
+            "nll_full": 4.903446674346924,
+            "nll_merged": 4.903446674346924,
+            "max_abs": {
+              "nll": 0,
+              "gradient": 2.9802322387695312e-8,
+              "parameter": 0.0000016391277313232422,
+              "moment": 3.259629011154175e-9,
+              "logits": 1.1920928955078125e-7
+            }
+          },
+          {
+            "k": 2,
+            "forced_empty": true,
+            "inputs": 16,
+            "owners": [
+              480,
+              0
+            ],
+            "gradient_tensors": 92,
+            "inactive_tensors": 30,
+            "nll_full": 4.845569610595703,
+            "nll_merged": 4.845569610595703,
+            "max_abs": {
+              "nll": 0,
+              "gradient": 2.2351741790771484e-8,
+              "parameter": 9.178183972835541e-7,
+              "moment": 2.3283064365386963e-9,
+              "logits": 1.1920928955078125e-7
+            }
+          },
+          {
+            "k": 4,
+            "forced_empty": false,
+            "inputs": 16,
+            "owners": [
+              490,
+              470
+            ],
+            "gradient_tensors": 122,
+            "inactive_tensors": 0,
+            "nll_full": 4.857824325561523,
+            "nll_merged": 4.857824802398682,
+            "max_abs": {
+              "nll": 4.76837158203125e-7,
+              "gradient": 1.4901161193847656e-8,
+              "parameter": 0.000004268717020750046,
+              "moment": 1.862645149230957e-9,
+              "logits": 3.3155083656311035e-7
+            }
+          },
+          {
+            "k": 4,
+            "forced_empty": true,
+            "inputs": 16,
+            "owners": [
+              960,
+              0
+            ],
+            "gradient_tensors": 122,
+            "inactive_tensors": 0,
+            "nll_full": 4.844334125518799,
+            "nll_merged": 4.844334602355957,
+            "max_abs": {
+              "nll": 4.76837158203125e-7,
+              "gradient": 1.862645149230957e-8,
+              "parameter": 0.000001650303602218628,
+              "moment": 1.862645149230957e-9,
+              "logits": 1.4901161193847656e-7
+            }
+          }
+        ]
+      },
+      {
+        "rank": 1,
+        "pid": 2559,
+        "cases": [
+          {
+            "k": 2,
+            "forced_empty": false,
+            "inputs": 32,
+            "owners": [
+              255,
+              225
+            ],
+            "gradient_tensors": 122,
+            "inactive_tensors": 0,
+            "nll_full": 4.903446674346924,
+            "nll_merged": 4.903446674346924,
+            "max_abs": {
+              "nll": 0,
+              "gradient": 2.9802322387695312e-8,
+              "parameter": 0.0000016391277313232422,
+              "moment": 3.259629011154175e-9,
+              "logits": 1.7881393432617188e-7
+            }
+          },
+          {
+            "k": 2,
+            "forced_empty": true,
+            "inputs": 32,
+            "owners": [
+              480,
+              0
+            ],
+            "gradient_tensors": 62,
+            "inactive_tensors": 60,
+            "nll_full": 4.845569610595703,
+            "nll_merged": 4.845569610595703,
+            "max_abs": {
+              "nll": 0,
+              "gradient": 2.2351741790771484e-8,
+              "parameter": 9.178183972835541e-7,
+              "moment": 2.3283064365386963e-9,
+              "logits": 1.7881393432617188e-7
+            }
+          },
+          {
+            "k": 4,
+            "forced_empty": false,
+            "inputs": 32,
+            "owners": [
+              490,
+              470
+            ],
+            "gradient_tensors": 122,
+            "inactive_tensors": 0,
+            "nll_full": 4.857824325561523,
+            "nll_merged": 4.857824802398682,
+            "max_abs": {
+              "nll": 4.76837158203125e-7,
+              "gradient": 1.4901161193847656e-8,
+              "parameter": 0.000004268717020750046,
+              "moment": 1.862645149230957e-9,
+              "logits": 7.152557373046875e-7
+            }
+          },
+          {
+            "k": 4,
+            "forced_empty": true,
+            "inputs": 32,
+            "owners": [
+              960,
+              0
+            ],
+            "gradient_tensors": 62,
+            "inactive_tensors": 60,
+            "nll_full": 4.844334125518799,
+            "nll_merged": 4.844334602355957,
+            "max_abs": {
+              "nll": 4.76837158203125e-7,
+              "gradient": 1.862645149230957e-8,
+              "parameter": 0.000001650303602218628,
+              "moment": 1.862645149230957e-9,
+              "logits": 2.086162567138672e-7
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

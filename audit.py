@@ -82,6 +82,8 @@ def main():
     print('Independent single-pair CPU replay matched both confirmation steps.')
     from cm_audit import main as audit_cm
     audit_cm()
-    print('Evidence replay OK. CPU logs only. No GPU or CI claim.')
+    from cm_release_audit import main as audit_transfer
+    audit_transfer()
+    print('Evidence replay OK. CPU records only, including pinned native Gloo CI. No GPU credit.')
 if __name__=='__main__':main()
 
