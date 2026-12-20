@@ -84,7 +84,7 @@ V2 的单对墙钟比分别是 1.3882、1.3499 和 1.2014，最低值只略高�
 | 分阶段扩层 | 先试一半预算在半深度，其后恢复全模型。早期减少激活计算 | 从头全深度。层间尺度或能力断崖、迁移超预算时放弃 | 复制优化器时钟、失活新层、位置错位 | 扩层前后 logits、旧 Adam 矩、训练游标、新分支首批梯度、末端能力 |
 | 只保留经过核验的训练集索引 | 计数只用于单独的系统臂，主权重能力必须裸测 | 关闭借助检索的推理，发布版重新验收 | 仅记忆短语、泄露和撤销后仍被查到 | 单表、裸神经、组合三路评分，访问审查和删除回放 |
 
-**路由的实际执行**　按 token 对全部 64 个专家评分，只将选择结果稳定排序。按照专家所有者打包激活与本地编号，交换变长 split sizes，再做可微 dispatch 和反向回传。按逆置换还原顺序，再乘归一化原始权重。空目标 rank 保留梯度边。校正直方图必须在累积完成后跨同一层所有 token 来源求和，不能把不同 PP stage 混在一起。当前实现具备通信调用，未建立真实进程组验证。CPU 只实测张量重排、空目标和梯度对照。
+**路由的实际执行**　按 token 对全部 64 个专家评分，只将选择结果稳定排序。按照专家所有者打包激活与本地编号，交换变长 split sizes，再做可微 dispatch 和反向回传。按逆置换还原顺序，再乘归一化原始权重。空目标 rank 保留梯度边。校正直方图必须在累积完成后跨同一层所有 token 来源求和，不能把不同 PP stage 混在一起。CPU 双进程文件传输已核对前向与反向，原生 Gloo 初始化失败，未验证 NCCL。
 
 **映射**　令 r 为专家复制组号，p 为 PP 段，e 为专家 rank，t 为 TP 分片，rank=(((r×PP+p)×EP+e)×TP+t)。每节点容纳一个 stage 的 TP×EP=8。后期每个 EP rank 保存连续 8 个专家，attention 与共享参数的 DP=64，专家的 DP=8。EP rank 读互不相同样本，不能把 EP 乘进参数分片后又漏掉批量。早期 attention DP=128，16 个 micro，后期为 32 个 micro。非交错 1F1B 气泡分别为 15.79%、17.95%。同一卡故障会使所属专家组、流水副本与相关 DP 失效，重新拉起全组，只读上一完整世代。
 
@@ -93,6 +93,22 @@ V2 的单对墙钟比分别是 1.3882、1.3499 和 1.2014，最低值只略高�
 缩比 Dense 从随机权重训 60 步，在同一步把 2 层变成 4 层，再从该原生断点继续到第 120 步。原模型 21 个参数张量连同 Adam 状态继承，18 个新增张量的两个矩与步号置零。转换前后固定验证 NLL 都为 5.267731，120 步为 4.967184，逐元素 logits 最大差为 0。新残差输出矩阵均有实际更新。这里没有把阶段之间的自然损失下降当成比全深度训练更优的证据。
 
 缩比 MoE 的随机张量图测试中，6→12 层的 logits 最大差为 0，路由事件从 720 到 1,440，新输出矩阵中 52 个有非零值，优化器重载后 logits 最大差为 0。仅限缩比图。两个结果见 [cm-growth-audit.json](evidence/cm-growth-audit.json)。真实 70B 只用 torch.device('meta') 生成无存储结构和清单。
+
+
+### 3.4　双进程专家并行的反例测试
+
+[cm_ep_check.py](cm_ep_check.py) 在同一 CPU 主机上以 FP32 启动两个独立进程。每个进程仅持有 8 个路由专家中的 4 个来执行分片路径，另建全专家副本作独立数值对照。缩比图含 6 层，5 层使用专家，宽度 64，词表 128。两个进程分别处理 16、32 个目标 token，按实际 token 数加权损失。共享参数梯度求和，专家只接收被分发给它的梯度。每个用例各做一次带重计算的前向、反向和 AdamW 更新，再检查路由偏置和输出。此处专门构造空接收端，不能据此放宽生产负载约束。
+
+| 用例 | 接收端 0 / 1 的路由条数 | 最大梯度绝对误差 | 更新后 logits 最大绝对误差 |
+|---|---:|---:|---:|
+| Top‑2 正常 | 255 / 225 | 2.24×10⁻⁸ | 1.20×10⁻⁷ |
+| Top‑2 全部发往 0 | 480 / 0 | 2.24×10⁻⁸ | 1.79×10⁻⁷ |
+| Top‑4 正常 | 490 / 470 | 1.50×10⁻⁸ | 3.43×10⁻⁷ |
+| Top‑4 全部发往 0 | 960 / 0 | 1.87×10⁻⁸ | 2.09×10⁻⁷ |
+
+表内误差向上取整至三位有效数字。每轮每进程进入 280 次 all-to-all 调用和 264 次 SUM，包含前向、重算、反向与更新后验证。两次独立启动除 PID 外逐项一致。[第一次](evidence/cm-ep-1.json) 和 [第二次](evidence/cm-ep-2.json) 记录源码散列、每端分配、误差和容差。没有给这项数值测试计算任何 CM。
+
+**传输边界**　PyTorch 的可微 all_to_all_single 走项目自建的同步 CPU FileStore 测试后端。张量确实跨进程传递，未计时。原生 Gloo 在创建 TCP 设备时报 Operation not permitted，保留了[去除主机目录的失败日志](evidence/cm-ep-gloo.log)。两条命令相互独立，不自动降级。原生多卡通信、带宽和超时恢复仍未验证。
 
 ## 4　70B 联合核算与 10× 的条件
 
@@ -158,8 +174,11 @@ python cm_plan.py --no-meta
 python cm_joint.py --no-meta
 python cm_guard.py
 python cm_tests.py
+python cm_ep_check.py --backend files
 python cm_plan.py --mesh conditional
 ```
+
+实际复测原生 CPU Gloo 可另行运行 `python cm_ep_check.py --backend gloo`。当前环境这条命令失败，不计入通过项。
 
 外部审核格式见 [cm_tests.py](cm_tests.py) 的 synthetic() 与 [cm_guard.py](cm_guard.py)。synthetic() 是刻意构造的负面测试配套夹具，不能进入实际结果。协议由审批人独立冻结，SHA-256 输入为以 sort_keys=True、separators=(',',':')、allow_nan=False 编码的 protocol 对象 UTF-8 字节。校验文件时从独立登记记录传入 --protocol-sha256。未提供真实 bundle 时不接受默认成功值。
 
@@ -218,7 +237,7 @@ python cm_score.py --snapshot runs/S/step0000100-at0000100 --windows 128
 | B · [Gemma 3 Technical Report, 2503.19786](https://arxiv.org/pdf/2503.19786) | §2、§5.2、图 3，局部与全局 5∶1，窗口 1,024 | 只测试了分块数值正确性，不能宣称内核更快 |
 | B · [Mixture-of-Depths, 2404.02258](https://arxiv.org/pdf/2404.02258) | §3.5、图 6，讨论跨序列 top‑k 的非因果性 | 拒绝基于未来 token 的路由。此处只在当前 token 的专家维做选择 |
 | C · [Conditional Memory via Scalable Lookup, 2601.07372](https://arxiv.org/pdf/2601.07372) | §2.2、§2.3 检索与上下文门控方向 | 只保留为未来学习型查表对照，不把三元计数包装成 Engram |
-| A 未实测 · [PyTorch v2.8.0](https://github.com/pytorch/pytorch/blob/v2.8.0/torch/distributed/nn/functional.py) | torch/distributed/nn/functional.py 的 _AlltoAllSingle.forward/backward。最小命令 `python -c "from torch.distributed.nn.functional import all_to_all_single as op; print(op.__name__)"` 预期 all_to_all_single | 已核对本地安装实现与调用签名。多 rank 真实传输和 NCCL 未实测 |
+| A 局部实测 · [PyTorch v2.8.0](https://github.com/pytorch/pytorch/blob/v2.8.0/torch/distributed/nn/functional.py) | torch/distributed/nn/functional.py 的 _AlltoAllSingle.forward/backward。最小命令 `python -c "from torch.distributed.nn.functional import all_to_all_single as op; print(op.__name__)"` 预期 all_to_all_single | CPU 文件后端实测可微交换。原生 Gloo 失败，NCCL 未实测 |
 
 ## 7　自检与结论
 
@@ -228,7 +247,9 @@ python cm_score.py --snapshot runs/S/step0000100-at0000100 --windows 128
 | 对强 Dense 等阈值直跑 | ❌ | [原始失败证据](evidence/cm-direct/)，7304、7305 越界，保留为反例 |
 | 单独设定余量后的复核 | ✅ 限 CPU 实验 | [新种子与原始记录](evidence/cm-margin/)，不能替换第一轮结论 |
 | 分布归一、后缀隔离、真实断点恢复、门控与路由反例 | ✅ 缩比 | [16 项 CPU 测试](evidence/cm-tests.log)、[断点变换](evidence/cm-growth-audit.json) |
+| CPU 两进程专家路由与反向 | ✅ 仅文件传输 | [两轮独立复核](cm_audit.py)，Top‑2 与 Top‑4 的零接收及不等批量均合格 |
+| 原生 Gloo 与 NCCL | ❌ | [Gloo 失败日志](evidence/cm-ep-gloo.log)。在允许本地 TCP 的 CPU 环境复测 Gloo，NCCL 须独立 GPU 测试 |
 | 70B 参数计数、拓扑映射和联合核算 | ✅ 仅结构 | [单阶段](evidence/cm-70b-plan.json)、[联合](evidence/cm-70b-joint.json)，可由标准库离线复算 |
 | RTX 3090 的 1B 质量、峰值与时间 | ❌ | 尚未取得该主机的日志。先跑配对程序和真实合规小预算，再决定放量 |
 | 独立语料、外部生成质量、索引撤销 | ❌ | 同一英文书不能证明跨域。冻结独立评测与服务负载，审查权利与撤回链 |
-| 70B 实机、实际专家通信、等能力全成本 10× | ❌ 按范围不执行实机 | 无实测，不能计入生产预算。只保留设计、代码、结构计数、负例和外部证据审核能力 |
+| 70B 实机、集群专家通信、等能力全成本 10× | ❌ 按范围不执行实机 | 无实测，不能计入生产预算。只保留设计、代码、结构计数、负例和外部证据审核能力 |

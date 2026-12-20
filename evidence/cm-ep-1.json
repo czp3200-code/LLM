@@ -1,0 +1,202 @@
+{
+  "scope": "reduced_CPU_algebra",
+  "device": "cpu",
+  "dtype": "float32",
+  "backend": "files",
+  "seed": 7310,
+  "torch": "2.8.0+cpu",
+  "hardware70B": false,
+  "booked_multiplier": 1.0,
+  "tolerance": {
+    "nll": 2e-06,
+    "gradient": 2e-06,
+    "parameter": 2e-05,
+    "logits": 0.0001,
+    "moment": 2e-06
+  },
+  "source": {
+    "cm_ep_check.py": "1467b8eaf85880d29ee8825ef6f283cd0703768e8aa2a035511b6e259d0f6b96",
+    "cm_experts.py": "ba81de07569012ce57e5a9d956ff0d1199435be413897499e9962577f084b301",
+    "model.py": "33186842afe50174aef2f8ee810e661618d2cef3ed63ee59ba522a87ef762465",
+    "cfg/cm-70b.json": "6256b9979d004b32a525c56b9d6751736c8c280da07fe5bbffce9b01e84ea9d8",
+    "cm_plan.py": "571a45a9130dafdfb22d336d23d58d36386dbd2648257788c9dd5db7fb6c079b"
+  },
+  "ranks": [
+    {
+      "rank": 0,
+      "pid": 16,
+      "cases": [
+        {
+          "k": 2,
+          "forced_empty": false,
+          "inputs": 16,
+          "owners": [
+            255,
+            225
+          ],
+          "gradient_tensors": 122,
+          "inactive_tensors": 0,
+          "nll_full": 4.903446674346924,
+          "nll_merged": 4.903446674346924,
+          "max_abs": {
+            "nll": 0.0,
+            "gradient": 2.2351741790771484e-08,
+            "parameter": 5.039910320192575e-07,
+            "moment": 1.862645149230957e-09,
+            "logits": 1.1920928955078125e-07
+          }
+        },
+        {
+          "k": 2,
+          "forced_empty": true,
+          "inputs": 16,
+          "owners": [
+            480,
+            0
+          ],
+          "gradient_tensors": 92,
+          "inactive_tensors": 30,
+          "nll_full": 4.845569610595703,
+          "nll_merged": 4.845569610595703,
+          "max_abs": {
+            "nll": 0.0,
+            "gradient": 2.2351741790771484e-08,
+            "parameter": 3.7671998143196106e-07,
+            "moment": 1.862645149230957e-09,
+            "logits": 1.1920928955078125e-07
+          }
+        },
+        {
+          "k": 4,
+          "forced_empty": false,
+          "inputs": 16,
+          "owners": [
+            490,
+            470
+          ],
+          "gradient_tensors": 122,
+          "inactive_tensors": 0,
+          "nll_full": 4.857824325561523,
+          "nll_merged": 4.857824802398682,
+          "max_abs": {
+            "nll": 4.76837158203125e-07,
+            "gradient": 1.4901161193847656e-08,
+            "parameter": 2.3441389203071594e-06,
+            "moment": 1.6298145055770874e-09,
+            "logits": 3.2782554626464844e-07
+          }
+        },
+        {
+          "k": 4,
+          "forced_empty": true,
+          "inputs": 16,
+          "owners": [
+            960,
+            0
+          ],
+          "gradient_tensors": 122,
+          "inactive_tensors": 0,
+          "nll_full": 4.844334125518799,
+          "nll_merged": 4.844334125518799,
+          "max_abs": {
+            "nll": 0.0,
+            "gradient": 1.862645149230957e-08,
+            "parameter": 4.0978193283081055e-07,
+            "moment": 1.862645149230957e-09,
+            "logits": 1.4901161193847656e-07
+          }
+        }
+      ],
+      "exchanges": 280,
+      "sums": 264
+    },
+    {
+      "rank": 1,
+      "pid": 17,
+      "cases": [
+        {
+          "k": 2,
+          "forced_empty": false,
+          "inputs": 32,
+          "owners": [
+            255,
+            225
+          ],
+          "gradient_tensors": 122,
+          "inactive_tensors": 0,
+          "nll_full": 4.903446674346924,
+          "nll_merged": 4.903446674346924,
+          "max_abs": {
+            "nll": 0.0,
+            "gradient": 2.2351741790771484e-08,
+            "parameter": 5.039910320192575e-07,
+            "moment": 1.862645149230957e-09,
+            "logits": 1.1920928955078125e-07
+          }
+        },
+        {
+          "k": 2,
+          "forced_empty": true,
+          "inputs": 32,
+          "owners": [
+            480,
+            0
+          ],
+          "gradient_tensors": 62,
+          "inactive_tensors": 60,
+          "nll_full": 4.845569610595703,
+          "nll_merged": 4.845569610595703,
+          "max_abs": {
+            "nll": 0.0,
+            "gradient": 2.2351741790771484e-08,
+            "parameter": 3.7671998143196106e-07,
+            "moment": 1.862645149230957e-09,
+            "logits": 1.7881393432617188e-07
+          }
+        },
+        {
+          "k": 4,
+          "forced_empty": false,
+          "inputs": 32,
+          "owners": [
+            490,
+            470
+          ],
+          "gradient_tensors": 122,
+          "inactive_tensors": 0,
+          "nll_full": 4.857824325561523,
+          "nll_merged": 4.857824802398682,
+          "max_abs": {
+            "nll": 4.76837158203125e-07,
+            "gradient": 1.4901161193847656e-08,
+            "parameter": 2.3441389203071594e-06,
+            "moment": 1.6298145055770874e-09,
+            "logits": 3.427267074584961e-07
+          }
+        },
+        {
+          "k": 4,
+          "forced_empty": true,
+          "inputs": 32,
+          "owners": [
+            960,
+            0
+          ],
+          "gradient_tensors": 62,
+          "inactive_tensors": 60,
+          "nll_full": 4.844334125518799,
+          "nll_merged": 4.844334125518799,
+          "max_abs": {
+            "nll": 0.0,
+            "gradient": 1.862645149230957e-08,
+            "parameter": 4.0978193283081055e-07,
+            "moment": 1.862645149230957e-09,
+            "logits": 2.086162567138672e-07
+          }
+        }
+      ],
+      "exchanges": 280,
+      "sums": 264
+    }
+  ]
+}

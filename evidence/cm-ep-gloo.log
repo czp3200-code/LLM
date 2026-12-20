@@ -1,0 +1,40 @@
+Command: GLOO_SOCKET_IFNAME=lo python cm_ep_check.py --backend gloo
+Exit: 1
+Home and workspace prefixes redacted.
+W1220 14:01:31.920000 5 torch/multiprocessing/spawn.py:169] Terminating process 16 via signal SIGTERM
+Traceback (most recent call last):
+  File "cm_ep_check.py", line 205, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "cm_ep_check.py", line 190, in main
+    mp.spawn(worker,args=(args.backend,tmp),nprocs=2,join=True)
+  File "~/.local/lib/python3.12/site-packages/torch/multiprocessing/spawn.py", line 340, in spawn
+    return start_processes(fn, args, nprocs, join, daemon, start_method="spawn")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.local/lib/python3.12/site-packages/torch/multiprocessing/spawn.py", line 296, in start_processes
+    while not context.join():
+              ^^^^^^^^^^^^^^
+  File "~/.local/lib/python3.12/site-packages/torch/multiprocessing/spawn.py", line 215, in join
+    raise ProcessRaisedException(msg, error_index, failed_process.pid)
+torch.multiprocessing.spawn.ProcessRaisedException: 
+
+-- Process 0 terminated with the following error:
+Traceback (most recent call last):
+  File "~/.local/lib/python3.12/site-packages/torch/multiprocessing/spawn.py", line 90, in _wrap
+    fn(i, *args)
+  File "cm_ep_check.py", line 173, in worker
+    dist.init_process_group('gloo',init_method=(folder/'rdv').as_uri(),world_size=2,rank=rank,timeout=LIMIT)
+  File "~/.local/lib/python3.12/site-packages/torch/distributed/c10d_logger.py", line 81, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "~/.local/lib/python3.12/site-packages/torch/distributed/c10d_logger.py", line 95, in wrapper
+    func_return = func(*args, **kwargs)
+                  ^^^^^^^^^^^^^^^^^^^^^
+  File "~/.local/lib/python3.12/site-packages/torch/distributed/distributed_c10d.py", line 1764, in init_process_group
+    default_pg, _ = _new_process_group_helper(
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.local/lib/python3.12/site-packages/torch/distributed/distributed_c10d.py", line 1991, in _new_process_group_helper
+    backend_class = ProcessGroupGloo(
+                    ^^^^^^^^^^^^^^^^^
+RuntimeError: [enforce fail at /pytorch/third_party/gloo/gloo/transport/tcp/device.cc:33] rv != -1. -1 vs -1. Operation not permitted
+

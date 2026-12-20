@@ -17,6 +17,37 @@ def verify_result(actual,expected,scope):
     elif type(actual)==float:
         require(type(expected) in (int,float) and math.isfinite(expected) and math.isclose(actual,expected,rel_tol=1e-10,abs_tol=1e-11),scope)
     else:require(type(actual)==type(expected) and actual==expected,scope)
+def check_ep(first,second):
+    bounds={'nll':2e-6,'gradient':2e-6,'parameter':2e-5,'logits':1e-4,'moment':2e-6}
+    files=['cm_ep_check.py','cm_experts.py','model.py','cfg/cm-70b.json','cm_plan.py']
+    digest={n:hashlib.sha256(Path(n).read_bytes()).hexdigest() for n in files}
+    for test in [first,second]:
+        require(test['source']==digest and test['scope']=='reduced_CPU_algebra','EP scope or code drift')
+        require(test['hardware70B'] is False and test['booked_multiplier']==1.,'invalid credit')
+        require((test['backend'],test['device'],test['dtype'],test['seed'])==('files','cpu','float32',7310),'wrong EP runtime')
+        require(test['tolerance']==bounds,'changed EP bounds')
+        runs=test['ranks']
+        require(len(runs)==len({r['pid'] for r in runs})==2,'missing EP worker')
+        for i,r in enumerate(runs):
+            require((r['rank'],r['exchanges'],r['sums'])==(i,280,264),'missing collective')
+            cases=r['cases']
+            require([(a['k'],a['forced_empty']) for a in cases]==[(2,False),(2,True),(4,False),(4,True)],'EP cases')
+            for j,a in enumerate(cases):
+                other=runs[1-i]['cases'][j]
+                require(a['owners']==other['owners'] and a['inputs']==16*(i+1),'ownership disagreement')
+                x,y=a['owners']
+                require(x+y==48*5*a['k'] and x>0 and y>=0 and (y==0)==a['forced_empty'],'lost top-k routes')
+                require(a['gradient_tensors']+a['inactive_tensors']==122 and a['gradient_tensors']>0,'parameter count')
+                if a['forced_empty'] and i==1:require(a['inactive_tensors']==60,'idle owner got gradients')
+                require(a['nll_full']==other['nll_full'] and a['nll_merged']==other['nll_merged'],'NLL disagreement')
+                require(abs(a['nll_full']-a['nll_merged'])==a['max_abs']['nll'],'wrong NLL error')
+                require(set(a['max_abs'])==set(bounds),'missing error')
+                for k,v in a['max_abs'].items():require(0<=v<=bounds[k],'EP discrepancy '+k)
+    for run in [first,second]:
+        for r in run['ranks']:del r['pid']
+    require(first==second,'two CPU EP replays diverged')
+    print('EP2 file transport, two process launches and four cases each. No native Gloo/NCCL credit.')
+
 def main():
     root=Path('evidence')
     trial=review(root/'cm-v2')
@@ -39,6 +70,7 @@ def main():
     m=sum(len(stage['grids']) for row in joint['rows'] for stage in row['scenarios'])
     require(n==3888 and m==216,'scenario count')
     print('70B scenario calculations',n,m,'no hardware credit',joint['budget_multiplier'])
+    check_ep(read(root/'cm-ep-1.json'),read(root/'cm-ep-2.json'))
     grow=read(root/'cm-growth-audit.json')
     require(grow['source']==hashlib.sha256(Path('cm_check_growth.py').read_bytes()).hexdigest(),'growth source')
     require(grow['dense']['logits_max_abs']==0 and grow['reduced_experts']['post_reload_max_abs']==0 and

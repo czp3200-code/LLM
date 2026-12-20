@@ -17,6 +17,10 @@
 
 **当前验收范围**　Linux CPU FP32 夹具已跑通。CUDA、NCCL、真实 FSDP2、多机、正式语料、GPU 显存和正式模型能力均未通过验收。旧版 1B 做过随机参数 CPU 前向，优化器更新 0 次。7B 和 70B 未做完整训练。
 
+### 两个 CPU 进程的路由对照
+
+运行 `python cm_ep_check.py --backend files` 复核 Top‑2、Top‑4 的不等批量、零接收端、共享梯度、专家梯度、AdamW 状态与路由偏置。[第一次](evidence/cm-ep-1.json) 与 [第二次](evidence/cm-ep-2.json) 除进程号外完全一致。这是缩比的本地文件传输正确性测试。原生 Gloo 在初始化时[失败](evidence/cm-ep-gloo.log)，可用 `python cm_ep_check.py --backend gloo` 单独复测。没有把两者混记为原生通信验收。
+
 ## 复查全部证据
 
 在仓库根目录用 Python 3.12 执行。此命令只需标准库，不下载模型、数据或依赖。
