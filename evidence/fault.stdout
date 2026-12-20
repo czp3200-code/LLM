@@ -1,0 +1,7 @@
+{"event": "eval", "step": 100, "val": 4.703290194272995, "ppl": 110.30951577234075}
+{"event": "skip", "step": 102, "cursor": 102, "value": null, "norm": 0.645118236541748, "scale": 0.5}
+{"event": "skip", "step": 103, "cursor": 104, "value": null, "norm": 0.6182300448417664, "scale": 0.25}
+{"event": "rollback", "step": 104, "cursor": 106, "value": null, "norm": 0.6209802031517029, "scale": 0.125}
+{"event": "restored", "step": 100, "cursor": 106}
+{"event": "eval", "step": 112, "val": 4.664252996444702, "ppl": 106.08630876594776}
+{"event": "finish", "step": 112, "wall": 2.5332166250000228, "update_seconds": 1.7928462450001916, "net_tok_s": 13707.812406410441, "wall_tok_s": 9701.499570728492}

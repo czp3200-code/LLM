@@ -1,0 +1,2 @@
+synthetic only {'measured': True, 'kernel_span_us': 20, 'nccl_us': 15, 'other_us': 10, 'overlap_us': 5, 'exposed_fraction': 0.5, 'idle_fraction': 0.0, 'primitive_fractions': {'allgather': 0.5, 'reducescatter': 0.3}}
+runs/prof/trace/rank0.1797731328223255291.pt.trace.json {"measured": false, "reason": "no GPU kernel events"}

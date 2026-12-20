@@ -1,0 +1,1 @@
+{"params": 1023485952, "shape": [1, 128], "synthetic": true, "loss": 11.427985191345215, "elapsed_s": 9.962902119999853, "rss_bytes": 4396421120, "optimizer_steps": 0}

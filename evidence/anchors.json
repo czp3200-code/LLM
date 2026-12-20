@@ -1,0 +1,138 @@
+[
+  {
+    "repository_full_name": "huggingface/transformers",
+    "ref": "v4.55.4",
+    "path": "src/transformers/models/llama/modeling_llama.py",
+    "sha": "11bcb93f8666af74bcab7c304f174c181eb4634b",
+    "url": "https://github.com/huggingface/transformers/blob/v4.55.4/src/transformers/models/llama/modeling_llama.py",
+    "symbol": [
+      [
+        "class LlamaForCausalLM(LlamaPreTrainedModel, Gener",
+        408
+      ]
+    ]
+  },
+  {
+    "repository_full_name": "safetensors/safetensors",
+    "ref": "v0.6.2",
+    "path": "bindings/python/py_src/safetensors/torch.py",
+    "sha": "f2285e0f0d10dbdc31fef92496ccfe859a64aa4e",
+    "url": "https://github.com/safetensors/safetensors/blob/v0.6.2/bindings/python/py_src/safetensors/torch.py",
+    "symbol": [
+      [
+        "def save_file(",
+        321
+      ],
+      [
+        "def load_file(",
+        355
+      ]
+    ]
+  },
+  {
+    "repository_full_name": "huggingface/tokenizers",
+    "ref": "v0.21.4",
+    "path": "tokenizers/src/models/bpe/trainer.rs",
+    "sha": "b3a6fd4b28f23a7d201b1ac0303a0f8f75b63c86",
+    "url": "https://github.com/huggingface/tokenizers/blob/v0.21.4/tokenizers/src/models/bpe/trainer.rs",
+    "symbol": [
+      [
+        "pub struct BpeTrainerBuilder {",
+        55
+      ],
+      [
+        "pub struct BpeTrainer {",
+        182
+      ]
+    ]
+  },
+  {
+    "repository_full_name": "pytorch/pytorch",
+    "ref": "v2.8.0",
+    "path": "torch/distributed/fsdp/_fully_shard/_fully_shard.py",
+    "sha": "24761f1f087c44cd7901d1e5fcf0e21aad73bf88",
+    "url": "https://github.com/pytorch/pytorch/blob/v2.8.0/torch/distributed/fsdp/_fully_shard/_fully_shard.py",
+    "symbol": [
+      [
+        "def fully_shard(",
+        55
+      ],
+      [
+        "def fully_shard(",
+        68
+      ],
+      [
+        "def fully_shard(",
+        86
+      ]
+    ]
+  },
+  {
+    "repository_full_name": "pytorch/pytorch",
+    "ref": "v2.8.0",
+    "path": "torch/optim/adamw.py",
+    "sha": "b61a3f61b668acf67b28e916eef811e04f30a516",
+    "url": "https://github.com/pytorch/pytorch/blob/v2.8.0/torch/optim/adamw.py",
+    "symbol": [
+      [
+        "class AdamW(Adam):",
+        21
+      ]
+    ]
+  },
+  {
+    "repository_full_name": "pytorch/pytorch",
+    "ref": "v2.8.0",
+    "path": "torch/utils/checkpoint.py",
+    "sha": "824054aaac2ddd2d811598ac9776608d55c6a190",
+    "url": "https://github.com/pytorch/pytorch/blob/v2.8.0/torch/utils/checkpoint.py",
+    "symbol": [
+      [
+        "def checkpoint(",
+        343
+      ]
+    ]
+  },
+  {
+    "repository_full_name": "pytorch/torchtitan",
+    "ref": "v0.1.0",
+    "path": "torchtitan/train.py",
+    "sha": "dbb6dd79a1c8adc6352b7aa7422cfc2470809c40",
+    "url": "https://github.com/pytorch/torchtitan/blob/v0.1.0/torchtitan/train.py"
+  },
+  {
+    "repository_full_name": "NVIDIA/Megatron-LM",
+    "ref": "core_v0.12.0",
+    "path": "pretrain_gpt.py",
+    "sha": "d6c5cd6490aff5b0217a2ee8757646b505fbeca0",
+    "url": "https://github.com/NVIDIA/Megatron-LM/blob/core_v0.12.0/pretrain_gpt.py"
+  },
+  {
+    "repository_full_name": "deepspeedai/DeepSpeed",
+    "ref": "v0.17.2",
+    "path": "deepspeed/launcher/runner.py",
+    "sha": "7c792153c8817fb207313c670a38492122a3fe7e",
+    "url": "https://github.com/deepspeedai/DeepSpeed/blob/v0.17.2/deepspeed/launcher/runner.py"
+  },
+  {
+    "repository_full_name": "linkedin/Liger-Kernel",
+    "ref": "v0.6.2",
+    "path": "src/liger_kernel/ops/fused_linear_cross_entropy.py",
+    "sha": "cfe8d20650ef5ea8d311d868356f3109d41d89c8",
+    "url": "https://github.com/linkedin/Liger-Kernel/blob/v0.6.2/src/liger_kernel/ops/fused_linear_cross_entropy.py"
+  },
+  {
+    "repository_full_name": "pytorch/torchtitan",
+    "ref": "v0.1.0",
+    "path": "run_train.sh",
+    "sha": "fbed394ebbe39b9431fbaa5c6c974f5995d8a613",
+    "url": "https://github.com/pytorch/torchtitan/blob/v0.1.0/run_train.sh"
+  },
+  {
+    "repository_full_name": "NVIDIA/Megatron-LM",
+    "ref": "core_v0.12.0",
+    "path": "megatron/training/arguments.py",
+    "sha": "6e5b44e47bda6d22b6a7d1ec93f8a5fcd49f39bc",
+    "url": "https://github.com/NVIDIA/Megatron-LM/blob/core_v0.12.0/megatron/training/arguments.py"
+  }
+]

@@ -1,0 +1,22 @@
+{"event": "eval", "step": 100, "val": 4.703290194272995, "ppl": 110.30951577234075}
+{"event": "train", "step": 101, "cursor": 101, "loss": 4.752386093139648, "lr": 0.0014865955788158343, "gn": 0.6058524250984192, "clip": 1.0, "seconds": 0.16374239900005705, "tok_s": 12507.450803864713, "rss": 369283072, "allocated": null, "reserved": null}
+{"event": "skip", "step": 102, "cursor": 102, "value": null, "norm": 0.645118236541748, "scale": 0.5}
+{"event": "train", "step": 102, "cursor": 103, "loss": 4.713508129119873, "lr": 0.0007430770041011798, "gn": 0.6382917761802673, "clip": 1.0, "seconds": 0.10728862800010575, "tok_s": 19088.69596130898, "rss": 375316480, "allocated": null, "reserved": null}
+{"event": "skip", "step": 103, "cursor": 104, "value": null, "norm": 0.6182300448417664, "scale": 0.25}
+{"event": "train", "step": 103, "cursor": 105, "loss": 4.614513397216797, "lr": 0.000371426339290156, "gn": 0.5919649004936218, "clip": 1.0, "seconds": 0.13626476600006754, "tok_s": 15029.563841903086, "rss": 372105216, "allocated": null, "reserved": null}
+{"event": "rollback", "step": 104, "cursor": 106, "value": null, "norm": 0.6209802031517029, "scale": 0.125}
+{"event": "restored", "step": 100, "cursor": 106}
+{"event": "train", "step": 101, "cursor": 107, "loss": 4.705052375793457, "lr": 0.0001858244473519793, "gn": 0.6514558792114258, "clip": 1.0, "seconds": 0.11312422800006061, "tok_s": 18103.990950540698, "rss": 377135104, "allocated": null, "reserved": null}
+{"event": "train", "step": 102, "cursor": 108, "loss": 4.733994007110596, "lr": 0.00018576925102529494, "gn": 0.6208953857421875, "clip": 1.0, "seconds": 0.11637127199992392, "tok_s": 17598.84518578897, "rss": 371793920, "allocated": null, "reserved": null}
+{"event": "train", "step": 103, "cursor": 109, "loss": 4.6683759689331055, "lr": 0.000185713169645078, "gn": 0.5894648432731628, "clip": 1.0, "seconds": 0.11243695699999989, "tok_s": 18214.65161139146, "rss": 372056064, "allocated": null, "reserved": null}
+{"event": "train", "step": 104, "cursor": 110, "loss": 4.644430160522461, "lr": 0.00018565620381191485, "gn": 0.5896505117416382, "clip": 1.0, "seconds": 0.11131448800006183, "tok_s": 18398.32385519181, "rss": 372514816, "allocated": null, "reserved": null}
+{"event": "train", "step": 105, "cursor": 111, "loss": 4.767507553100586, "lr": 0.0001855983541358639, "gn": 0.5908994674682617, "clip": 1.0, "seconds": 0.10929459300018607, "tok_s": 18738.346918923184, "rss": 371728384, "allocated": null, "reserved": null}
+{"event": "train", "step": 106, "cursor": 112, "loss": 4.644810676574707, "lr": 0.00018553962123644862, "gn": 0.5707021951675415, "clip": 1.0, "seconds": 0.1122666549999849, "tok_s": 18242.282180762184, "rss": 371728384, "allocated": null, "reserved": null}
+{"event": "train", "step": 107, "cursor": 113, "loss": 4.6013288497924805, "lr": 0.00018548000574265122, "gn": 0.5723491311073303, "clip": 1.0, "seconds": 0.11425201899987769, "tok_s": 17925.284979009364, "rss": 371204096, "allocated": null, "reserved": null}
+{"event": "train", "step": 108, "cursor": 114, "loss": 4.668008804321289, "lr": 0.00018541950829290574, "gn": 0.5792417526245117, "clip": 1.0, "seconds": 0.13335498499986898, "tok_s": 15357.50613298792, "rss": 373432320, "allocated": null, "reserved": null}
+{"event": "train", "step": 109, "cursor": 115, "loss": 4.644589424133301, "lr": 0.0001853581295350913, "gn": 0.5780940651893616, "clip": 1.0, "seconds": 0.12130541500005165, "tok_s": 16883.005593766182, "rss": 377495552, "allocated": null, "reserved": null}
+{"event": "train", "step": 110, "cursor": 116, "loss": 4.59173059463501, "lr": 0.000185295870126525, "gn": 0.56739741563797, "clip": 1.0, "seconds": 0.1146309900000233, "tok_s": 17866.023838750618, "rss": 369238016, "allocated": null, "reserved": null}
+{"event": "train", "step": 111, "cursor": 117, "loss": 4.576121807098389, "lr": 0.0001852327307339552, "gn": 0.5788953900337219, "clip": 1.0, "seconds": 0.11048168699994676, "tok_s": 18537.008762375135, "rss": 373432320, "allocated": null, "reserved": null}
+{"event": "train", "step": 112, "cursor": 118, "loss": 4.519491195678711, "lr": 0.00018516871203355396, "gn": 0.5590325593948364, "clip": 1.0, "seconds": 0.1167171629999757, "tok_s": 17546.69105520005, "rss": 373436416, "allocated": null, "reserved": null}
+{"event": "eval", "step": 112, "val": 4.664252996444702, "ppl": 106.08630876594776}
+{"event": "finish", "step": 112, "wall": 2.5332166250000228, "update_seconds": 1.7928462450001916, "net_tok_s": 13707.812406410441, "wall_tok_s": 9701.499570728492}

@@ -1,0 +1,7 @@
+HF export 4 shards 3264000 bytes
+native weights only single 1 step 0
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 1897.45it/s]
+{"keys": 30, "shape": [1, 19, 1024], "max_abs": 1.9073486328125e-06, "weights_equal": true, "tokenizer": true}
+{"event": "eval", "step": 0, "val": 4.703290194272995, "ppl": 110.30951577234075}
+{"event": "eval", "step": 3, "val": 4.687119364738464, "ppl": 108.54006470106121}
+{"event": "finish", "step": 3, "wall": 0.8083900859999176, "update_seconds": 0.3976387740001428, "net_tok_s": 15451.209493965982, "wall_tok_s": 7600.291129746272}
