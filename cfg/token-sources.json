@@ -1,0 +1,366 @@
+{
+  "DeepSeek-V3": {
+    "url": "https://huggingface.co/deepseek-ai/DeepSeek-V3/resolve/main/tokenizer.json",
+    "revision": "e815299b0bcbac849fa540c768ef21845365c9eb",
+    "bytes": 7847652,
+    "sha256": "621ac2e32d0dba658404412318818aaa8ce8cda492e59830109d8da6b517fb41",
+    "role": "external"
+  },
+  "DeepSeek-V4-Pro": {
+    "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro/resolve/main/tokenizer.json",
+    "revision": "b5968e9190ef611bbf34a7229255be88a0e937c1",
+    "bytes": 6367146,
+    "sha256": "8f9f37ca37fdc4f5fd36d5cf4d3b0e8392edb4e894fd10cc0d70b4957c8633cf",
+    "role": "external"
+  },
+  "Qwen3-8B": {
+    "url": "https://huggingface.co/Qwen/Qwen3-8B/resolve/main/tokenizer.json",
+    "revision": null,
+    "bytes": 11422654,
+    "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+    "role": "external"
+  },
+  "Qwen3.5-397B-A17B": {
+    "url": "https://huggingface.co/Qwen/Qwen3.5-397B-A17B/resolve/main/tokenizer.json",
+    "revision": null,
+    "bytes": 12807982,
+    "sha256": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+    "role": "external"
+  },
+  "cl100k": {
+    "url": "https://openaipublic.blob.core.windows.net/encodings/cl100k_base.tiktoken",
+    "revision": null,
+    "bytes": 1681126,
+    "sha256": "223921b76ee99bde995b7ff738513eef100fb51d18c93597a113bcffe865b2a7",
+    "role": "external"
+  },
+  "eng_Latn-dev": {
+    "url": "https://huggingface.co/datasets/DGME/FLORES-200/resolve/main/dev/eng_Latn.dev",
+    "revision": "8a8758a392e429432f6e95fcac1445550a4d3ccd",
+    "bytes": 126287,
+    "sha256": "51a25f527fd81f428b6933d85a2f5e5544af92aa82042c7fbf0c4120327fba0a",
+    "role": "development"
+  },
+  "eng_Latn-devtest": {
+    "url": "https://huggingface.co/datasets/DGME/FLORES-200/resolve/main/devtest/eng_Latn.devtest",
+    "revision": "8a8758a392e429432f6e95fcac1445550a4d3ccd",
+    "bytes": 133108,
+    "sha256": "612e9fbe87997617c0fa8fa8929654a4f49b728d96738112c2b86ef6a1d78d88",
+    "role": "reserved"
+  },
+  "gsm8k": {
+    "url": "https://raw.githubusercontent.com/openai/grade-school-math/master/grade_school_math/data/test.jsonl",
+    "revision": null,
+    "bytes": 749738,
+    "sha256": "3730d312f6e3440559ace48831e51066acaca737f6eabec99bccb9e4b3c39d14",
+    "role": "reserved"
+  },
+  "gsmdev": {
+    "url": "https://raw.githubusercontent.com/openai/grade-school-math/master/grade_school_math/data/train.jsonl",
+    "revision": null,
+    "bytes": 4166206,
+    "sha256": "17f347dc51477c50d4efb83959dbb7c56297aba886e5544ee2aaed3024813465",
+    "role": "development"
+  },
+  "o200k": {
+    "url": "https://openaipublic.blob.core.windows.net/encodings/o200k_base.tiktoken",
+    "revision": null,
+    "bytes": 3613922,
+    "sha256": "446a9538cb6c348e3516120d7c08b09f57c36495e2acfffe59a5bf8b0cfb1a2d",
+    "role": "external"
+  },
+  "py-argparse": {
+    "url": "https://raw.githubusercontent.com/python/cpython/v3.12.10/Lib/argparse.py",
+    "revision": null,
+    "bytes": 101155,
+    "sha256": "7cc582dcb3b76e2c957f78a3f74e9809d6c311d6aab7bcaa2c9954d0cbff5f30",
+    "role": "development"
+  },
+  "py-dataclasses": {
+    "url": "https://raw.githubusercontent.com/python/cpython/v3.12.10/Lib/dataclasses.py",
+    "revision": null,
+    "bytes": 62085,
+    "sha256": "d242aea5fcf6408b1c1f622442f88f68b9526ce1f8bd2890d74a144677c427d9",
+    "role": "candidate"
+  },
+  "py-decimal": {
+    "url": "https://raw.githubusercontent.com/python/cpython/v3.12.10/Lib/decimal.py",
+    "revision": null,
+    "bytes": 2805,
+    "sha256": "c3e37c55ef72b3dd6cb7b466a907b966467b6a9c58d85302193e64cbb5fd53d0",
+    "role": "candidate"
+  },
+  "py-difflib": {
+    "url": "https://raw.githubusercontent.com/python/cpython/v3.12.10/Lib/difflib.py",
+    "revision": null,
+    "bytes": 83368,
+    "sha256": "3eb2d371b4a171b063921de6bbf115108bc39de8bf72866315868ce2599213b7",
+    "role": "candidate"
+  },
+  "py-enum": {
+    "url": "https://raw.githubusercontent.com/python/cpython/v3.12.10/Lib/enum.py",
+    "revision": null,
+    "bytes": 81540,
+    "sha256": "f35e542d8c4c1d2b5e910138d726fa48774925f3c4dc5462793ebcb66aa55501",
+    "role": "candidate"
+  },
+  "py-fractions": {
+    "url": "https://raw.githubusercontent.com/python/cpython/v3.12.10/Lib/fractions.py",
+    "revision": null,
+    "bytes": 38147,
+    "sha256": "d52d1ab9d5be26924e4914a5e40069c992bbfa68f773694c2e5ee8452d0766a0",
+    "role": "development"
+  },
+  "py-functools": {
+    "url": "https://raw.githubusercontent.com/python/cpython/v3.12.10/Lib/functools.py",
+    "revision": null,
+    "bytes": 37940,
+    "sha256": "de4a1d37c795e2a065124b5c49357893433bc6bb111b41277ccc9930ef08d4c9",
+    "role": "reserved"
+  },
+  "py-heapq": {
+    "url": "https://raw.githubusercontent.com/python/cpython/v3.12.10/Lib/heapq.py",
+    "revision": null,
+    "bytes": 23024,
+    "sha256": "6d43277e5c76fc0f073cd388fcff852d14d068f6bb6d4886c340f8b75a1229a9",
+    "role": "development"
+  },
+  "py-json-decoder": {
+    "url": "https://raw.githubusercontent.com/python/cpython/v3.12.10/Lib/json/decoder.py",
+    "revision": null,
+    "bytes": 12525,
+    "sha256": "382cd02af6f7efede5a6d4abbcda1015e5c7a75794b0016022878f9cf32a24f6",
+    "role": "development"
+  },
+  "py-pathlib": {
+    "url": "https://raw.githubusercontent.com/python/cpython/v3.12.10/Lib/pathlib.py",
+    "revision": null,
+    "bytes": 51052,
+    "sha256": "10ba48ae8063cfe7589436041d0d4628c05f427c7709cf8e75e486f8930cc32c",
+    "role": "development"
+  },
+  "py-random": {
+    "url": "https://raw.githubusercontent.com/python/cpython/v3.12.10/Lib/random.py",
+    "revision": null,
+    "bytes": 34689,
+    "sha256": "de48263a837339c7e01cf9f3c4d756696e0e0775f7778eb9cf81ad5b00134569",
+    "role": "reserved"
+  },
+  "py-statistics": {
+    "url": "https://raw.githubusercontent.com/python/cpython/v3.12.10/Lib/statistics.py",
+    "revision": null,
+    "bytes": 50227,
+    "sha256": "5845851a5833a1436bfdfd19001f7cd6b4d95a438b76c47162897106d29449c6",
+    "role": "reserved"
+  },
+  "py-string": {
+    "url": "https://raw.githubusercontent.com/python/cpython/v3.12.10/Lib/string.py",
+    "revision": null,
+    "bytes": 11786,
+    "sha256": "24aeae1f0526250f442022022bf98df9a823b1cb330543ee79e70e44907462e9",
+    "role": "reserved"
+  },
+  "py-textwrap": {
+    "url": "https://raw.githubusercontent.com/python/cpython/v3.12.10/Lib/textwrap.py",
+    "revision": null,
+    "bytes": 19718,
+    "sha256": "62867e40cdea6669b361f72af4d7daf0359f207c92cbeddfc7c7506397c1f31c",
+    "role": "reserved"
+  },
+  "super": {
+    "url": "https://raw.githubusercontent.com/PythonNut/superbpe/main/README.md",
+    "revision": null,
+    "bytes": 3850,
+    "sha256": "0bb110b7660f8b919995ebb25f249273ec3984ddee8895ad46698dfbfb96b4d4",
+    "role": "documentation"
+  },
+  "super128": {
+    "url": "https://huggingface.co/alisawuffles/superbpe-tokenizer-128k/resolve/main/tokenizer.json",
+    "revision": "fdccc3c5d6826f0c5ef39e4cbe9ea6cb9a813f61",
+    "bytes": 9486017,
+    "sha256": "669e1f163c577f71e5a5f9727337a51f19e983a1fc3da455b824d67310b36389",
+    "role": "external"
+  },
+  "tex-autograd": {
+    "url": "https://raw.githubusercontent.com/d2l-ai/d2l-en/master/chapter_preliminaries/autograd.md",
+    "revision": null,
+    "bytes": 17973,
+    "sha256": "8b27c572d217e118144fe8b52b336fbc4015cddfb7ac647e986407d115f54a91",
+    "role": "candidate"
+  },
+  "tex-calculus": {
+    "url": "https://raw.githubusercontent.com/d2l-ai/d2l-en/master/chapter_preliminaries/calculus.md",
+    "revision": null,
+    "bytes": 15374,
+    "sha256": "a325c626fd77f5be37d32579cd0a5cf4a75c9179c995bce08baa487e05026419",
+    "role": "candidate"
+  },
+  "tex-linear-algebra": {
+    "url": "https://raw.githubusercontent.com/d2l-ai/d2l-en/master/chapter_preliminaries/linear-algebra.md",
+    "revision": null,
+    "bytes": 32964,
+    "sha256": "9da729424d50142267f032edee3d0ba0c117597be3692c366a78b58f1acf9a98",
+    "role": "candidate"
+  },
+  "tex-ndarray": {
+    "url": "https://raw.githubusercontent.com/d2l-ai/d2l-en/master/chapter_preliminaries/ndarray.md",
+    "revision": null,
+    "bytes": 22564,
+    "sha256": "b4bd8750d81c202c85c01505cf393cc6e70f2ea1e671b82a8d9f8d35f44f5a15",
+    "role": "candidate"
+  },
+  "tex-probability": {
+    "url": "https://raw.githubusercontent.com/d2l-ai/d2l-en/master/chapter_preliminaries/probability.md",
+    "revision": null,
+    "bytes": 43921,
+    "sha256": "02b59c319786641678fee4edaf61d8fd038523f9d6764159a03d570e380121f1",
+    "role": "candidate"
+  },
+  "zh-classes": {
+    "url": "https://raw.githubusercontent.com/python/python-docs-zh-cn/3.13/tutorial/classes.po",
+    "revision": null,
+    "bytes": 79101,
+    "sha256": "7129fc61ebed68c60626be8b9e9cd558a7d5dce917eefb77cee6c308b533ba38",
+    "role": "candidate"
+  },
+  "zh-controlflow": {
+    "url": "https://raw.githubusercontent.com/python/python-docs-zh-cn/3.13/tutorial/controlflow.po",
+    "revision": null,
+    "bytes": 88902,
+    "sha256": "0720604579bb8fff8062fa01d3fd115ece89eb87630646a55129f9a1dbbd2f12",
+    "role": "candidate"
+  },
+  "zh-datastructures": {
+    "url": "https://raw.githubusercontent.com/python/python-docs-zh-cn/3.13/tutorial/datastructures.po",
+    "revision": null,
+    "bytes": 55282,
+    "sha256": "fe46dfb5d664a087e1135217f6f4ef0a5b486e292c81ba5382c73622cc621b08",
+    "role": "candidate"
+  },
+  "zh-errors": {
+    "url": "https://raw.githubusercontent.com/python/python-docs-zh-cn/3.13/tutorial/errors.po",
+    "revision": null,
+    "bytes": 52298,
+    "sha256": "ced1216fabdbde7b8b0114147085593d18ab9f7241bd267dbd85c06453d5cf05",
+    "role": "candidate"
+  },
+  "zh-floatingpoint": {
+    "url": "https://raw.githubusercontent.com/python/python-docs-zh-cn/3.13/tutorial/floatingpoint.po",
+    "revision": null,
+    "bytes": 29886,
+    "sha256": "e2e512fcb96f58e66cc25e51e2c00ae766002a41f9e5f14023437524c2e2012e",
+    "role": "candidate"
+  },
+  "zh-inputoutput": {
+    "url": "https://raw.githubusercontent.com/python/python-docs-zh-cn/3.13/tutorial/inputoutput.po",
+    "revision": null,
+    "bytes": 45575,
+    "sha256": "1d5e2826af481eeb5d8043e39b037eca52ed92851bc29f06273447ce46d74938",
+    "role": "candidate"
+  },
+  "zh-introduction": {
+    "url": "https://raw.githubusercontent.com/python/python-docs-zh-cn/3.13/tutorial/introduction.po",
+    "revision": null,
+    "bytes": 43493,
+    "sha256": "e51c6a3eaf8ac2b209e553d84f425608b151897573a19c5b1c6880599f5b1e9d",
+    "role": "candidate"
+  },
+  "zh-modules": {
+    "url": "https://raw.githubusercontent.com/python/python-docs-zh-cn/3.13/tutorial/modules.po",
+    "revision": null,
+    "bytes": 53907,
+    "sha256": "df70eec0cf792dfb82f1e17c84d63d84decf4a2e12e1f3227037ba36d199fa1d",
+    "role": "candidate"
+  },
+  "zh-stdlib": {
+    "url": "https://raw.githubusercontent.com/python/python-docs-zh-cn/3.13/tutorial/stdlib.po",
+    "revision": null,
+    "bytes": 25018,
+    "sha256": "019b30aa317199df8084906494508be3dc56846aa580155d09b5bdc950188e7d",
+    "role": "candidate"
+  },
+  "zh-stdlib2": {
+    "url": "https://raw.githubusercontent.com/python/python-docs-zh-cn/3.13/tutorial/stdlib2.po",
+    "revision": null,
+    "bytes": 33386,
+    "sha256": "5e044477912cc6b8872793ec2ef34d87d3c2267a912ddfb79200518087e904c5",
+    "role": "candidate"
+  },
+  "zh-venv": {
+    "url": "https://raw.githubusercontent.com/python/python-docs-zh-cn/3.13/tutorial/venv.po",
+    "revision": null,
+    "bytes": 17263,
+    "sha256": "331ca5e7d80f44e2621f9e01cfc7aa3c957c31742498a41dcba7aac1593d7c34",
+    "role": "candidate"
+  },
+  "zho_Hans-dev": {
+    "url": "https://huggingface.co/datasets/DGME/FLORES-200/resolve/main/dev/zho_Hans.dev",
+    "revision": "8a8758a392e429432f6e95fcac1445550a4d3ccd",
+    "bytes": 118256,
+    "sha256": "ae677073476a27d6d11db642df5c18b86ca5dfcbbeefeba7d99ec93b7f5bd177",
+    "role": "development"
+  },
+  "zho_Hans-devtest": {
+    "url": "https://huggingface.co/datasets/DGME/FLORES-200/resolve/main/devtest/zho_Hans.devtest",
+    "revision": "8a8758a392e429432f6e95fcac1445550a4d3ccd",
+    "bytes": 121818,
+    "sha256": "b30158b1b76f7cee08530d8127a9769f4512597c7eefe97ae1ccf630d5b6e7fd",
+    "role": "reserved"
+  },
+  "en-11": {
+    "url": "https://www.gutenberg.org/files/11/11-0.txt",
+    "revision": null,
+    "bytes": 151191,
+    "sha256": "a3a27f8edbf7fcd9b8ba8435494440e24952deaa3e2f2d65192d4cb7ca403754",
+    "role": "candidate"
+  },
+  "en-1342": {
+    "url": "https://www.gutenberg.org/files/1342/1342-0.txt",
+    "revision": null,
+    "bytes": 738046,
+    "sha256": "81300b79e8a8d65ac530a97578417d06137e3bbc90622a10a65e5036183d2500",
+    "role": "candidate"
+  },
+  "en-1400": {
+    "url": "https://www.gutenberg.org/files/1400/1400-0.txt",
+    "revision": null,
+    "bytes": 1038512,
+    "sha256": "48dd8f292e68ff2856675a60b48bcd80b1ebe6ed58ac3e6f91a2bb2400f1e345",
+    "role": "candidate"
+  },
+  "en-1661": {
+    "url": "https://www.gutenberg.org/files/1661/1661-0.txt",
+    "revision": null,
+    "bytes": 607504,
+    "sha256": "b9c105a5c0cf9fcb37c7d0211658851ed56074519c9455d15e20f04c0c5a3174",
+    "role": "candidate"
+  },
+  "en-2701": {
+    "url": "https://www.gutenberg.org/files/2701/2701-0.txt",
+    "revision": null,
+    "bytes": 1234646,
+    "sha256": "f12eb530502755ef2b8f535e2ecef3e95802eab584e60ac7992ccf856256fdbe",
+    "role": "candidate"
+  },
+  "en-76": {
+    "url": "https://www.gutenberg.org/files/76/76-0.txt",
+    "revision": null,
+    "bytes": 590757,
+    "sha256": "871bff91213ee10c95a7e05a84ca5de423ff7cd0a4dd4aafc8bea992acd6d1da",
+    "role": "candidate"
+  },
+  "en-84": {
+    "url": "https://www.gutenberg.org/files/84/84-0.txt",
+    "revision": null,
+    "bytes": 421633,
+    "sha256": "06c37d2c52d208d3d81eb12c3b10b5edbd7728b73554325ddceadbe2fb427e77",
+    "role": "candidate"
+  },
+  "en-98": {
+    "url": "https://www.gutenberg.org/files/98/98-0.txt",
+    "revision": null,
+    "bytes": 771600,
+    "sha256": "e3dfeb67feb904ac0f73a35204a175c58248422c2be8556802cb8820d958d67c",
+    "role": "candidate"
+  }
+}

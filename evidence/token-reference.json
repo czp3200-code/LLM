@@ -1,0 +1,287 @@
+{
+  "versions": {
+    "tokenizers": "0.21.4",
+    "tiktoken": "0.12.0",
+    "regex": "2026.12.19"
+  },
+  "script": "a07ad810a10dce507ae7c7ee3db4976aae09baa7f2360510a14c6aebc2973e88",
+  "manifest": "f765157902c0f64c2dfa10db62d7e5ad06660829d169615d4f0aefddee3c2f6d",
+  "domains": {
+    "zh": {
+      "count": 997,
+      "bytes": 117259,
+      "sha": "0dbf3a78cfff6f9d6767420f45e1d72976d1c0fa3855773b2693fc3d906a6112"
+    },
+    "en": {
+      "count": 997,
+      "bytes": 125290,
+      "sha": "5707626a9f8ba45e527d163cb49f23ddd37229839f58bf6fd85408c586087122"
+    },
+    "python": {
+      "count": 5,
+      "bytes": 225903,
+      "sha": "ca3033c51c19eea79dc9f3134e024e13d6ef43390586eda79913952cbbfa0976"
+    },
+    "math": {
+      "count": 1000,
+      "bytes": 520155,
+      "sha": "0933ba910ab08ad2d46d6dbeada836d58ead54ab7b2ca248af6c9d1c43b0bff3"
+    }
+  },
+  "results": {
+    "DeepSeek-V3": {
+      "base": 128000,
+      "id_space": 128815,
+      "domains": {
+        "zh": {
+          "tokens": 24689,
+          "bad": [],
+          "counts_sha": "fa78f16b70cf5f40f79c4c3663671beb0b3f8d6ead5264330840375e0bad1487",
+          "bytes_per_token": 4.749443071813358
+        },
+        "en": {
+          "tokens": 25695,
+          "bad": [],
+          "counts_sha": "dff53265d9f5f20d44cc9707472d1b46e6ee14b5595c008d42ea88d4186c97b0",
+          "bytes_per_token": 4.876045923331388
+        },
+        "python": {
+          "tokens": 52602,
+          "bad": [],
+          "counts_sha": "69567b836cd977640b2d423bdecbb1a90fd74f5cb84cf8a0ea280590fc7599b3",
+          "bytes_per_token": 4.29457054864834
+        },
+        "math": {
+          "tokens": 156427,
+          "bad": [],
+          "counts_sha": "a0a8dfa247e2cf2df75140b68523a377683d796b36976e1a424efcf40712d8a4",
+          "bytes_per_token": 3.325225184910533
+        }
+      },
+      "failed_probes": []
+    },
+    "DeepSeek-V4-Pro": {
+      "base": 128000,
+      "id_space": 129280,
+      "domains": {
+        "zh": {
+          "tokens": 24689,
+          "bad": [],
+          "counts_sha": "fa78f16b70cf5f40f79c4c3663671beb0b3f8d6ead5264330840375e0bad1487",
+          "bytes_per_token": 4.749443071813358
+        },
+        "en": {
+          "tokens": 25695,
+          "bad": [],
+          "counts_sha": "dff53265d9f5f20d44cc9707472d1b46e6ee14b5595c008d42ea88d4186c97b0",
+          "bytes_per_token": 4.876045923331388
+        },
+        "python": {
+          "tokens": 52602,
+          "bad": [],
+          "counts_sha": "69567b836cd977640b2d423bdecbb1a90fd74f5cb84cf8a0ea280590fc7599b3",
+          "bytes_per_token": 4.29457054864834
+        },
+        "math": {
+          "tokens": 156427,
+          "bad": [],
+          "counts_sha": "a0a8dfa247e2cf2df75140b68523a377683d796b36976e1a424efcf40712d8a4",
+          "bytes_per_token": 3.325225184910533
+        }
+      },
+      "failed_probes": []
+    },
+    "Qwen3-8B": {
+      "base": 151643,
+      "id_space": 151669,
+      "domains": {
+        "zh": {
+          "tokens": 26908,
+          "bad": [],
+          "counts_sha": "a75d81badaa4ddfc0e95399701ede591d7680f9e4831a19e41683b3526fd8280",
+          "bytes_per_token": 4.357774639512413
+        },
+        "en": {
+          "tokens": 26255,
+          "bad": [],
+          "counts_sha": "38a6e826706638c4e7946c4bdc6051d608bf5c23d3d4ca8fd170cb28f90a45f5",
+          "bytes_per_token": 4.7720434203008955
+        },
+        "python": {
+          "tokens": 49979,
+          "bad": [],
+          "counts_sha": "4bcf9802b3ee5e5b816a0571bd7537ef370090842281068f1e24c091a3dbf39b",
+          "bytes_per_token": 4.519958382520659
+        },
+        "math": {
+          "tokens": 179500,
+          "bad": [],
+          "counts_sha": "2fdbf9d31d950c8156e40fbb621cc4508cc0ac86b2af172564a199612dee0913",
+          "bytes_per_token": 2.897799442896936
+        }
+      },
+      "failed_probes": [
+        "combining",
+        "accent"
+      ]
+    },
+    "Qwen3.5-397B-A17B": {
+      "base": 248044,
+      "id_space": 248070,
+      "domains": {
+        "zh": {
+          "tokens": 24313,
+          "bad": [],
+          "counts_sha": "f3b50ff49bc8efff077aef6e62534cc73a845b3351e548f243843299cee102f7",
+          "bytes_per_token": 4.822893102455477
+        },
+        "en": {
+          "tokens": 26168,
+          "bad": [],
+          "counts_sha": "5846e331430b0484747a312ced0c220bd4ba87bbc8fc0b743bcb11aa2b569e15",
+          "bytes_per_token": 4.7879088963619685
+        },
+        "python": {
+          "tokens": 53533,
+          "bad": [],
+          "counts_sha": "8ff929626436942b1911e75000311e9a80a62fdbf77e951433013714b510d7f8",
+          "bytes_per_token": 4.219883062783704
+        },
+        "math": {
+          "tokens": 182474,
+          "bad": [],
+          "counts_sha": "fbdc7c64fe91ca2928369f92382c8a7e29106fa1ccbe2a576f615b1524bf34d0",
+          "bytes_per_token": 2.8505704922345103
+        }
+      },
+      "failed_probes": [
+        "combining",
+        "accent"
+      ]
+    },
+    "cl100k": {
+      "base": 100256,
+      "id_space": 100277,
+      "domains": {
+        "zh": {
+          "tokens": 48759,
+          "bad": [],
+          "counts_sha": "93df3ac595c39ea276634d2a26d90bfd332aa731e1dc01396b4b222796ef95aa",
+          "bytes_per_token": 2.404868844726102
+        },
+        "en": {
+          "tokens": 25801,
+          "bad": [],
+          "counts_sha": "c3e7ffb787bd57f6e18f37ed9d55457810b332277a0fae7a1ead7f6e33a31ffd",
+          "bytes_per_token": 4.856013332816557
+        },
+        "python": {
+          "tokens": 49585,
+          "bad": [],
+          "counts_sha": "bd0f9f614a2b1bc49c193ad6258fc6910c9195eba7ee3819acc1feb4b8d335d4",
+          "bytes_per_token": 4.5558737521427854
+        },
+        "math": {
+          "tokens": 156321,
+          "bad": [],
+          "counts_sha": "83a362dfcabb1665441f63b98e0b79338978c9f4acd4a81eca9a7e245d5db1a0",
+          "bytes_per_token": 3.3274799930911394
+        }
+      },
+      "failed_probes": []
+    },
+    "o200k": {
+      "base": 199998,
+      "id_space": 200019,
+      "domains": {
+        "zh": {
+          "tokens": 32320,
+          "bad": [],
+          "counts_sha": "261750bd5ba8d1b2b2040c9e505774dfa95c7dfe95a01a9750763302c7e8f926",
+          "bytes_per_token": 3.6280631188118813
+        },
+        "en": {
+          "tokens": 25536,
+          "bad": [],
+          "counts_sha": "9942cafa56a8ee9c30132a19fcfeb124c2c7c658ea724a9a82ac59b11592efb1",
+          "bytes_per_token": 4.90640664160401
+        },
+        "python": {
+          "tokens": 49979,
+          "bad": [],
+          "counts_sha": "75b054c5b8649e3aba893d0bf03288e53aef3f1dc108c327926bc40226ebe014",
+          "bytes_per_token": 4.519958382520659
+        },
+        "math": {
+          "tokens": 155380,
+          "bad": [],
+          "counts_sha": "7c8caa6f0ce906aa7cac472ef337b3fafdae62d75a335e340a54d990ea739cb1",
+          "bytes_per_token": 3.347631612820183
+        }
+      },
+      "failed_probes": []
+    },
+    "super128": {
+      "base": 128000,
+      "id_space": 128001,
+      "domains": {
+        "zh": {
+          "tokens": 51987,
+          "bad": [],
+          "counts_sha": "ed13f59d61464db6f4b78e5941c3ffa7eff4d8e3175beed36bf75f9d1b281954",
+          "bytes_per_token": 2.2555446553946177
+        },
+        "en": {
+          "tokens": 18847,
+          "bad": [],
+          "counts_sha": "fb4ff1c8547921b194443312d9b320bdb0e85f9371228f39a3010e3f3ba9fdf4",
+          "bytes_per_token": 6.647742346262005
+        },
+        "python": {
+          "tokens": 49210,
+          "bad": [],
+          "counts_sha": "3d5ac8de6aee420b231dccaf06f06552ebbb129cdb15397cf4ce9cd2566ae9e3",
+          "bytes_per_token": 4.590591343222922
+        },
+        "math": {
+          "tokens": 126456,
+          "bad": [],
+          "counts_sha": "ed078821a450d92302f42eecea14db663f14fad1d5d816394de06c39683a4000",
+          "bytes_per_token": 4.113327955968875
+        }
+      },
+      "failed_probes": []
+    },
+    "local-1024": {
+      "base": 1024,
+      "id_space": 1024,
+      "domains": {
+        "zh": {
+          "tokens": 115739,
+          "bad": [],
+          "counts_sha": "31c4df79529b0429ebb0bd17ddf2719528c36f1929f08dbc1b4ae0a6edbb8a71",
+          "bytes_per_token": 1.0131329975202827
+        },
+        "en": {
+          "tokens": 51947,
+          "bad": [],
+          "counts_sha": "96e46fd75b5dde3e295adea8cef6c7b30bbf5bee18400cc1fddcb843877dd03a",
+          "bytes_per_token": 2.411881340597147
+        },
+        "python": {
+          "tokens": 146638,
+          "bad": [],
+          "counts_sha": "9bb439536d1bcfae9818dd93a6672e88c4f644473d10b084a5c51ba1faf54967",
+          "bytes_per_token": 1.5405488345449339
+        },
+        "math": {
+          "tokens": 278518,
+          "bad": [],
+          "counts_sha": "66cc4e1c51df2027494bd7cd12bd3df2aec18ab118814dd26f518acfbb0391ea",
+          "bytes_per_token": 1.8675812694332143
+        }
+      },
+      "failed_probes": []
+    }
+  }
+}
