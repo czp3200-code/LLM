@@ -1,0 +1,113 @@
+{
+  "raw": {
+    "zh": {
+      "sha": "9a8340d801b40e1a8a2b01bac4a68f5da02f9710f0ac276faaaf2ca5cf6e27e6",
+      "bytes": 8471,
+      "samples": 64
+    },
+    "en": {
+      "sha": "0d151cadc9793a57af8c6f3c8cfbce73563d83bc541c0fb876458c3408661f76",
+      "bytes": 8360,
+      "samples": 64
+    },
+    "python": {
+      "sha": "1f758fc4483c3aceafa9960d033ae38cdcc8a733af078174837fbc454b823bee",
+      "bytes": 8001,
+      "samples": 5
+    },
+    "math": {
+      "sha": "c8f040875ff886099a5169db79576f5e89866e19442a2d00783ab4ba84d7103e",
+      "bytes": 35579,
+      "samples": 64
+    }
+  },
+  "arms": {
+    "standard": {
+      "scores": {
+        "zh": {
+          "nll": 45288.22188615799,
+          "content_tokens": 3522,
+          "blocks": 65,
+          "bpb": 7.713031888305885
+        },
+        "en": {
+          "nll": 18774.763976752758,
+          "content_tokens": 2319,
+          "blocks": 64,
+          "bpb": 3.239983119990665
+        },
+        "python": {
+          "nll": 22078.78557097912,
+          "content_tokens": 2576,
+          "blocks": 23,
+          "bpb": 3.981121666304509
+        },
+        "math": {
+          "nll": 97402.69854861498,
+          "content_tokens": 11737,
+          "blocks": 121,
+          "bpb": 3.9495879638351123
+        }
+      },
+      "checkpoint": "c0a12d4d7d4696409cde4d5bd0a14fc3e2b0a0320601b11c701f29a222cad3c4"
+    },
+    "balanced": {
+      "scores": {
+        "zh": {
+          "nll": 35245.1829791069,
+          "content_tokens": 2743,
+          "blocks": 64,
+          "bpb": 6.002603081003616
+        },
+        "en": {
+          "nll": 19492.02192878723,
+          "content_tokens": 2108,
+          "blocks": 64,
+          "bpb": 3.3637611690861564
+        },
+        "python": {
+          "nll": 23371.151297837496,
+          "content_tokens": 2471,
+          "blocks": 22,
+          "bpb": 4.214153740439422
+        },
+        "math": {
+          "nll": 104633.19492149353,
+          "content_tokens": 11165,
+          "blocks": 118,
+          "bpb": 4.24277780223185
+        }
+      },
+      "checkpoint": "4227e06dd214a05de71cabe95f191dafa602d3b5f4b365eb77c597c508455538"
+    },
+    "balanced-mix": {
+      "scores": {
+        "zh": {
+          "nll": 34899.58399963379,
+          "content_tokens": 2743,
+          "blocks": 64,
+          "bpb": 5.943744158347242
+        },
+        "en": {
+          "nll": 19296.542901039124,
+          "content_tokens": 2108,
+          "blocks": 64,
+          "bpb": 3.3300271231615164
+        },
+        "python": {
+          "nll": 23052.662529349327,
+          "content_tokens": 2471,
+          "blocks": 22,
+          "bpb": 4.156725648091377
+        },
+        "math": {
+          "nll": 103778.37279140949,
+          "content_tokens": 11165,
+          "blocks": 118,
+          "bpb": 4.208115567545254
+        }
+      },
+      "checkpoint": "0468f0043b22dadf889813a3eaeda736273f37f919f329033448f578dfa413bd"
+    }
+  }
+}

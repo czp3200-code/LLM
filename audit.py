@@ -90,6 +90,10 @@ def main():
     audit_tail()
     from cm_net import main as audit_net
     audit_net()
+    from vocab_audit import main as audit_vocab
+    from vocab_smoke_audit import main as audit_smoke
+    audit_vocab()
+    audit_smoke()
     print('Evidence replay OK. CPU records only, including pinned native Gloo CI. No GPU credit.')
 if __name__=='__main__':main()
 

@@ -1,0 +1,29 @@
+{
+  "domain_savings": {
+    "zh": 0.2456999063448967,
+    "en": 0.09991053136891681,
+    "python": 0.05389951441878904,
+    "math": 0.11078090251574424
+  },
+  "ratios": {
+    "standard": 1.0,
+    "original": 1.0701989341425944,
+    "han": 1.1625929939749013,
+    "balanced": 1.1636536400700228,
+    "balanced-mix": 1.1636536400700228
+  },
+  "verified_compression": true,
+  "goal": false,
+  "stretch": false,
+  "ideal_cost_drop": 0.008739690983153858,
+  "ids_zstd_drop": 0.004482832778136214,
+  "combined_bytes": {
+    "standard": 1457381,
+    "original": 1297456,
+    "han": 1275930,
+    "balanced": 1276858,
+    "balanced-mix": 1725069
+  },
+  "raw_zstd": 1114757,
+  "production_credit": 1.0
+}

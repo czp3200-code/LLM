@@ -1,0 +1,38 @@
+{
+  "balanced": {
+    "zh": {
+      "tokens": 35327,
+      "counts_sha": "261a0a3e8d66cf33fd67f6ffb89903527f400466a97d40684b7d9b6d33426422"
+    },
+    "en": {
+      "tokens": 28458,
+      "counts_sha": "594cfd47bd193a5bf928d6b00ac9105d07b18bc9220c662df85cec14255c5832"
+    },
+    "python": {
+      "tokens": 55658,
+      "counts_sha": "cdcefae63db5838bd4904bb107062f82803f4cb2b522555fe5da4b154e8353af"
+    },
+    "math": {
+      "tokens": 164110,
+      "counts_sha": "83e8147e0cf4f43c8d0fe21954265260fa57499698822961b68439d3867b5292"
+    }
+  },
+  "balanced-mix": {
+    "zh": {
+      "tokens": 35327,
+      "counts_sha": "261a0a3e8d66cf33fd67f6ffb89903527f400466a97d40684b7d9b6d33426422"
+    },
+    "en": {
+      "tokens": 28458,
+      "counts_sha": "594cfd47bd193a5bf928d6b00ac9105d07b18bc9220c662df85cec14255c5832"
+    },
+    "python": {
+      "tokens": 55658,
+      "counts_sha": "cdcefae63db5838bd4904bb107062f82803f4cb2b522555fe5da4b154e8353af"
+    },
+    "math": {
+      "tokens": 164110,
+      "counts_sha": "83e8147e0cf4f43c8d0fe21954265260fa57499698822961b68439d3867b5292"
+    }
+  }
+}
