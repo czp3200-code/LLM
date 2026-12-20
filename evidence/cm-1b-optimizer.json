@@ -1,0 +1,20 @@
+{
+  "step": {
+    "params": 1002514432,
+    "tokens": 32768,
+    "linear_per_token": 5611978752,
+    "attention_per_token": 453206016,
+    "training_matmul": 198743974477824,
+    "ns_matmul": 42181947555840,
+    "combined_matmul": 240925922033664
+  },
+  "hidden": 868220928,
+  "adam_static_B": 16040230912,
+  "mixed_static_B": 12567347200,
+  "adam_checkpoint_tensor_B": 12030173184,
+  "mixed_checkpoint_tensor_B": 8557289472,
+  "extra_work_fraction": 0.21224264869749143,
+  "needed_step_reduction": 0.17508264448997746,
+  "needed_step_reduction_for_2x": 0.5875413222449888,
+  "reserve_for_activations_unknown": true
+}

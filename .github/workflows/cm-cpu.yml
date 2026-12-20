@@ -42,6 +42,8 @@ jobs:
         run: python cm_ep_check.py --backend gloo
       - name: Compare replicated, owner and Gram optimizers on two Gloo ranks
         run: python cm_matrix_test.py
+      - name: Matched AdamW and Muon fresh-process checkpoint tests
+        run: python cm_pair_check.py
       - name: Negative controls and algebra
         run: python cm_tests.py
       - name: Rehearse reduced checkpoint growth and verify metadata
