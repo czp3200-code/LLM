@@ -1,4 +1,5 @@
 715ec744882fcc7e57df146fbc8f687748122cae39aad8379cd4a8ca2c4f0503  .gitattributes
+038f446fe015a100f59e35f7368f9d9da82bf0cf22af63bfa911d0fb27c83f3b  .github/workflows/cm-cpu.yml
 49e7f365c23e315e8dddd045147e33f7f3f528ea328439be86bf1764d63b57a6  .gitignore
 2ed45c01551d5570add93ba41aadc9d6ead23bae9f167003667c939661dae3e9  CM-ADVANCED.zh-CN.md
 72948daa1ffc5da7cd19b008fc91b141d91256a10375a9a91a706cb3c0a0ccec  PRETRAINING.zh-CN.md
