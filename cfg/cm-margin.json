@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "seeds": [
+    7307,
+    7308,
+    7309
+  ],
+  "order": [
+    [
+      "joint",
+      "dense"
+    ],
+    [
+      "dense",
+      "joint"
+    ],
+    [
+      "joint",
+      "dense"
+    ]
+  ],
+  "goals": {
+    "dense": 37,
+    "joint": 35
+  },
+  "required_ability": 37,
+  "confirmations": 2,
+  "center_max": 1.02,
+  "static_horizon": 1000,
+  "shared_lr": 0.00225,
+  "extra_confirmation": true,
+  "previous_failure": "7304 center ratio 1.02326431937 exceeded 1.02; no credit for prior direct series",
+  "purpose": "Joint must reach a stricter endpoint before checking the original center test, without using the center to stop. Fresh seeds, same book; not an independent domain."
+}

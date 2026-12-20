@@ -1,0 +1,21 @@
+test_bad_data_rejected (__main__.Guard.test_bad_data_rejected) ... ok
+test_cherry_picking_rejected (__main__.Guard.test_cherry_picking_rejected) ... ok
+test_duplicate_and_nan_rejected (__main__.Guard.test_duplicate_and_nan_rejected) ... ok
+test_missing_cost_and_unmatched_workload (__main__.Guard.test_missing_cost_and_unmatched_workload) ... ok
+test_positive_control_cannot_book_credit (__main__.Guard.test_positive_control_cannot_book_credit) ... ok
+test_unsealed_plan_rejected (__main__.Guard.test_unsealed_plan_rejected) ... ok
+test_bias_is_delayed_clipped_and_not_a_weight (__main__.Numerical.test_bias_is_delayed_clipped_and_not_a_weight) ... ok
+test_distribution_matches_every_target (__main__.Numerical.test_distribution_matches_every_target) ... ok
+test_ep_pack_return_with_empty_owner (__main__.Numerical.test_ep_pack_return_with_empty_owner) ... ok
+test_exact_topk_backward (__main__.Numerical.test_exact_topk_backward) ... ok
+test_gate_never_reads_suffix (__main__.Numerical.test_gate_never_reads_suffix) ... ok
+test_mesh_is_partition_and_rejects_invalid (__main__.Numerical.test_mesh_is_partition_and_rejects_invalid) ... ok
+test_no_hardware_credit (__main__.Numerical.test_no_hardware_credit) ... ok
+test_no_v2_score_tampering (__main__.Numerical.test_no_v2_score_tampering) ... ok
+test_whole_model_causality_and_recompute (__main__.Numerical.test_whole_model_causality_and_recompute) ... ok
+test_window_reference_and_gradients (__main__.Numerical.test_window_reference_and_gradients) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.833s
+
+OK

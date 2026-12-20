@@ -70,6 +70,8 @@ def exchange(x,ids,experts,group):
     """
     size=dist.get_world_size(group)
     send,labels,splits,inverse=layout(x,ids,len(experts),size)
+    if torch.is_autocast_enabled(x.device.type):
+        send=send.to(torch.get_autocast_dtype(x.device.type))       # BF16 policy: two bytes per feature
     recv_splits=torch.empty_like(splits)
     dist.all_to_all_single(recv_splits,splits,group=group)
     a,b=splits.tolist(),recv_splits.tolist()
@@ -176,6 +178,8 @@ class HybridLM(nn.Module):
         parts=[m.mlp for m in self.layers if m.is_sparse]
         if not self.training:raise ValueError('evaluation must be read-only')
         counts=counts.clone()
+        if global_group is None and any(m.group is not None for m in parts):
+            raise ValueError("distributed feedback requires token-source group")
         if global_group is not None:dist.all_reduce(counts,group=global_group)
         if counts.shape!=(len(parts),parts[0].n) or counts.dtype!=torch.int64 or counts.min()<0:
             raise ValueError('bad histogram')
