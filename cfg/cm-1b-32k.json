@@ -5,7 +5,7 @@
   "layers": 18,
   "heads": 16,
   "kv": 4,
-  "ff": 5760,
+  "ff": 6144,
   "eps": 1e-05,
   "theta": 10000.0,
   "world": 1,

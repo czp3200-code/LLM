@@ -1,0 +1,24 @@
+{
+  "dense": {
+    "parent_step": 60,
+    "restored_step": 60,
+    "last_step": 120,
+    "preserved": 21,
+    "fresh": 18,
+    "logits_max_abs": 0.0,
+    "matched_cursors": true,
+    "new_branches_updated": true
+  },
+  "reduced_experts": {
+    "shape_only_fixture": true,
+    "initial_layers": 6,
+    "final_layers": 12,
+    "logits_max_abs": 0.0,
+    "routes_before": 720,
+    "routes_after": 1440,
+    "learned_new_outputs": 52,
+    "post_reload_max_abs": 0.0
+  },
+  "hardware70B": false,
+  "source": "24d63e6d7cbf99e593614301209c254c5e9166bc1539794172fdfc61b34dd799"
+}

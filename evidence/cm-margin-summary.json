@@ -1,0 +1,61 @@
+{
+  "pairs": [
+    {
+      "seed": 7307,
+      "dense_step": 880,
+      "joint_step": 340,
+      "dense_s": 109.684523936,
+      "joint_s": 22.276405888,
+      "center_ratio": 0.9865843604807869,
+      "dense_center": 33.66212834095853,
+      "joint_center": 33.210529361686746,
+      "wall": 4.9237980528576015,
+      "with_preparation": 3.953950571014205,
+      "training_F": 5.827215270315551
+    },
+    {
+      "seed": 7308,
+      "dense_step": 920,
+      "joint_step": 360,
+      "dense_s": 121.70011988299996,
+      "joint_s": 27.315338666000002,
+      "center_ratio": 0.9764456906160295,
+      "dense_center": 33.759067095434474,
+      "joint_center": 32.96389558455439,
+      "wall": 4.455376569593214,
+      "with_preparation": 3.7255854774039747,
+      "training_F": 5.753639319932779
+    },
+    {
+      "seed": 7309,
+      "dense_step": 840,
+      "joint_step": 360,
+      "dense_s": 111.17673501099989,
+      "joint_s": 28.381164461000026,
+      "center_ratio": 0.9903639690489459,
+      "dense_center": 33.23005194268776,
+      "joint_center": 32.90984613366288,
+      "wall": 3.917271793543686,
+      "with_preparation": 3.3195283560721403,
+      "training_F": 5.253322857329929
+    }
+  ],
+  "booked_multiplier": 1.0,
+  "all_pairs_pass": true,
+  "shared_preparation_s": 7.313838074000159,
+  "rejections": [],
+  "hardware": [
+    "2.8.0+cpu",
+    "cpu",
+    null
+  ],
+  "goals": {
+    "dense": 37,
+    "joint": 35
+  },
+  "medians": {
+    "wall": 4.455376569593214,
+    "with_preparation": 3.7255854774039747,
+    "training_F": 5.753639319932779
+  }
+}

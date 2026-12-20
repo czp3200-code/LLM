@@ -80,6 +80,8 @@ def main():
         check(d['step']==previous[key]['step'] and d['confirmed'],'device timing')
         check(all(close(x,y) for x,y in zip(d['service'],previous[key]['service'])),'device score')
     print('Independent single-pair CPU replay matched both confirmation steps.')
+    from cm_audit import main as audit_cm
+    audit_cm()
     print('Evidence replay OK. CPU logs only. No GPU or CI claim.')
 if __name__=='__main__':main()
 

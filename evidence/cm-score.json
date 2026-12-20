@@ -1,0 +1,24 @@
+{
+  "mode": "diagnostic_only",
+  "device": "cpu",
+  "snapshot_index": "9171cf0e8af91a6d74c3174000797e13a2fa9f2f266da618856a3d63bf36cb64",
+  "source": "cbf422ac003c2d4ad65ce25fc1d81c026ac0e2eff4bfd2f7685383e4d4fda30b",
+  "progress_1000": 100.0,
+  "token_count": 16384,
+  "indexed_prefix": 1941721,
+  "index_bytes": 15626752,
+  "build_s": 0.30387442599999304,
+  "neural_s": 0.3891563149995818,
+  "v2_lookup_s": 0.04824981900014791,
+  "ppl": {
+    "bare": 110.30950176694978,
+    "count_only": 39.11072659090009,
+    "fixed": 42.061485002854404,
+    "adaptive": 37.71620929453268
+  },
+  "greedy_tokens": 16,
+  "greedy_s": 0.02220622499999081,
+  "elapsed_s": 0.8154327560000638,
+  "max_allocated": null,
+  "retraining_cost_claim": false
+}
