@@ -1,0 +1,172 @@
+{
+  "scope": "structural only, no launch",
+  "hardware_accepted": false,
+  "booked_multiplier": 1.0,
+  "dense_stages": [
+    {
+      "matrices": 35,
+      "tp": 8,
+      "allgather_per_rank_B": 14973665280,
+      "replicated_per_rank_F": 826459081932800,
+      "owner_peak_F": 104453604638720,
+      "owner_mean_F": 103307385241600.0,
+      "owner_peak_B": 3749707776,
+      "owner_mean_B": 3743416320.0,
+      "owner_peak_matrix_payload_B": 2147483648,
+      "assigned_count": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        14
+      ],
+      "gram_segments": {
+        "5": {
+          "worst_rank_F": 225163660492800,
+          "rank_send_B": 59013857280,
+          "fallback_matrices": 10
+        },
+        "2": {
+          "worst_rank_F": 421014169190400,
+          "rank_send_B": 23781703680,
+          "fallback_matrices": 10
+        },
+        "1": {
+          "worst_rank_F": 486297672089600,
+          "rank_send_B": 12037652480,
+          "fallback_matrices": 10
+        }
+      },
+      "layers": 40,
+      "stage_layers": 5,
+      "one_layer_packet": {
+        "matrices": 7,
+        "tp": 8,
+        "allgather_per_rank_B": 2994733056,
+        "replicated_per_rank_F": 165291816386560,
+        "owner_peak_F": 43980465111040,
+        "owner_mean_F": 20661477048320.0,
+        "owner_peak_B": 1132462080,
+        "owner_mean_B": 748683264.0,
+        "owner_peak_matrix_payload_B": 939524096,
+        "assigned_count": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        "gram_segments": {
+          "5": {
+            "worst_rank_F": 45032732098560,
+            "rank_send_B": 11802771456,
+            "fallback_matrices": 2
+          },
+          "2": {
+            "worst_rank_F": 84202833838080,
+            "rank_send_B": 4756340736,
+            "fallback_matrices": 2
+          },
+          "1": {
+            "worst_rank_F": 97259534417920,
+            "rank_send_B": 2407530496,
+            "fallback_matrices": 2
+          }
+        }
+      },
+      "serialized_packet_peak_F_sum": 219902325555200,
+      "serialized_packet_peak_B_sum": 5662310400
+    },
+    {
+      "matrices": 70,
+      "tp": 8,
+      "allgather_per_rank_B": 29947330560,
+      "replicated_per_rank_F": 1652918163865600,
+      "owner_peak_F": 208907209277440,
+      "owner_mean_F": 206614770483200.0,
+      "owner_peak_B": 7499415552,
+      "owner_mean_B": 7486832640.0,
+      "owner_peak_matrix_payload_B": 4294967296,
+      "assigned_count": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        17,
+        17
+      ],
+      "gram_segments": {
+        "5": {
+          "worst_rank_F": 450327320985600,
+          "rank_send_B": 118027714560,
+          "fallback_matrices": 20
+        },
+        "2": {
+          "worst_rank_F": 842028338380800,
+          "rank_send_B": 47563407360,
+          "fallback_matrices": 20
+        },
+        "1": {
+          "worst_rank_F": 972595344179200,
+          "rank_send_B": 24075304960,
+          "fallback_matrices": 20
+        }
+      },
+      "layers": 80,
+      "stage_layers": 10,
+      "one_layer_packet": {
+        "matrices": 7,
+        "tp": 8,
+        "allgather_per_rank_B": 2994733056,
+        "replicated_per_rank_F": 165291816386560,
+        "owner_peak_F": 43980465111040,
+        "owner_mean_F": 20661477048320.0,
+        "owner_peak_B": 1132462080,
+        "owner_mean_B": 748683264.0,
+        "owner_peak_matrix_payload_B": 939524096,
+        "assigned_count": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        "gram_segments": {
+          "5": {
+            "worst_rank_F": 45032732098560,
+            "rank_send_B": 11802771456,
+            "fallback_matrices": 2
+          },
+          "2": {
+            "worst_rank_F": 84202833838080,
+            "rank_send_B": 4756340736,
+            "fallback_matrices": 2
+          },
+          "1": {
+            "worst_rank_F": 97259534417920,
+            "rank_send_B": 2407530496,
+            "fallback_matrices": 2
+          }
+        }
+      },
+      "serialized_packet_peak_F_sum": 439804651110400,
+      "serialized_packet_peak_B_sum": 11324620800
+    }
+  ],
+  "conditional": {
+    "tp": 1,
+    "extra_tp_collectives": 0,
+    "note": "No tensor-parallel speedup in TP1. Expert communication is separate. DP layout is not simulated."
+  }
+}

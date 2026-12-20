@@ -1,0 +1,17 @@
+{
+  "train_s": 7.485496431999991,
+  "panels_s": 10.503442993999897,
+  "total": 17.988939425999888,
+  "raw_inputs": 25,
+  "normalized": [],
+  "data": {
+    "train.bin": "5aa304786b69c8557937f2d7899a821c650e4764ed0f86ced73bacb38e31e494",
+    "valid.bin": "c28b43dfa607b15f425e2db09c43c12bdaa1eaa6889c436dd2f3acd17516a75e",
+    "tokenizer.json": "31d3ab747c36f4e5f8e5a4806b44a09e945e505d2d63ee454396157400bc7435",
+    "tokenizer_config.json": "d12fb9b6cba5032d2930d5cc6a3b968402d50d6cc212b842af8935cd08d3ae14",
+    "special_tokens_map.json": "9046da57c270c8e74d0f38832b4adce269c9d914ef21d2a0925e7772152dd793"
+  },
+  "panels": "3c8e3f554fa282c06cb8c754a55198dcd9960dc360c1d94c8f4b7893c398a8e3",
+  "source": "ae2d5be617ba027b375a8372cb7dd4cb22d1e164ca4e55134fa8fffa1c3fb283",
+  "download_included": false
+}

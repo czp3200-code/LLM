@@ -1,0 +1,47 @@
+{
+  "hardware_accepted": false,
+  "booked_multiplier": 1.0,
+  "scope": "ideal single global update, five polar iterations",
+  "items": [
+    {
+      "stack": "dense",
+      "layers": 40,
+      "matrices": 280,
+      "switched_elements": 34225520640,
+      "ns_per_step": 6611672655462400,
+      "avoided_second_moment_B": 136902082560,
+      "max_FP32_gram_B": 268435456,
+      "max_full_matrix_B": 939524096
+    },
+    {
+      "stack": "dense",
+      "layers": 80,
+      "matrices": 560,
+      "switched_elements": 68451041280,
+      "ns_per_step": 13223345310924800,
+      "avoided_second_moment_B": 273804165120,
+      "max_FP32_gram_B": 268435456,
+      "max_full_matrix_B": 939524096
+    },
+    {
+      "stack": "conditional",
+      "layers": 24,
+      "matrices": 4008,
+      "switched_elements": 34477178880,
+      "ns_per_step": 1848725722890240,
+      "avoided_second_moment_B": 137908715520,
+      "max_FP32_gram_B": 67108864,
+      "max_full_matrix_B": 251658240
+    },
+    {
+      "stack": "conditional",
+      "layers": 48,
+      "matrices": 8016,
+      "switched_elements": 68954357760,
+      "ns_per_step": 3697451445780480,
+      "avoided_second_moment_B": 275817431040,
+      "max_FP32_gram_B": 67108864,
+      "max_full_matrix_B": 251658240
+    }
+  ]
+}

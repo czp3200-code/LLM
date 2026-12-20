@@ -40,6 +40,8 @@ jobs:
           PY
       - name: Native Gloo two-process Top-2 and Top-4
         run: python cm_ep_check.py --backend gloo
+      - name: Compare replicated, owner and Gram optimizers on two Gloo ranks
+        run: python cm_matrix_test.py
       - name: Negative controls and algebra
         run: python cm_tests.py
       - name: Rehearse reduced checkpoint growth and verify metadata
