@@ -2,9 +2,17 @@
 
 适配目标为 Ryzen 7 5700X、DDR4 64 GB、RTX 3090 24 GB。参考训练器使用 PyTorch、GQA、RoPE、SwiGLU、RMSNorm、AdamW 与可选 FSDP2。启动模型不加载预训练权重。
 
-## [CM V2 与 70B 条件计算方案](CM-ADVANCED.zh-CN.md)
+## [最新实验 · 10 本外部书、等检索对照、扩层与冷迁移](CM-TRANSFER.zh-CN.md)
 
-本轮完成 24 次独立的 CPU 小模型训练。所有计时只覆盖同一本英文书的预测实验。正式训练预算仍按 **1.00×** 计算。
+本轮新增 18 次 CPU 训练。六本书相对三层裸模型，带检索两层系统含准备时间的配对中位比为 **3.28×**。双方共享检索后，种子 7312 只有 **1.187×**，未达到预设 1.20×。另四本书的扩层方案相对三层带检索模型为 **1.52×**，对固定两层模型的独立增量未过线。保留失败样本，未给正式模型计入加速。
+
+- 标准库执行 `python audit.py` 和 `python -m unittest -v cm_cross_tests cm_depth_tests`。审计会确认两项失败仍可复算。
+- GPU 脚本、安装、预检、两个独立实验及 ZIP 复核见[第 5 章](CM-TRANSFER.zh-CN.md)。硬件验收仍待 RTX 3090 日志。
+- [原生 Gloo 双进程结果](evidence/cm-ep-gloo-ci.json) 已由 Linux CI 实测。[扩层和恢复](evidence/cm-transition.json) 在缩比图上验证了 3→10 份模型文件的重分片。70B 只核对结构、分片映射及成本。
+
+## [历史基线 · CM V2 与 70B 条件计算方案](CM-ADVANCED.zh-CN.md)
+
+前一轮完成 24 次独立的 CPU 小模型训练。所有计时只覆盖同一本英文书的预测实验。正式训练预算仍按 **1.00×** 计算。
 
 | 对照 | 结论 | 原始记录 |
 |---|---|---|
@@ -19,7 +27,7 @@
 
 ### 两个 CPU 进程的路由对照
 
-运行 `python cm_ep_check.py --backend files` 复核 Top‑2、Top‑4 的不等批量、零接收端、共享梯度、专家梯度、AdamW 状态与路由偏置。[第一次](evidence/cm-ep-1.json) 与 [第二次](evidence/cm-ep-2.json) 除进程号外完全一致。这是缩比的本地文件传输正确性测试。原生 Gloo 在初始化时[失败](evidence/cm-ep-gloo.log)，可用 `python cm_ep_check.py --backend gloo` 单独复测。没有把两者混记为原生通信验收。
+运行 `python cm_ep_check.py --backend files` 复核 Top‑2、Top‑4 的不等批量、零接收端、共享梯度、专家梯度、AdamW 状态与路由偏置。[第一次](evidence/cm-ep-1.json) 与 [第二次](evidence/cm-ep-2.json) 除进程号外完全一致。这是缩比的本地文件传输正确性测试。原生 Gloo 在最初的本地环境初始化时[失败](evidence/cm-ep-gloo.log)，可用 `python cm_ep_check.py --backend gloo` 单独复测。后续 Linux CI 的 Gloo 成功记录单独保存。
 
 ## 复查全部证据
 

@@ -30,6 +30,14 @@ jobs:
         run: |
           python -m pip install --disable-pip-version-check --index-url https://download.pytorch.org/whl/cpu torch==2.8.0+cpu
           python -m pip install --disable-pip-version-check numpy==2.3.5 safetensors==0.6.2 psutil==7.2.2 packaging==25.0
+      - name: Check explicit rejection on a CPU runner
+        run: |
+          python - <<'PY'
+          import subprocess,sys
+          r=subprocess.run([sys.executable,'cm_machine.py','check'],capture_output=True,text=True)
+          print(r.stdout,r.stderr)
+          if r.returncode!=2 or 'CUDA unavailable' not in r.stderr:raise SystemExit('CPU accepted or unrelated failure')
+          PY
       - name: Native Gloo two-process Top-2 and Top-4
         run: python cm_ep_check.py --backend gloo
       - name: Negative controls and algebra
@@ -37,7 +45,7 @@ jobs:
       - name: Rehearse reduced checkpoint growth and verify metadata
         run: python cm_transition_check.py
       - name: Audit three-arm comparisons and device rejection
-        run: python cm_cross_tests.py
+        run: python -m unittest -v cm_cross_tests cm_depth_tests
   windows-replay:
     runs-on: windows-2022
     timeout-minutes: 8
@@ -51,4 +59,4 @@ jobs:
       - name: Check preserved Linux evidence on Windows
         run: python audit.py
       - name: Exercise CM replay, newline handling and rejection controls
-        run: python cm_cross_tests.py
+        run: python -m unittest -v cm_cross_tests cm_depth_tests

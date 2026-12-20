@@ -59,5 +59,11 @@ def main():
     report=summarize(Path('evidence/cm-cross'),archived_cost())
     verify_result(report,parse('evidence/cm-cross-summary.json'),'transfer')
     print('Six books, three seeds, three arms. Comparison gates:',{k:v['accepted'] for k,v in report['comparisons'].items()})
+    from cm_depth_review import review,common_cost
+    follow=review(Path('evidence/cm-depth'),common_cost())
+    verify_result(follow,parse('evidence/cm-depth-summary.json'),'staged depth')
+    require(report['comparisons']['shared']['failed']==['7312/with_preparation'] and
+            not report['passes_both'] and not follow['promote_fixture_growth'],'prior failures must stay visible')
+    print('Four more books, staged depth:',{k:v['passed'] for k,v in follow['verdict'].items()})
     print('No transfer of CPU ratios to the 3090 or 70B.')
 if __name__=='__main__':main()

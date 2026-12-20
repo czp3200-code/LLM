@@ -4,6 +4,21 @@ from pathlib import Path
 from cm_cross_review import summarize,parse
 from cm_cross import C,LOCK,PANEL,sha
 from cm_review import require,positive
+from cm_depth import C as DC,LOCK as DL,PANEL as DP
+from cm_depth_review import review as depth_review
+
+def experiment(name):
+    require(name in ('transfer','depth'),'unknown experiment')
+    if name=='depth':return DC,DL,DP,'cm_depth',depth_review
+    return C,LOCK,PANEL,'cm_cross',summarize
+
+def names_for(name):
+    cfg=experiment(name)[0]
+    return {f'{s}-{a}.json' for s in cfg['seeds'] for a in cfg['order'][0]}
+
+def outcome(result):
+    return result['promote_fixture_growth'] if result['experiment']=='depth' else result['passes_both']
+
 
 def cpu_name():
     if sys.platform=='win32':
@@ -33,9 +48,10 @@ def require_3090(h):
             'machine mismatch: expected 5700X and 64 GiB class RAM')
     # No motherboard serials, usernames, IPs or environment variables in the archive.
 
-def prefetch(raw,offline):
+def prefetch(raw,offline,trial):
     raw.mkdir(parents=True,exist_ok=True)
     pool={**parse('books.json'),**{q['book']:q['sha256'] for q in C['inputs']}}
+    if trial=='depth':pool.update({q['book']:q['sha256'] for q in DC['inputs']})
     for key,h in pool.items():
         p=raw/(key+'.txt')
         if not p.exists():
@@ -67,34 +83,39 @@ def canonical_fixture(folder):
     return sorted(changes)
 
 def pack(folder,meta,path):
-    names=[f'{s}-{a}.json' for s in C['seeds'] for a in C['stop']]
+    names=sorted(names_for(meta.get("experiment","transfer")))
     with zipfile.ZipFile(path,'x',compression=zipfile.ZIP_DEFLATED) as z:
         z.writestr('machine.json',json.dumps(meta,allow_nan=False,indent=2))
         for n in names:z.writestr(n,(folder/n).read_bytes())
 
 def replay(path):
-    names={f'{s}-{a}.json' for s in C['seeds'] for a in C['stop']}
+    require(Path(path).stat().st_size<=6*1024*1024,'archive too large')
     with tempfile.TemporaryDirectory() as td, zipfile.ZipFile(path) as z:
-        require(len(z.infolist())==10 and set(z.namelist())==names|{'machine.json'},'unknown archive member')
+        require(len(z.infolist())==10 and 'machine.json' in z.namelist(),'unknown archive member')
         require(all(0<f.file_size<=512000 and not f.flag_bits&1 for f in z.infolist()),'archive shape')
         tmp=Path(td)
-        for n in names:(tmp/n).write_bytes(z.read(n))
         info=tmp/'device.log'
         info.write_bytes(z.read('machine.json'))
         m=parse(info)
-        require(m['protocol']==LOCK and m['panels']==PANEL and m['machine_script']==sha('cm_machine.py'),'protocol drift')
+        trial=m.get('experiment','transfer')
+        cfg,protocol,panels,script,review=experiment(trial)
+        names=names_for(trial)
+        require(set(z.namelist())==names|{'machine.json'},'unknown archive member')
+        for n in names:(tmp/n).write_bytes(z.read(n))
+        require(m['protocol']==protocol and m['panels']==panels and m['machine_script']==sha('cm_machine.py'),'protocol drift')
         require_3090(m['host'])
         for name in names:
             q=parse(tmp/name)
             for k in ('device','torch','cuda'):require(m['host'][k]==q[k],'different device or build')
             require(m['digests'][name]==sha(tmp/name),'changed run')
         require(set(m['digests'])==names and positive(m['prepare_s']) and positive(m['panel_s']),'preparation missing')
-        result=summarize(tmp,m['prepare_s']+m['panel_s'])
-        result.update(device=m['host']['device'],ram_type='unverified',peak_reserved_bytes=max(parse(tmp/n)['gpu_reserved'] for n in names),
+        result=review(tmp,m['prepare_s']+m['panel_s'])
+        result.update(experiment=trial,device=m['host']['device'],ram_type='unverified',peak_reserved_bytes=max(parse(tmp/n)['gpu_reserved'] for n in names),
                       peak_allocated_bytes=max(parse(tmp/n)['gpu_peak'] for n in names),evidence_source='local unverified submission')
         return result
 
-def run(out,raw,offline):
+def run(out,raw,offline,trial):
+    cfg,protocol,panels,script,review=experiment(trial)
     # The probe exits before timing so that it does not keep a CUDA context resident.
     env=dict(os.environ,CUDA_VISIBLE_DEVICES='0',CUBLAS_WORKSPACE_CONFIG=':4096:8',PYTHONHASHSEED='7311',
              OMP_NUM_THREADS='2',TOKENIZERS_PARALLELISM='false',WORLD_SIZE='1',RANK='0',LOCAL_RANK='0')
@@ -102,7 +123,7 @@ def run(out,raw,offline):
     require_3090(host)
     require(out is not None and not out.exists(),'fresh output directory required')
     out.mkdir(parents=True,exist_ok=False)
-    prefetch(raw,offline)
+    prefetch(raw,offline,trial)
     def job(*args):
         t=time.perf_counter()
         subprocess.run([sys.executable,*map(str,args)],check=True,env=env)
@@ -112,11 +133,11 @@ def run(out,raw,offline):
     t=time.perf_counter()
     normalized=canonical_fixture(tr)
     t0+=time.perf_counter()-t
-    t1=job('cm_cross_data.py','--data',tr,'--raw',raw,'--out',ev)
-    job('cm_cross.py','--device','cuda','--data',tr,'--panels',ev,'--out',logs)
-    result=summarize(logs,t0+t1,weights=True)
+    t1=job(script+'_data.py','--data',tr,'--raw',raw,'--out',ev)
+    job(script+'.py','--device','cuda','--data',tr,'--panels',ev,'--out',logs)
+    result=review(logs,t0+t1,weights=True)
     proof=out/'cm-3090-evidence.zip'
-    meta=dict(protocol=LOCK,panels=PANEL,canonicalized=normalized,machine_script=sha('cm_machine.py'),host=host,prepare_s=t0,panel_s=t1,
+    meta=dict(experiment=trial,protocol=protocol,panels=panels,canonicalized=normalized,machine_script=sha('cm_machine.py'),host=host,prepare_s=t0,panel_s=t1,
               digests={p.name:sha(p) for p in logs.glob('*.json')})
     pack(logs,meta,proof)
     verified=replay(proof)
@@ -131,6 +152,7 @@ if __name__=='__main__':
     p.add_argument('--raw',type=Path,default=Path('raw'))
     p.add_argument('--out',type=Path)
     p.add_argument('--archive',type=Path)
+    p.add_argument('--experiment',choices=['transfer','depth'],default='transfer')
     p.add_argument('--offline',action='store_true')
     a=p.parse_args()
     if a.command in ['probe','check']:
@@ -143,6 +165,6 @@ if __name__=='__main__':
     else:
         if a.command=='run' and not a.out:p.error('--out required')
         if a.command=='verify' and not a.archive:p.error('--archive required')
-        result=run(a.out,a.raw,a.offline) if a.command=='run' else replay(a.archive)
+        result=run(a.out,a.raw,a.offline,a.experiment) if a.command=='run' else replay(a.archive)
         print(json.dumps(result,indent=2,allow_nan=False))
-        if not result['passes_both']:raise SystemExit(3)
+        if not outcome(result):raise SystemExit(3)
