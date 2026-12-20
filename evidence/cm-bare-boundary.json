@@ -1,0 +1,32 @@
+{
+  "protocol": "ed38a02cc60ef16c631a7343eb9fef343ad3515c696355d4a25a09ede6698cc6",
+  "resume_code": "ec87e8bb74f79f55f15473d1c87c1a10aa581497cabc0e0e2b8a2d18bf1b1b68",
+  "before": {
+    "7331-adam": "470fd05a128f5817f872ecf987cb86cff8ae4a44312c50bf543979c1592aae11",
+    "7331-lean": "8f9ccaa815c2de40577ceced576989dfb9e8ccede930fedee8a53e75fe4bf00e",
+    "7331-full": "17a177b8fc0bb92c1c83988ce19a8f27dae5d8c6a337b2349d73572e24b7aa90",
+    "7331-solo": "378043ff0cc4a26b9e6faf2f7a2cfc8bd9b3055b691666f0c46fb27c2eb66b66",
+    "7332-lean": "8e9879b948076d455156e10fc2b267e520a73184dc5ff4a22a2852a95aeeebb1",
+    "7332-solo": "977d765e1986992cfd24bddcd6453df114bd1115f83d643dce67b0d3d02c471d",
+    "7332-adam": "7800b3a692147ad401ba43864fe45d652635d70525413f715d1b72b29f9940ef",
+    "7332-full": "26a2474137834511e5f1c8f68abc86ac2620201f01effc33c8fb5c6b0849f439",
+    "7333-full": "619796ed610e63745bd7285948ed9cb3c99297946353feab27e18f504da03141",
+    "7333-adam": "8ce94abbd9e80e14d0db407cdcacc1f4974c30c0725105a43550be882095c78a"
+  },
+  "retained": [
+    "7331-adam",
+    "7331-full",
+    "7331-lean",
+    "7331-solo",
+    "7332-adam",
+    "7332-full",
+    "7332-lean",
+    "7332-solo"
+  ],
+  "rerun": [
+    "7333-adam",
+    "7333-full"
+  ],
+  "first_fresh_seed": 7333,
+  "reason": "new monotonic clock after environment restart; rerun the entire incomplete seed in frozen order"
+}

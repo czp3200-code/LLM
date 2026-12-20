@@ -1,0 +1,128 @@
+{
+  "records": [
+    {
+      "seed": 7331,
+      "arm": "adam",
+      "sha": "0bdd505de1c5bd3f11743bd2445ea4831a3550b260f017ef9081a2a4c14719e0",
+      "scores_sha": "3f90853b28e0c2554947d5958ece5dddc4725bdfffa59957f69dfb19f8786eb7",
+      "tensor_count": 30,
+      "decoded": "a35dd145aa0f24d497be0c6fd94f549b61f648707ab7589c7bb678c7c6443dfc"
+    },
+    {
+      "seed": 7331,
+      "arm": "full",
+      "sha": "36dad4dc66899d6278eef7eca8992c99f371a1af14335504475a7d15b315d2be",
+      "scores_sha": "79fe51df3adcba38fae75e9dbb9a862b05e18aec06428b135bd850aaab373408",
+      "tensor_count": 30,
+      "decoded": "a06e64ec6eca5728990cf5bbbab43a2af573f9bec9c29b6e5da6c553114a9da0"
+    },
+    {
+      "seed": 7331,
+      "arm": "lean",
+      "sha": "7c994fc28f88f76480b950c552e4a8f1da83a40b440fb4653722a1575e70de7b",
+      "scores_sha": "0119fe6d81af512b5f71881c831ec58cc51d88a439598b909ea5259947a9c342",
+      "tensor_count": 21,
+      "decoded": "ae78ed5bff889bcc95b040eff063abd1703ff75082417c79eb13b59368c43f22"
+    },
+    {
+      "seed": 7331,
+      "arm": "solo",
+      "sha": "806e63b947fcb2e03f17b1e82beb16f0d2f8d5bca0fe4bb2923dd4f476b846f1",
+      "scores_sha": "a948aaabac433968e946f28c2acbacb4e644f5988f0e11d0c3609f57341c6a33",
+      "tensor_count": 12,
+      "decoded": "53d52220db065e17100c692b642893bf8de85e0f9717268d9256161e291fd4de"
+    },
+    {
+      "seed": 7332,
+      "arm": "adam",
+      "sha": "611b8a96c09ae289ac9650cd24687f28d406928fecf27e3bb341f35f0c4db5d9",
+      "scores_sha": "777f6659b8d82557d828be0a5523f375f68bf7af9aae118e1c7a370a9f19fd96",
+      "tensor_count": 30,
+      "decoded": "00eec55d95c444fbec9a7a7215c9375b272fe971768b6385b100843326d3ab78"
+    },
+    {
+      "seed": 7332,
+      "arm": "full",
+      "sha": "d19cb5ac8976e8bf006bd720119658f101736fda6b99f89c7ad793d57f7b60dc",
+      "scores_sha": "a01752e08d9b4d7b43fe52a3a5d0abc9fa68c310690be0002cee29a246b6e79f",
+      "tensor_count": 30,
+      "decoded": "8d6f876ca530fdf9d36a87f2296648e4ba7c35dc2892ee60257a4b4b38ec2810"
+    },
+    {
+      "seed": 7332,
+      "arm": "lean",
+      "sha": "4a4935365cf42b4eaf417e350ae102cb9e630655bcd9a5b1b4c73192da46365c",
+      "scores_sha": "35a306d926f3be704a647ecd900c1ddde4d615252fea078d2eff06f48674a0de",
+      "tensor_count": 21,
+      "decoded": "240eb1e92c3ff3c02d78c8ebeaabb4c223c621d0acd25f157d4b5325d22977f6"
+    },
+    {
+      "seed": 7332,
+      "arm": "solo",
+      "sha": "8ebf9a1cb27cdde548f18a98893694269de186b3645c1107681e045f58a5819f",
+      "scores_sha": "66b691bb3a7524dd4c654ff82ae1c97f98a4a0fafd7a9a69c3a4f0e87fc37c03",
+      "tensor_count": 12,
+      "decoded": "736bc17352db9bcf0afe88dc765103f18c932968937bcda6459ada010faf0379"
+    },
+    {
+      "seed": 7333,
+      "arm": "adam",
+      "sha": "3d016da7f2ec50c24500d37564e1500278cdcaf7bfe2927e094ce58287c0974b",
+      "scores_sha": "56b5a0f74be01cee06958a533accc3a9888ec1dcb9d6ab9e6b6f4556423c564e",
+      "tensor_count": 30,
+      "decoded": "d309a140e95869a63808e95b9688bb4077884cc534eb202637d4c34d18ac3c18"
+    },
+    {
+      "seed": 7333,
+      "arm": "full",
+      "sha": "66de8d14129b1d9c15d43bffb3b23bad866e841e2f97ba56027e62455fc612c8",
+      "scores_sha": "8712ff94f8c73d584134ecce4ddb0d6900522d4a524ad6b787e1bf1701f5f6e2",
+      "tensor_count": 30,
+      "decoded": "0f7d46bf8dea0a4919cc23c3e5040427a195097746535f36f4a9ebb550686663"
+    },
+    {
+      "seed": 7333,
+      "arm": "lean",
+      "sha": "c1338ec83405639d00fc73dd84d12f996a13713d799cc3d420b70f6ec9b2e523",
+      "scores_sha": "9be7fbe1d8903bfb3b703829ad3cc5b23e838b2540cb1108444ae0edde9b342e",
+      "tensor_count": 21,
+      "decoded": "0d3fd37a0641b7ec5e6982fe6a3194a7859debf5084d74e49e5389afcb8f3da4"
+    },
+    {
+      "seed": 7333,
+      "arm": "solo",
+      "sha": "0f87b96cd94afc8f68f9597acd44ddd7a45beb6ab0af74f0f08eee2405556d7e",
+      "scores_sha": "4b1ca26843e7055597f0e445f44cc065d6512ae44b79ac4707cd32ad5069bbcf",
+      "tensor_count": 12,
+      "decoded": "2ec195d6e3694fdb39dfabcc78caacc31bf41072f67a14d1c2737efa3572a806"
+    }
+  ],
+  "all_exact": true,
+  "files": [
+    "1184.bin",
+    "1228.bin",
+    "1998.bin",
+    "2554.bin",
+    "30155.bin",
+    "345.bin",
+    "7331-adam.safetensors",
+    "7331-full.safetensors",
+    "7331-lean.safetensors",
+    "7331-solo.safetensors",
+    "7332-adam.safetensors",
+    "7332-full.safetensors",
+    "7332-lean.safetensors",
+    "7332-solo.safetensors",
+    "7333-adam.safetensors",
+    "7333-full.safetensors",
+    "7333-lean.safetensors",
+    "7333-solo.safetensors",
+    "cm_clean_replay.py",
+    "jobs.json",
+    "model.py",
+    "valid.bin"
+  ],
+  "program": "ee52c9f3f3842cdf9dd38bd90117222b3020efa5a9cdb26b3db8f27c2b04a58e",
+  "architecture": "33186842afe50174aef2f8ee810e661618d2cef3ed63ee59ba522a87ef762465",
+  "scope": "fresh cwd, no training IDs or retrieval table supplied; not an OS sandbox"
+}

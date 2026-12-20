@@ -42,7 +42,43 @@ def validate_score(row):
     require(len(row['nll'])==4 and all(positive(k) for k in row['nll']) and
             math.isclose(math.exp(statistics.mean(row['nll'])),row['ppl'],rel_tol=1e-10),'inconsistent probability')
 
-def load_runs(folder,proof=None,weights=False):
+BOUNDARY='c701741910515c71925501a1ee74eff5303e2114e15e914a22533d8e2e7138b7'
+
+def interrupted_prefix(folder,boundary):
+    require(sha(boundary)==BOUNDARY,'unregistered clock boundary')
+    meta=parse(boundary)
+    q=protocol()
+    labels=[f'{s}-{a}' for s,names in zip(q['seeds'],q['order']) for a in names]
+    require(meta['resume_code']==sha('cm_resume_block.py') and meta['protocol']==sha('cfg/cm-bare.json') and
+            meta['first_fresh_seed']==7333 and meta['retained']==sorted(labels[:8]) and meta['rerun']==sorted(labels[8:10])
+            and set(meta['before'])==set(labels[:10]),'partial seed not rerun in full')
+    prior={}
+    prev=-1
+    for i,name in enumerate(labels[:10]):
+        root=folder if i<8 else Path(boundary).parent/'cm-bare-prior'
+        file=root/(name+'.json')
+        require(sha(file)==meta['before'][name],'old evidence changed')
+        r=parse(file)
+        require(prev<r['start_ns']<r['end_ns'] and (r['end_ns']-r['start_ns'])/1e9==r['wall_s'],'pre-reset order')
+        prev=r['end_ns']
+        if i>=8:prior[r['arm']]=r
+    return prior
+
+def repeat_drift(folder,runs,boundary):
+    records={}
+    for arm,old in interrupted_prefix(folder,boundary).items():
+        new=runs[7333][arm]
+        check_fields=['hashes','seed','arm','device','threads','train_sha','config','torch','work','step','confirmed']
+        require(all(old[k]==new[k] for k in check_fields),'incomparable repeated arm')
+        x,y=[statistics.mean(q['training_losses'][-100:]) for q in [old,new]]
+        drift=abs(x-y)/x
+        require(drift<=.01,'repeated block drift')
+        records[arm]=dict(relative_last100=drift,same_loss_path=old['training_losses']==new['training_losses'],
+                same_weight_bytes=old['weights_sha256']==new['weights_sha256'],same_scores=old['scores']==new['scores'],
+                discarded_s=old['wall_s'],discarded_work=old['work']['combined_matmul'])
+    return records
+
+def load_runs(folder,proof=None,weights=False,boundary=None):
     folder=Path(folder)
     p=protocol()
     six={q['book'] for q in BOOKS['inputs']}
@@ -63,8 +99,10 @@ def load_runs(folder,proof=None,weights=False):
     seen=set()
     last=-1
     validated={}
+    if boundary:interrupted_prefix(folder,boundary)
     for s,order in zip(p['seeds'],p['order'],strict=True):
         require(sorted(order)==sorted(p['arms']),'invalid order')
+        if boundary and s==7333:last=-1
         validated[s]={}
         for a in order:
             title=f'{s}-{a}'
@@ -109,6 +147,9 @@ def load_runs(folder,proof=None,weights=False):
             validated[s][a]=r
     if proof:
         obj=parse(proof)
+        inventory={'model.py','cm_clean_replay.py','jobs.json','valid.bin'}|{k+'.bin' for k in six}|{k[:-5]+'.safetensors' for k in expected}
+        require(obj['files']==sorted(inventory) and obj['program']==sha('cm_clean_replay.py') and
+                obj['architecture']==sha('model.py'),'replay not isolated')
         require(obj['all_exact'] is True and len(obj['records'])==len(expected),'incomplete rescore')
         found=set()
         for x in obj['records']:
@@ -151,15 +192,16 @@ def compare(runs,base,candidate,prep):
         r['medians']={k:statistics.median(x[k] for x in records) for k in ('time','with_prep','model_only','with_optimizer')}
     return r
 
-def review(folder,prep_path,proof,weights=False):
+def review(folder,prep_path,proof,weights=False,boundary=None):
     require(proof is not None,'independent forward replay required')
-    runs=load_runs(folder,proof,weights)
+    runs=load_runs(folder,proof,weights,boundary)
     prep=common_cost(prep_path)
     comparisons=[('adam','lean'),('full','lean'),('adam','full'),('adam','solo'),('full','solo'),('lean','solo')]
     parts={candidate+'_vs_'+base:compare(runs,base,candidate,prep) for base,candidate in comparisons}
     accum=[r for runs0 in runs.values() for r in runs0.values()]
     t1={str(r['seed'])+'-'+r['arm']:statistics.mean(r['training_losses'][80:100])/statistics.mean(r['training_losses'][:20]) for r in accum}
-    return dict(common_s=prep,comparisons=parts,t1ratios=t1,weights_only_replayed=True,
+    again=repeat_drift(Path(folder),runs,boundary) if boundary else {}
+    return dict(common_s=prep,comparisons=parts,t1ratios=t1,weights_only_replayed=True,repeats=again,
         total_child_s=sum(r['wall_s'] for r in accum),total_training_and_ns=sum(r['work']['combined_matmul'] for r in accum),
         hardware70B=False,booked_multiplier=1.0)
 if __name__=='__main__':
@@ -168,5 +210,7 @@ if __name__=='__main__':
     p.add_argument('--prep',type=Path,default=Path('evidence/cm-bare-prep.json'))
     p.add_argument('--proof',type=Path,default=Path('evidence/cm-bare-replay.json'))
     p.add_argument('--weights',action='store_true')
+    p.add_argument('--boundary',type=Path)
     a=p.parse_args()
-    print(json.dumps(review(a.folder,a.prep,a.proof,a.weights),indent=2,allow_nan=False))
+    if a.folder==Path('evidence/cm-bare') and not a.boundary:a.boundary=Path('evidence/cm-bare-boundary.json')
+    print(json.dumps(review(a.folder,a.prep,a.proof,a.weights,a.boundary),indent=2,allow_nan=False))

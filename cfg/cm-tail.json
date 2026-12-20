@@ -1,0 +1,19 @@
+{
+  "previous": "cfg/cm-bare.json",
+  "scope": "Independent CPU follow-up after failure. No retrieval. Exploratory only, zero deployment credit.",
+  "panel": "55737163afec8177882426d29ebb3cc9226a9bb87c0744b16ef79363179886f5",
+  "seeds": [7361,7362,7363],
+  "order": [["adam","full","lean"],["lean","adam","full"],["full","lean","adam"]],
+  "pool": "One arm per seed per round, CPU concurrency three. Barriers between rounds. Wall time is diagnostic only.",
+  "keep": 0.95,
+  "lean_steps": 940,
+  "target": 37.0,
+  "consecutive": 2,
+  "limit": 1.02,
+  "work": 1.2,
+  "strong": 2.0,
+  "stopping": "Adam and full stop as before at two raw consecutive hits; lean always spends 940 steps. All three raw last two checks and final EMA validation must meet 37 on both 16384 windows.",
+  "primary": "lean EMA vs adam EMA; separately lean EMA vs full EMA. Each requires every seed for every new and old title and center <=1.02 relative PPL. Require every paired ratio of training matmuls including NS plus 3 ops per parameter per update for EMA >=1.20. Distinguish all >=2.00 separately. No cost claim for wall or hardware.",
+  "secondary": "lean raw vs both raw controls to isolate the effect of averaging. Retain both results. Never replace primary with secondary. Report EMA vs raw within arm.",
+  "credit": 1.0
+}
