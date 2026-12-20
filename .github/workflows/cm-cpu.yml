@@ -37,6 +37,11 @@ jobs:
           r=subprocess.run([sys.executable,'cm_machine.py','check'],capture_output=True,text=True)
           print(r.stdout,r.stderr)
           if r.returncode!=2 or 'CUDA unavailable' not in r.stderr:raise SystemExit('CPU accepted or unrelated failure')
+          import tempfile,pathlib
+          with tempfile.TemporaryDirectory() as td:
+              target=pathlib.Path(td)/'invalid'
+              r=subprocess.run([sys.executable,'cm_tail_gpu.py','run','--out',str(target)],capture_output=True,text=True)
+              if r.returncode==0 or 'CUDA unavailable' not in r.stderr or target.exists():raise SystemExit('GPU guard failed')
           PY
       - name: Native Gloo two-process Top-2 and Top-4
         run: python cm_ep_check.py --backend gloo
@@ -49,7 +54,7 @@ jobs:
       - name: Rehearse reduced checkpoint growth and verify metadata
         run: python cm_transition_check.py
       - name: Audit three-arm comparisons and device rejection
-        run: python -m unittest -v cm_cross_tests cm_depth_tests cm_gain_tests
+        run: python -m unittest -v cm_cross_tests cm_depth_tests cm_gain_tests cm_tail_tests
   windows-replay:
     runs-on: windows-2022
     timeout-minutes: 8
@@ -63,4 +68,4 @@ jobs:
       - name: Check preserved Linux evidence on Windows
         run: python audit.py
       - name: Exercise CM replay, newline handling and rejection controls
-        run: python -m unittest -v cm_cross_tests cm_depth_tests cm_gain_tests
+        run: python -m unittest -v cm_cross_tests cm_depth_tests cm_gain_tests cm_tail_tests

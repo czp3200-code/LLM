@@ -2,7 +2,15 @@
 
 适配目标为 Ryzen 7 5700X、DDR4 64 GB、RTX 3090 24 GB。参考训练器使用 PyTorch、GQA、RoPE、SwiGLU、RMSNorm、AdamW 与可选 FSDP2。启动模型不加载预训练权重。
 
-## [最新实验 · 10 本外部书、等检索对照、扩层与冷迁移](CM-TRANSFER.zh-CN.md)
+## [纯权重 CM · 两轮对照、12 本外部书和研发成本](CM-GAIN.zh-CN.md)
+
+按随机初始化跑了 40 次开发筛选、12 次首轮比较、2 次中断前的重复和 9 次追加验证。第一轮六项比较全部否决。第二轮只有预登记的次要对照通过。直接读末步权重时，两层对三层混合 Muon 的 39 项 PPL 检查均在上限内，估算运算量比为 **1.6732–1.9040×**，配对中位数 **1.7886×**。两项 EMA 主比较和末步权重对 AdamW 均未通过，禁止当作 3090 或正式模型的提速。
+
+- `python audit.py` 重算全部结果，`python -m unittest -v cm_cross_tests cm_depth_tests cm_gain_tests cm_tail_tests` 运行离线反例。
+- [冻结后的结果](evidence/cm-tail-summary.json)和[原始绝对分数](evidence/cm-tail/replay.json)可逐项核对。[新版 3090 启动及归档命令](CM-GAIN.zh-CN.md)覆盖两轮单卡实验。CPU 结果不计入 1B、7B 或 70B 的预算。
+- [1B 优化器配对](cm_pair_train.py)与 [70B 的 TP 矩阵归属实验](cm_matrix.py)另列。双进程 Gloo 只证明缩比算子的测试结果。
+
+## [上轮实验 · 10 本外部书、等检索对照、扩层与冷迁移](CM-TRANSFER.zh-CN.md)
 
 本轮新增 18 次 CPU 训练。六本书相对三层裸模型，带检索两层系统含准备时间的配对中位比为 **3.28×**。双方共享检索后，种子 7312 只有 **1.187×**，未达到预设 1.20×。另四本书的扩层方案相对三层带检索模型为 **1.52×**，对固定两层模型的独立增量未过线。保留失败样本，未给正式模型计入加速。
 

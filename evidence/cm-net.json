@@ -1,0 +1,41 @@
+{
+  "costs": {
+    "screen": 143430116179968.0,
+    "first": 61982499143680,
+    "interrupted": 14204000010240,
+    "followup": 54650789566080
+  },
+  "work": 274267404899968.0,
+  "comparisons": {
+    "ema_vs_adam": {
+      "passed": false,
+      "mean_base": 7874437583360.0,
+      "mean_candidate": 3708804712320.0,
+      "first_net_saving_at": null,
+      "first_net_double_at": null
+    },
+    "ema_vs_full": {
+      "passed": false,
+      "mean_base": 6633687559680.0,
+      "mean_candidate": 3708804712320.0,
+      "first_net_saving_at": null,
+      "first_net_double_at": null
+    },
+    "raw_vs_adam": {
+      "passed": false,
+      "mean_base": 7874437583360.0,
+      "mean_candidate": 3708804712320.0,
+      "first_net_saving_at": null,
+      "first_net_double_at": null
+    },
+    "raw_vs_full": {
+      "passed": true,
+      "mean_base": 6633687559680.0,
+      "mean_candidate": 3708804712320.0,
+      "first_net_saving_at": 94,
+      "first_net_double_at": null
+    }
+  },
+  "credit": 1.0,
+  "scope": "This phase only. Modelled operations, not elapsed time."
+}

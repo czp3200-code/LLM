@@ -86,6 +86,10 @@ def main():
     audit_transfer()
     from cm_gain import main as audit_gain
     audit_gain()
+    from cm_tail_audit import main as audit_tail
+    audit_tail()
+    from cm_net import main as audit_net
+    audit_net()
     print('Evidence replay OK. CPU records only, including pinned native Gloo CI. No GPU credit.')
 if __name__=='__main__':main()
 
