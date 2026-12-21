@@ -1,0 +1,81 @@
+{
+  "rank": "57922dace6319447afbf65a77ea87570e3b3cf9150099f60184624b9aff1cb06",
+  "texts": {
+    "zh": {
+      "sha": "c7e6c5f77edbf564e9032fc0732a394c9219c23bb11b708c8ea1986f8b8f0168",
+      "bytes": 38607,
+      "count": 32
+    },
+    "en": {
+      "sha": "9532e686a4e05ba931dd19cfdfff1308c930b6a568bedbeeb48cfd4de507ef2e",
+      "bytes": 13943,
+      "count": 32
+    },
+    "python": {
+      "sha": "a9e4adbb329323c65d8a9b745e35cf9d12fcf7cf2ac87bd4dbf56e40dbf20860",
+      "bytes": 10240,
+      "count": 5
+    },
+    "math": {
+      "sha": "bb39edf87f900347fc06adaf2a15c32b6c48cf64bf7445bb70be8b07e3cdebe4",
+      "bytes": 14886,
+      "count": 32
+    }
+  },
+  "models": {
+    "base7421": {
+      "weights": "7a3bab70ca7d38c1f7bb8405b6eddbf8f6fc19a0422e86e9d4b46a89cbf8dea2",
+      "bits": {
+        "zh": 239665.52003653452,
+        "en": 45407.19417692351,
+        "python": 33872.33544557124,
+        "math": 70836.06360224128
+      }
+    },
+    "adaptive7421": {
+      "weights": "3b83463cfa636016e8e85e2cf4c6e0fb2a2ecab84e68cad30b12efdd7d4fb840",
+      "bits": {
+        "zh": 218097.4743406409,
+        "en": 46569.97166071039,
+        "python": 32779.163378397214,
+        "math": 69082.38810022063
+      }
+    },
+    "wide7421": {
+      "weights": "a912b7c5d8b720fe88b14b16b7b73fb9fbb6b492a83eb21d745b2cf879a07994",
+      "bits": {
+        "zh": 260268.96998187664,
+        "en": 46514.705088138355,
+        "python": 33036.17446286931,
+        "math": 70759.42988818575
+      }
+    },
+    "base7422": {
+      "weights": "7798c72f2ab42e98c25e19174e82589b780ba252a80e0d5d85303c911a035814",
+      "bits": {
+        "zh": 250656.22151379718,
+        "en": 46507.89128823176,
+        "python": 34276.015042056904,
+        "math": 71609.16263894102
+      }
+    },
+    "adaptive7422": {
+      "weights": "d5a28f8de3042f1ef46bf9a0d4996d892134e999714f1c40ff37e3f69c5e3093",
+      "bits": {
+        "zh": 221252.35262136592,
+        "en": 46587.68808235046,
+        "python": 33046.94325630302,
+        "math": 69406.302937452
+      }
+    },
+    "wide7422": {
+      "weights": "496e0dba29ab13b091cbd72f8169904d518a73f5f88fb2fa95492c33c9491171",
+      "bits": {
+        "zh": 261832.01767317698,
+        "en": 46696.5155737322,
+        "python": 34299.71720136421,
+        "math": 71246.64537226265
+      }
+    }
+  }
+}

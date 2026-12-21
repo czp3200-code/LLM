@@ -100,6 +100,8 @@ def main():
     audit_mdl()
     from joint_raw_audit import main as audit_raw
     audit_raw()
+    from byte4_audit import main as audit_byte4
+    audit_byte4()
     print('Evidence replay OK. CPU records only, including pinned native Gloo CI. No GPU credit.')
 if __name__=='__main__':main()
 

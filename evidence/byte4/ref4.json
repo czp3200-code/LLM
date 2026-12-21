@@ -1,0 +1,54 @@
+{
+  "7421": {
+    "zh": {
+      "raw": "1a9f2ebfcead8e1dff3af9850a7be4f936ad4a9ca89aa028be4561dd5e4ddf52",
+      "bytes": 38771,
+      "tokens": 13032,
+      "bits": 236930.98357798567
+    },
+    "en": {
+      "raw": "db8a83d931b0f340acf5e51e94a9fc9788b856f4a8cd66454b0d86a693ab05c3",
+      "bytes": 15986,
+      "tokens": 4027,
+      "bits": 52635.06082011154
+    },
+    "python": {
+      "raw": "d093e9fe15c601bcde3345ee2eca3a18aa5ef425311ca0f189bc5f878090ed23",
+      "bytes": 10240,
+      "tokens": 2802,
+      "bits": 36731.26708739988
+    },
+    "math": {
+      "raw": "2fc4135153c59ec0e5eb3bd305e6df4ebbb60bf61d57d2d9cc558dcc8768c218",
+      "bytes": 14099,
+      "tokens": 5188,
+      "bits": 73509.17111026587
+    }
+  },
+  "7422": {
+    "zh": {
+      "raw": "1a9f2ebfcead8e1dff3af9850a7be4f936ad4a9ca89aa028be4561dd5e4ddf52",
+      "bytes": 38771,
+      "tokens": 13032,
+      "bits": 247662.8889193313
+    },
+    "en": {
+      "raw": "db8a83d931b0f340acf5e51e94a9fc9788b856f4a8cd66454b0d86a693ab05c3",
+      "bytes": 15986,
+      "tokens": 4027,
+      "bits": 54156.39503508073
+    },
+    "python": {
+      "raw": "d093e9fe15c601bcde3345ee2eca3a18aa5ef425311ca0f189bc5f878090ed23",
+      "bytes": 10240,
+      "tokens": 2802,
+      "bits": 37219.7003640312
+    },
+    "math": {
+      "raw": "2fc4135153c59ec0e5eb3bd305e6df4ebbb60bf61d57d2d9cc558dcc8768c218",
+      "bytes": 14099,
+      "tokens": 5188,
+      "bits": 74612.26885851847
+    }
+  }
+}
