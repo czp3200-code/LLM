@@ -1,0 +1,33 @@
+{
+  "dictionary": "b5cf21188b86dac4c1fe496d2e339af54f3c72da34c776fa4e53a0b60f3cc451",
+  "domains": {
+    "zh": {
+      "tokens": 398780,
+      "raw": "198c54b5aaf60716b99937a98d1a4e4caf7fea149f0c20417ab4bc076ce3a727",
+      "checks": 848,
+      "bytes": 1193097,
+      "counts_sha": "7f45c4132be9303646787fb3cc0c61772cb2641af2f3bde3a5f8ea2bcbd3930b"
+    },
+    "en": {
+      "tokens": 384652,
+      "raw": "8dd5f3a8f3ec84e87c9f392dfcffb2ecb7bad3f8863f78970c000436d6d4af5e",
+      "checks": 2067,
+      "bytes": 1603206,
+      "counts_sha": "5c9ac757a5ae263360763a1759077c156172fc0d6990328107ce44fe4c3caf2c"
+    },
+    "python": {
+      "tokens": 95484,
+      "raw": "e1b55d42dab66a0e53326fdc6bab1d1ac854c7f0f51cd048f692d3928ecd3c5e",
+      "checks": 5,
+      "bytes": 374241,
+      "counts_sha": "f9f5f958f24dc246ac12610e96351e6639f5eeeadbb9220795fb886d7c2386fe"
+    },
+    "math": {
+      "tokens": 133117,
+      "raw": "d07ff4b2a7942d15df3f6b149c8acba0612b0d6990e0b1660096e804f4e13ae2",
+      "checks": 500,
+      "bytes": 364090,
+      "counts_sha": "8320b8d01620ede591cc1ef801e5ad06cbd871c57b38e13922ef5464d83454a3"
+    }
+  }
+}

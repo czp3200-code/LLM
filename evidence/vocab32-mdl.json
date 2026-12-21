@@ -1,0 +1,151 @@
+{
+  "balanced-mix": {
+    "meta": {
+      "arm": "balanced-mix",
+      "counts": {
+        "train": {
+          "ids": 359531,
+          "raw": "2023df51fa963d16e38306148133a74d43530ff7523242661d8d4b3571e70f43",
+          "records": 24000
+        },
+        "valid": {
+          "ids": 88265,
+          "raw": "a1511a03003fdf2c94a960eebbf29d985eefbb9024de2dd75b701867909ea8a0",
+          "records": 389
+        }
+      },
+      "mode": "byte32",
+      "sha256": {
+        "dictionary.json": "f777a2c2418eb4adbd2cdf2897b9177a85f5349be2c1e6dd602e066c7963dfa6",
+        "train.bin": "92b4bfdf59e98ddacc751f99068ce12f1c2f1a2062cd9ad36f769547d6aed574",
+        "valid.bin": "52830a46684fd9f04939145969e881d4bad40b02fbb9f33e9501969df5b0bf50"
+      },
+      "vocab": 32768
+    },
+    "domains": {
+      "zh": {
+        "raw": "c579d83fdb97bf50ee74355fa127d871fc1489e979b28eb2c496dd37a3c1f5a2",
+        "bytes": 38845,
+        "ids": "8ec59fbc0a62f4ac77947f84fc94ffd48eaaaf1a6db1abbaab8012e906619853",
+        "tokens": 12869,
+        "records": 32
+      },
+      "en": {
+        "raw": "459433796ffd186c4c57c433f282c3f6d804915121615ee9169e4a955e0b58ce",
+        "bytes": 14974,
+        "ids": "e22815010482e19081c0766cf3372e878bdd94e24ee0474f4f42358628ff02fe",
+        "tokens": 3983,
+        "records": 32
+      },
+      "python": {
+        "raw": "d314de68cf92d1c0213d32188c13d11182d28a250117f9e93e2a133e7e8bba73",
+        "bytes": 10240,
+        "ids": "715293c2fdace303388fedf928ccd8f0613ff8ccbaa26276dea705124836c204",
+        "tokens": 3432,
+        "records": 5
+      },
+      "math": {
+        "raw": "9188ca73dc2aac876ff9c52f2c79adc66a549753256dfe43525e1132ae9451e8",
+        "bytes": 13321,
+        "ids": "871d3b51c2fe108ae9d77786ab3faeb3b95451a68e0dc1342d71552d16f37a72",
+        "tokens": 4686,
+        "records": 32
+      }
+    },
+    "runs": {
+      "7421": {
+        "checkpoint": "0468f0043b22dadf889813a3eaeda736273f37f919f329033448f578dfa413bd",
+        "bits": {
+          "zh": 234096.95246954364,
+          "en": 53037.517007949304,
+          "python": 44666.660738967665,
+          "math": 64765.7425818359
+        }
+      },
+      "7422": {
+        "checkpoint": "b543d1a2000121053f6cc76912de489e893ae41bdb20729154e100140861d0b8",
+        "bits": {
+          "zh": 235000.9452501322,
+          "en": 52790.39475202736,
+          "python": 44777.209857688365,
+          "math": 65106.29360968008
+        }
+      }
+    }
+  },
+  "mdl": {
+    "meta": {
+      "arm": "mdl",
+      "counts": {
+        "train": {
+          "ids": 356167,
+          "raw": "2023df51fa963d16e38306148133a74d43530ff7523242661d8d4b3571e70f43",
+          "records": 24000
+        },
+        "valid": {
+          "ids": 88230,
+          "raw": "a1511a03003fdf2c94a960eebbf29d985eefbb9024de2dd75b701867909ea8a0",
+          "records": 389
+        }
+      },
+      "mode": "byte32",
+      "replaced": 152,
+      "sha256": {
+        "dictionary.json": "b5cf21188b86dac4c1fe496d2e339af54f3c72da34c776fa4e53a0b60f3cc451",
+        "train.bin": "367bc9b765553c1952ad3667639554b6d5dcafc1a62bd851201f61f50dbd5e7a",
+        "valid.bin": "b18e8df5acba21aa23976eb9084cf0977ed0511035168e1e8a92bf100e5e6e5d"
+      },
+      "vocab": 32768
+    },
+    "domains": {
+      "zh": {
+        "raw": "c579d83fdb97bf50ee74355fa127d871fc1489e979b28eb2c496dd37a3c1f5a2",
+        "bytes": 38845,
+        "ids": "59ab4676b7bfddb668a1d1f9072e0bda77e490bcde942b1e0ea036f3b9116cdc",
+        "tokens": 12872,
+        "records": 32
+      },
+      "en": {
+        "raw": "459433796ffd186c4c57c433f282c3f6d804915121615ee9169e4a955e0b58ce",
+        "bytes": 14974,
+        "ids": "2ee21de8aa6f9c7a0dacf2629e7aba11bde293512ac3160b4ea9be01a7bcd075",
+        "tokens": 3969,
+        "records": 32
+      },
+      "python": {
+        "raw": "d314de68cf92d1c0213d32188c13d11182d28a250117f9e93e2a133e7e8bba73",
+        "bytes": 10240,
+        "ids": "cd6f9bf0fac06d1d4da0d0399b15bbddd03a8bfc75c652b0eb677e729320017c",
+        "tokens": 3432,
+        "records": 5
+      },
+      "math": {
+        "raw": "9188ca73dc2aac876ff9c52f2c79adc66a549753256dfe43525e1132ae9451e8",
+        "bytes": 13321,
+        "ids": "77cf890827d4f694311868e07de891f54efb407827d09b136bdee330d0b39994",
+        "tokens": 4683,
+        "records": 32
+      }
+    },
+    "runs": {
+      "7421": {
+        "checkpoint": "5090b54c34c8f0cb5a3c5113182cf34b46c9fdd41cbb57cb0a3ea8d55b97d91c",
+        "bits": {
+          "zh": 233811.7073969227,
+          "en": 53180.538279156506,
+          "python": 44648.632168902266,
+          "math": 64975.65177806703
+        }
+      },
+      "7422": {
+        "checkpoint": "85b5b1c5f26d314333e7625953798e9abf18d29258d741ac6617de8e5cffdcdd",
+        "bits": {
+          "zh": 238725.5589611927,
+          "en": 52962.59571285166,
+          "python": 45259.36961601898,
+          "math": 64621.015234133
+        }
+      }
+    }
+  }
+}

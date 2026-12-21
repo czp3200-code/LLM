@@ -96,6 +96,8 @@ def main():
     audit_smoke()
     from vocab_joint_audit import main as audit_joint
     audit_joint()
+    from vocab_mdl_audit import main as audit_mdl
+    audit_mdl()
     print('Evidence replay OK. CPU records only, including pinned native Gloo CI. No GPU credit.')
 if __name__=='__main__':main()
 

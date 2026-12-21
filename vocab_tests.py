@@ -65,4 +65,23 @@ class VocabularyTests(unittest.TestCase):
         s=read('evidence/vocab32-summary.json')
         self.assertFalse(s['goal'] or s['stretch'])
         self.assertEqual(s['production_credit'],1)
+class MdlTests(unittest.TestCase):
+    def parent(self):
+        table=fixture()
+        table.update(dict(enumerate(sorted(required(True)-{b'123'}),300)))
+        return ByteVocab(table,[{260:10,103:20},{97:{261:12}}])
+    def test_fit_remaps_and_cleans(self):
+        from vocab_mdl import fit
+        parent=self.parent()
+        model,n=fit(parent,['abc']*16)
+        self.assertEqual(n,1)
+        self.assertEqual(len(model.encode('abc')),1)
+        self.assertEqual(len(parent.encode('abc')),2)
+        self.assertTrue(required(True)<=set(model.table.values()))
+        self.assertNotIn(model.encode('abc')[0],model.counts[1][97])
+        self.assertEqual(model.decode(model.encode('汉\nabc123🍊')),'汉\nabc123🍊')
+    def test_reject_rare_or_across_barrier(self):
+        from vocab_mdl import fit
+        for rows in [['abc']*11,['a\nb']*50]:
+            with self.assertRaises(ValueError):fit(self.parent(),rows)
 if __name__=='__main__':unittest.main()
