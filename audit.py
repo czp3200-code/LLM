@@ -94,6 +94,8 @@ def main():
     from vocab_smoke_audit import main as audit_smoke
     audit_vocab()
     audit_smoke()
+    from vocab_joint_audit import main as audit_joint
+    audit_joint()
     print('Evidence replay OK. CPU records only, including pinned native Gloo CI. No GPU credit.')
 if __name__=='__main__':main()
 

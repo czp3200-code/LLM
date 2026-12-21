@@ -1,0 +1,189 @@
+{
+  "checkpoints": {
+    "balanced-mix": "0468f0043b22dadf889813a3eaeda736273f37f919f329033448f578dfa413bd",
+    "balanced": "4227e06dd214a05de71cabe95f191dafa602d3b5f4b365eb77c597c508455538"
+  },
+  "domains": {
+    "zh": {
+      "bytes": 37038,
+      "sha": "246e93d8408fd57659bc40d54a396fc13caa8bd07a6d742e8f5f1ea1bb9397f5",
+      "arms": {
+        "0": {
+          "tokens": 12290,
+          "changed": 0,
+          "sha": "7fcb2c1b8e06a40e4d33d2a0cf8d64901002761c11892447725690a0ee7f6052",
+          "bits": {
+            "balanced-mix": 223125.9309532606,
+            "balanced": 222601.83829169604
+          },
+          "bpb": {
+            "balanced-mix": 6.024243505406895,
+            "balanced": 6.010093371448136
+          }
+        },
+        "0.5": {
+          "tokens": 12290,
+          "changed": 5,
+          "sha": "f63f8ef4b3a6fcecbe56b0206c8191ceb305a86eae42a577e98a265c39ef01b1",
+          "bits": {
+            "balanced-mix": 223102.41756916218,
+            "balanced": 222598.74487002392
+          },
+          "bpb": {
+            "balanced-mix": 6.023608660542204,
+            "balanced": 6.010009851234513
+          }
+        },
+        "1": {
+          "tokens": 12290,
+          "changed": 15,
+          "sha": "66ca63a30bdb80fbd87c6d292c8374bd5fe38c3bcef3c01eae9c33a2afa90943",
+          "bits": {
+            "balanced-mix": 223066.09952705045,
+            "balanced": 222581.21355778252
+          },
+          "bpb": {
+            "balanced-mix": 6.022628098899791,
+            "balanced": 6.009536518110657
+          }
+        }
+      }
+    },
+    "en": {
+      "bytes": 13526,
+      "sha": "a1c6ee2669cc9cbeb1fea44fd52ab4c2d52aa14c959b38644c480bc0592731f9",
+      "arms": {
+        "0": {
+          "tokens": 3644,
+          "changed": 0,
+          "sha": "e5c1ae7dc89e08f8f0b1f4038d43312843d14f999383a74d31ade5a4c5c5ddef",
+          "bits": {
+            "balanced-mix": 48568.81709748378,
+            "balanced": 48771.34881920827
+          },
+          "bpb": {
+            "balanced-mix": 3.590774589493108,
+            "balanced": 3.605748101375741
+          }
+        },
+        "0.5": {
+          "tokens": 3644,
+          "changed": 29,
+          "sha": "9d4fb01eed5ddcb31db0e86ea5eb28f3c98fafb268be756f8a8dc2999808c984",
+          "bits": {
+            "balanced-mix": 48280.60859214977,
+            "balanced": 48590.617476249485
+          },
+          "bpb": {
+            "balanced-mix": 3.5694668484511145,
+            "balanced": 3.592386328275136
+          }
+        },
+        "1": {
+          "tokens": 3644,
+          "changed": 32,
+          "sha": "49982141c5090fe54ae96f65fcde5f9e236ce0fb9a6fee26f31f43f11ef32d11",
+          "bits": {
+            "balanced-mix": 47964.441256977676,
+            "balanced": 48644.18589625449
+          },
+          "bpb": {
+            "balanced-mix": 3.546092063949259,
+            "balanced": 3.5963467319425173
+          }
+        }
+      }
+    },
+    "python": {
+      "bytes": 10240,
+      "sha": "b36c1440a1c7a6ec88babdb35c7cac8d0302040b9b330227559e07d6d1b9ad00",
+      "arms": {
+        "0": {
+          "tokens": 3135,
+          "changed": 0,
+          "sha": "6360a87d333fd7c1b35fc52e27d6e236356c4cb21bff6ee5be014cb9d4545dba",
+          "bits": {
+            "balanced-mix": 41883.987059199375,
+            "balanced": 42425.05850967438
+          },
+          "bpb": {
+            "balanced-mix": 4.090233111249939,
+            "balanced": 4.143072120085389
+          }
+        },
+        "0.5": {
+          "tokens": 3135,
+          "changed": 5,
+          "sha": "17eeb6da3aacaa91f4584529e9f0cf1711d1030e7f6d01e82f36be24ff822e07",
+          "bits": {
+            "balanced-mix": 41610.39063517076,
+            "balanced": 42291.35082245642
+          },
+          "bpb": {
+            "balanced-mix": 4.063514710465895,
+            "balanced": 4.13001472875551
+          }
+        },
+        "1": {
+          "tokens": 3135,
+          "changed": 5,
+          "sha": "cba36ee9b4a2f029944e35702ffdb738de61abb482c3830adf706608fc4f0666",
+          "bits": {
+            "balanced-mix": 41477.26101767272,
+            "balanced": 42214.25730392671
+          },
+          "bpb": {
+            "balanced-mix": 4.050513771257101,
+            "balanced": 4.122486064836592
+          }
+        }
+      }
+    },
+    "math": {
+      "bytes": 14470,
+      "sha": "5e39ffce65ba315d824f6666e6c4bbc45735ff61611ad4bbb87dce12eb6a8016",
+      "arms": {
+        "0": {
+          "tokens": 5179,
+          "changed": 0,
+          "sha": "4a9462cdd196350f5a1c0cf69d8a3d68d06bb7cafb9d74ec2fe996579fb68dfd",
+          "bits": {
+            "balanced-mix": 70540.98695306275,
+            "balanced": 71500.70733366617
+          },
+          "bpb": {
+            "balanced-mix": 4.874981821220646,
+            "balanced": 4.941306657475202
+          }
+        },
+        "0.5": {
+          "tokens": 5179,
+          "changed": 29,
+          "sha": "2e100ae1f6c39aea9ea7ca85263a4ae77203a1642cf07556130c48acd4f38b61",
+          "bits": {
+            "balanced-mix": 70161.11820281435,
+            "balanced": 71231.42374523055
+          },
+          "bpb": {
+            "balanced-mix": 4.848729661562844,
+            "balanced": 4.92269687251075
+          }
+        },
+        "1": {
+          "tokens": 5179,
+          "changed": 31,
+          "sha": "a176412733dbed7891fbb93261b639d2e54ff780695b116cf710248aac36d2d5",
+          "bits": {
+            "balanced-mix": 69964.14552747854,
+            "balanced": 71089.02437068413
+          },
+          "bpb": {
+            "balanced-mix": 4.8351171753613365,
+            "balanced": 4.912855865285703
+          }
+        }
+      }
+    }
+  },
+  "production_credit": 1
+}
