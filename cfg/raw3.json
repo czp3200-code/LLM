@@ -1,0 +1,11 @@
+{
+  "seeds":[7421,7422],
+  "orders":[1,2,4,8],
+  "sample_start":64,
+  "sample_stop":96,
+  "python_start":4096,
+  "python_stop":6144,
+  "max_chars":512,
+  "domains":["zh","en","python","math"],
+  "gate":"Strict new-token reduction overall with no per-domain token increase on full panel. Require lower equal-domain BPB for both seeds and no domain regression in either seed. Require identical step raw hashes, same init per seed and exact decode. Never grant CM from this proxy."
+}

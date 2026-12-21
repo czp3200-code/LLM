@@ -54,7 +54,7 @@ jobs:
       - name: Rehearse reduced checkpoint growth and verify metadata
         run: python cm_transition_check.py
       - name: Audit three-arm comparisons and device rejection
-        run: python -m unittest -v cm_cross_tests cm_depth_tests cm_gain_tests cm_tail_tests token_reference_tests vocab_tests
+        run: python -m unittest -v cm_cross_tests cm_depth_tests cm_gain_tests cm_tail_tests token_reference_tests vocab_tests joint_raw_tests
   windows-replay:
     runs-on: windows-2022
     timeout-minutes: 8
@@ -68,4 +68,4 @@ jobs:
       - name: Check preserved Linux evidence on Windows
         run: python audit.py
       - name: Exercise CM replay, newline handling and rejection controls
-        run: python -m unittest -v cm_cross_tests cm_depth_tests cm_gain_tests cm_tail_tests token_reference_tests vocab_tests
+        run: python -m unittest -v cm_cross_tests cm_depth_tests cm_gain_tests cm_tail_tests token_reference_tests vocab_tests joint_raw_tests

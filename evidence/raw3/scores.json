@@ -1,0 +1,130 @@
+{
+  "base": {
+    "panel": {
+      "zh": {
+        "raw": "78a677618cc8cddaa88ff01a780ea94b8068f8864c255a6326085332b00b26ae",
+        "bytes": 37377,
+        "tokens": 12370,
+        "ids": "725ef9c09bd9d26a343dfd0f60eaab39ab886215cda930a9833adcf194d6e80d"
+      },
+      "en": {
+        "raw": "242d1e9fc49a8e014625b1ec45cd8010b19a581592e23c6239c8952dde980426",
+        "bytes": 16440,
+        "tokens": 4261,
+        "ids": "88cbb6fb723e436669bcf90e29d5aaba95450bc3a54742573afed91bd9e911c3"
+      },
+      "python": {
+        "raw": "4f5a4bbd56613f086956197c4bf48ee457812ddc30ff8023d50927f9306af5a9",
+        "bytes": 10240,
+        "tokens": 3210,
+        "ids": "a3df98f4a1e79f0899124e99d6f03bf00ef90d913d6acb3336a1425a4b8d8bdc"
+      },
+      "math": {
+        "raw": "5dc0d32d478f2f48634aacc478cfcd0feaa0c37d538f39cc7f84b0659639137d",
+        "bytes": 13255,
+        "tokens": 4391,
+        "ids": "2c800619fb3043b971292c19fd60bdde14c6b98431662e167098e89e7dfc7837"
+      }
+    },
+    "runs": {
+      "7421": {
+        "info": {
+          "arm": "base",
+          "checkpoint": "7a3bab70ca7d38c1f7bb8405b6eddbf8f6fc19a0422e86e9d4b46a89cbf8dea2",
+          "elapsed": 871.3917416800002,
+          "init": "c2d26d15af46bed752523e8b2140de8c593f45b72783a49654b36dd8334ba4ef",
+          "plan": "932a3947deb8ac38fcd1e70ed4e00e4cf9e1b8dddb1f602d9b903698d3d72462",
+          "seed": 7421,
+          "torch": "2.8.0+cpu"
+        },
+        "bits": {
+          "zh": 224484.59213397445,
+          "en": 56781.46040361233,
+          "python": 41290.13437008068,
+          "math": 62911.10735856247
+        }
+      },
+      "7422": {
+        "info": {
+          "arm": "base",
+          "checkpoint": "7798c72f2ab42e98c25e19174e82589b780ba252a80e0d5d85303c911a035814",
+          "elapsed": 943.6082853569999,
+          "init": "51820a7467b5e9cb28d8989f7ab882ba297be1c2ff66d312f32637ef21362041",
+          "plan": "932a3947deb8ac38fcd1e70ed4e00e4cf9e1b8dddb1f602d9b903698d3d72462",
+          "seed": 7422,
+          "torch": "2.8.0+cpu"
+        },
+        "bits": {
+          "zh": 234148.77904960467,
+          "en": 58232.519360844395,
+          "python": 41999.406782314894,
+          "math": 63925.90512738233
+        }
+      }
+    }
+  },
+  "both": {
+    "panel": {
+      "zh": {
+        "raw": "78a677618cc8cddaa88ff01a780ea94b8068f8864c255a6326085332b00b26ae",
+        "bytes": 37377,
+        "tokens": 12370,
+        "ids": "b9522ab595a28c89b4cc953416e923e2664b01c4896749813c56194952198198"
+      },
+      "en": {
+        "raw": "242d1e9fc49a8e014625b1ec45cd8010b19a581592e23c6239c8952dde980426",
+        "bytes": 16440,
+        "tokens": 4261,
+        "ids": "d4c22ad70f461f233b46dbd6e8c56132f759dcf57cd764a3190bf83308d35244"
+      },
+      "python": {
+        "raw": "4f5a4bbd56613f086956197c4bf48ee457812ddc30ff8023d50927f9306af5a9",
+        "bytes": 10240,
+        "tokens": 3211,
+        "ids": "252d58a1b0c56fdf585b9616846a8fdd8be4c8005aa5056e4ee3ae2f6042afd3"
+      },
+      "math": {
+        "raw": "5dc0d32d478f2f48634aacc478cfcd0feaa0c37d538f39cc7f84b0659639137d",
+        "bytes": 13255,
+        "tokens": 4392,
+        "ids": "73a125b4ae5f8895d43890cc8ad8138129db37f0fe5637ef7feb49704ac40196"
+      }
+    },
+    "runs": {
+      "7421": {
+        "info": {
+          "arm": "both",
+          "checkpoint": "0cf8bf8e3277b5491b755b636dabae0e0b989577b18ec870440970b56fceaca5",
+          "elapsed": 754.1969343790001,
+          "init": "c2d26d15af46bed752523e8b2140de8c593f45b72783a49654b36dd8334ba4ef",
+          "plan": "932a3947deb8ac38fcd1e70ed4e00e4cf9e1b8dddb1f602d9b903698d3d72462",
+          "seed": 7421,
+          "torch": "2.8.0+cpu"
+        },
+        "bits": {
+          "zh": 226491.97285610772,
+          "en": 56992.10972124805,
+          "python": 41198.29754498922,
+          "math": 63318.36092152822
+        }
+      },
+      "7422": {
+        "info": {
+          "arm": "both",
+          "checkpoint": "c98f0ea707d27abc1a267e8580c3157eadce1cf129686bcc5dd79e1e8b1230a9",
+          "elapsed": 775.1315381650002,
+          "init": "51820a7467b5e9cb28d8989f7ab882ba297be1c2ff66d312f32637ef21362041",
+          "plan": "932a3947deb8ac38fcd1e70ed4e00e4cf9e1b8dddb1f602d9b903698d3d72462",
+          "seed": 7422,
+          "torch": "2.8.0+cpu"
+        },
+        "bits": {
+          "zh": 234642.91079895973,
+          "en": 58221.7673797467,
+          "python": 42030.691564860004,
+          "math": 64308.23970692065
+        }
+      }
+    }
+  }
+}

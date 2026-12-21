@@ -98,6 +98,8 @@ def main():
     audit_joint()
     from vocab_mdl_audit import main as audit_mdl
     audit_mdl()
+    from joint_raw_audit import main as audit_raw
+    audit_raw()
     print('Evidence replay OK. CPU records only, including pinned native Gloo CI. No GPU credit.')
 if __name__=='__main__':main()
 
