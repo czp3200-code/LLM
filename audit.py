@@ -104,6 +104,8 @@ def main():
     audit_byte4()
     from five_audit import main as audit_five
     audit_five()
+    from six_audit import main as audit_six
+    audit_six()
     print('Evidence replay OK. CPU records only, including pinned native Gloo CI. No GPU credit.')
 if __name__=='__main__':main()
 
