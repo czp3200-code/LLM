@@ -1,0 +1,19 @@
+name: CM science panel integration
+on:
+  push:
+    branches: [pretrain/cm-3090]
+    paths: [cm_science_panel.py, cm_science_panel_tests.py, cm_science_score.py, .github/workflows/cm-science-panel.yml]
+permissions:
+  contents: read
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - run: pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install -r requirements.txt
+      - run: python cm_science_panel_tests.py
