@@ -55,9 +55,13 @@ class Cross(unittest.TestCase):
         m=dict(cpu='AMD Ryzen 7 5700X 8-Core Processor',ram_bytes=64*2**30,available=True,
                device='NVIDIA GeForce RTX 3090',vram=24*2**30,capability=[8,6],bf16=True,cuda='12.6')
         require_3090(m)
-        for bad in (dict(device='NVIDIA GeForce RTX 3090 Ti'),dict(cpu='AMD Ryzen 7 5700X3D'),
-                    dict(available=False),dict(ram_bytes=32*2**30),dict(bf16=False)):
-            with self.assertRaises(ValueError):require_3090({**m,**bad})
+        require_3090({**m,'device':'NVIDIA GeForce RTX 3090 Ti'})
+        for bad in (dict(device='NVIDIA GeForce RTX 4090'),dict(device='NVIDIA GeForce RTX 3080 Ti'),
+                    dict(cpu='AMD Ryzen 7 5700X3D'),dict(available=False),dict(cuda=None),
+                    dict(capability=[8,9]),dict(vram=23*2**30-1),dict(vram=25*2**30+1),
+                    dict(ram_bytes=32*2**30),dict(ram_bytes=66*2**30+1),dict(bf16=False)):
+            with self.subTest(bad=bad):
+                with self.assertRaises(ValueError):require_3090({**m,**bad})
     def test_cpu_archive_is_not_gpu_proof(self):
         p=self.root/'demo.zip'
         pack(self.jobs,dict(host={'available':False},protocol=LOCK,panels=PANEL,machine_script=sha('cm_machine.py')),p)
