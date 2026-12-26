@@ -1,0 +1,21 @@
+name: AM-1B evidence
+on:
+  push:
+    branches: [experiment/am1b-evidence-01]
+    paths: [am1b.py, .github/workflows/am1b.yml]
+permissions:
+  contents: read
+jobs:
+  verify:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - run: python am1b.py test
